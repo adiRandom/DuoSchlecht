@@ -4,11 +4,6 @@
 //
 //  Created by Adrian Pascu on 27.01.2025.
 //
-
-struct CourseDataResponse: Decodable {
-	let currentCourse: CouseData
-}
-
 struct TrackingProperties: Decodable {
 	let learningLanguage: String
 	let activeUnitIndex: Int
@@ -40,4 +35,8 @@ struct Path: Decodable {
 struct CourseData: Decodable {
 	let trackingProperties: TrackingProperties
 	let pathSectioned: [Path]
+}
+
+struct CourseDataResponse: Decodable {
+	let currentCourse: CourseData
 }

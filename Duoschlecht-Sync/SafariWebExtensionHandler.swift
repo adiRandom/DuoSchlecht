@@ -5,38 +5,59 @@
 //  Created by Adrian Pascu on 19.01.2025.
 //
 
-import SafariServices
 import os.log
+import SafariServices
 
 class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
+	private func deserializeMessage(message: String) throws -> DuolingoMessage? {
+		if let jsonData = message
+			.replacingOccurrences(of: "Optional(", with: "")
+			.replacingOccurrences(of: ")", with: "")
+			.data(using: .utf8)
+		{
+			return try JSONDecoder().decode(DuolingoMessage?.self, from: jsonData)
+		} else {
+			return nil
+		}
+	}
 
-    func beginRequest(with context: NSExtensionContext) {
-        let request = context.inputItems.first as? NSExtensionItem
+	private func getLexemes(message: String, onComplete: @escaping () -> Void) throws {
+		guard let decodedMessage = try deserializeMessage(message: message) else {
+			return
+		}
 
-        let profile: UUID?
-        if #available(iOS 17.0, macOS 14.0, *) {
-            profile = request?.userInfo?[SFExtensionProfileKey] as? UUID
-        } else {
-            profile = request?.userInfo?["profile"] as? UUID
-        }
+		let apiClient = try DuolingoApiClient(userId: decodedMessage.userId, authToken: decodedMessage.authToken)
+		Task {
+			let lexemes = try await apiClient.getKnownWords()
+			os_log("Got lexemes: %@", log: .init(subsystem: "com.adrianpascu.DuoschlechtSync", category: "SafariWebExtensionHandler"), String(describing: lexemes))
+			onComplete()
+		}
+	}
 
-        let message: Any?
-        if #available(iOS 15.0, macOS 11.0, *) {
-            message = request?.userInfo?[SFExtensionMessageKey]
-        } else {
-            message = request?.userInfo?["message"]
-        }
+	func beginRequest(with context: NSExtensionContext) {
+		let request = context.inputItems.first as? NSExtensionItem
 
-        os_log(.default, "Received message from browser.runtime.sendNativeMessage: %@ (profile: %@)", String(describing: message), profile?.uuidString ?? "none")
+		let message: Any?
+		if #available(iOS 15.0, macOS 11.0, *) {
+			message = request?.userInfo?[SFExtensionMessageKey]
+		} else {
+			message = request?.userInfo?["message"]
+		}
 
-        let response = NSExtensionItem()
-        if #available(iOS 15.0, macOS 11.0, *) {
-            response.userInfo = [ SFExtensionMessageKey: [ "echo": message ] ]
-        } else {
-            response.userInfo = [ "message": [ "echo": message ] ]
-        }
+		do {
+			try getLexemes(message: String(describing: message)) {
+				let response = NSExtensionItem()
+				if #available(iOS 15.0, macOS 11.0, *) {
+					response.userInfo = [SFExtensionMessageKey: ["echo": message]]
+				} else {
+					response.userInfo = ["message": ["echo": message]]
+				}
 
-        context.completeRequest(returningItems: [ response ], completionHandler: nil)
-    }
-
+				context.completeRequest(returningItems: [response], completionHandler: nil)
+			}
+		} catch {
+			os_log("Error: %@", log: .init(subsystem: "com.adrianpascu.DuoschlechtSync", category: "SafariWebExtensionHandler"), String(describing: error))
+			context.cancelRequest(withError: error)
+		}
+	}
 }

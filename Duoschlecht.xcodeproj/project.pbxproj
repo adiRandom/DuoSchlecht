@@ -6,9 +6,48 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		0A1511E92D3D2D2B00D51682 /* Duoschlecht-Sync.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0A1511D12D3D2D2B00D51682 /* Duoschlecht-Sync.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0A1511E72D3D2D2B00D51682 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A1511B22D3D2D1200D51682 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A1511D02D3D2D2B00D51682;
+			remoteInfo = "Duoschlecht-Sync";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0A1511EE2D3D2D2B00D51682 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0A1511E92D3D2D2B00D51682 /* Duoschlecht-Sync.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Duoschlecht.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A1511D12D3D2D2B00D51682 /* Duoschlecht-Sync.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Duoschlecht-Sync.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		0A1511EA2D3D2D2B00D51682 /* Exceptions for "Duoschlecht-Sync" folder in "Duoschlecht-Sync" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 0A1511D02D3D2D2B00D51682 /* Duoschlecht-Sync */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		0A1511BC2D3D2D1200D51682 /* Duoschlecht */ = {
@@ -16,10 +55,29 @@
 			path = Duoschlecht;
 			sourceTree = "<group>";
 		};
+		0A1511D22D3D2D2B00D51682 /* Duoschlecht-Sync */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0A1511EA2D3D2D2B00D51682 /* Exceptions for "Duoschlecht-Sync" folder in "Duoschlecht-Sync" target */,
+			);
+			explicitFolders = (
+				Resources/_locales,
+				Resources/images,
+			);
+			path = "Duoschlecht-Sync";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		0A1511B72D3D2D1200D51682 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0A1511CE2D3D2D2B00D51682 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +91,7 @@
 			isa = PBXGroup;
 			children = (
 				0A1511BC2D3D2D1200D51682 /* Duoschlecht */,
+				0A1511D22D3D2D2B00D51682 /* Duoschlecht-Sync */,
 				0A1511BB2D3D2D1200D51682 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +100,7 @@
 			isa = PBXGroup;
 			children = (
 				0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */,
+				0A1511D12D3D2D2B00D51682 /* Duoschlecht-Sync.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -55,10 +115,12 @@
 				0A1511B62D3D2D1200D51682 /* Sources */,
 				0A1511B72D3D2D1200D51682 /* Frameworks */,
 				0A1511B82D3D2D1200D51682 /* Resources */,
+				0A1511EE2D3D2D2B00D51682 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				0A1511E82D3D2D2B00D51682 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0A1511BC2D3D2D1200D51682 /* Duoschlecht */,
@@ -69,6 +131,28 @@
 			productName = Duoschlecht;
 			productReference = 0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */;
 			productType = "com.apple.product-type.application";
+		};
+		0A1511D02D3D2D2B00D51682 /* Duoschlecht-Sync */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A1511EB2D3D2D2B00D51682 /* Build configuration list for PBXNativeTarget "Duoschlecht-Sync" */;
+			buildPhases = (
+				0A1511CD2D3D2D2B00D51682 /* Sources */,
+				0A1511CE2D3D2D2B00D51682 /* Frameworks */,
+				0A1511CF2D3D2D2B00D51682 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				0A1511D22D3D2D2B00D51682 /* Duoschlecht-Sync */,
+			);
+			name = "Duoschlecht-Sync";
+			packageProductDependencies = (
+			);
+			productName = "Duoschlecht-Sync";
+			productReference = 0A1511D12D3D2D2B00D51682 /* Duoschlecht-Sync.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -81,6 +165,9 @@
 				LastUpgradeCheck = 1620;
 				TargetAttributes = {
 					0A1511B92D3D2D1200D51682 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					0A1511D02D3D2D2B00D51682 = {
 						CreatedOnToolsVersion = 16.2;
 					};
 				};
@@ -100,12 +187,20 @@
 			projectRoot = "";
 			targets = (
 				0A1511B92D3D2D1200D51682 /* Duoschlecht */,
+				0A1511D02D3D2D2B00D51682 /* Duoschlecht-Sync */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		0A1511B82D3D2D1200D51682 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0A1511CF2D3D2D2B00D51682 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +217,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		0A1511CD2D3D2D2B00D51682 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0A1511E82D3D2D2B00D51682 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0A1511D02D3D2D2B00D51682 /* Duoschlecht-Sync */;
+			targetProxy = 0A1511E72D3D2D2B00D51682 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0A1511C82D3D2D1300D51682 /* Debug */ = {
@@ -302,6 +412,66 @@
 			};
 			name = Release;
 		};
+		0A1511EC2D3D2D2B00D51682 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3NTA26LD35;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Duoschlecht-Sync/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Duoschlecht-Sync";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "app.randomsoft.Duoschlecht.Duoschlecht-Sync";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0A1511ED2D3D2D2B00D51682 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3NTA26LD35;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Duoschlecht-Sync/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Duoschlecht-Sync";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "app.randomsoft.Duoschlecht.Duoschlecht-Sync";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -319,6 +489,15 @@
 			buildConfigurations = (
 				0A1511CB2D3D2D1300D51682 /* Debug */,
 				0A1511CC2D3D2D1300D51682 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0A1511EB2D3D2D2B00D51682 /* Build configuration list for PBXNativeTarget "Duoschlecht-Sync" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A1511EC2D3D2D2B00D51682 /* Debug */,
+				0A1511ED2D3D2D2B00D51682 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -53,7 +53,7 @@ internal actor ApiClient {
 		headers: [String: String]? = nil,
 		responseType: S.Type
 	) async throws -> S{
-		let url = baseUrl.appendingPathComponent(endpoint)
+		let url = URL(string: "\(baseUrl.absoluteString)\(endpoint)")!
 		var request = URLRequest(url: url)
 		
 		request.httpMethod = "POST"
@@ -75,7 +75,7 @@ internal actor ApiClient {
 		headers: [String: String]? = nil,
 		responseType: S.Type
 	) async throws -> S{
-		let url = baseUrl.appendingPathComponent(endpoint)
+		let url = URL(string: "\(baseUrl.absoluteString)\(endpoint)")!
 		var request = URLRequest(url: url)
 		
 		request.httpMethod = "GET"
@@ -93,7 +93,7 @@ internal actor ApiClient {
 		headers: [String: String]? = nil,
 		responseType: S.Type
 	) async throws -> S{
-		let url = baseUrl.appendingPathComponent(endpoint)
+		let url = URL(string: "\(baseUrl.absoluteString)\(endpoint)")!
 		var request = URLRequest(url: url)
 		
 		request.httpMethod = "PATCH"

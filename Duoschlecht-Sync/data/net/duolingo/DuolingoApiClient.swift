@@ -5,7 +5,6 @@
 //  Created by Adrian Pascu on 27.01.2025.
 //
 
-import Foundation
 
 private let BASE_URL = "https://www.duolingo.com/2017-06-30/users/"
 private let CHANGE_LANGUAGE_SEGMENT = "?fields=courses,currentCourse,fromLanguage,learningLanguage"
