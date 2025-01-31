@@ -6,6 +6,7 @@
 //
 
 import os.log
+import datalib
 import SafariServices
 
 class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
@@ -29,7 +30,8 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
 		let apiClient = try DuolingoApiClient(userId: decodedMessage.userId, authToken: decodedMessage.authToken)
 		Task {
 			let lexemes = try await apiClient.getKnownWords()
-			os_log("Got lexemes: %@", log: .init(subsystem: "com.adrianpascu.DuoschlechtSync", category: "SafariWebExtensionHandler"), String(describing: lexemes))
+			let dtos = lexemes.map{return LexemDto(text: $0.text, translations: $0.translations)}
+			await LexemRepository.shared.saveLexemes(lexemes: dtos)
 			onComplete()
 		}
 	}
@@ -47,12 +49,6 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
 		do {
 			try getLexemes(message: String(describing: message)) {
 				let response = NSExtensionItem()
-				if #available(iOS 15.0, macOS 11.0, *) {
-					response.userInfo = [SFExtensionMessageKey: ["echo": message]]
-				} else {
-					response.userInfo = ["message": ["echo": message]]
-				}
-
 				context.completeRequest(returningItems: [response], completionHandler: nil)
 			}
 		} catch {
