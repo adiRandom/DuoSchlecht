@@ -35,5 +35,13 @@
             </PersistentString>
          </PersistentStrings>
       </ContextState>
+      <ContextState
+         contextName = "GameLexemesState.randomLexems.getter:GameLexemes.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "lexemes">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
    </ContextStates>
 </VariablesViewState>

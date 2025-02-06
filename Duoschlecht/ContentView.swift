@@ -10,27 +10,21 @@ import SwiftData
 import SwiftUI
 
 struct ContentView: View {
-	@Query
-	var lexemes: [Lexem]
-
 	var body: some View {
-		VStack(alignment: .center) {
-			Text("Known words:")
+		NavStack()
+			.modelContainer(DatabaseManager.shared.container)
+	}
+}
 
-			ScrollView {
-				ForEach(lexemes) { lexem in
-					Text(lexem.word)
-				}
-			}
-			Button("Open Duolingo") {
-				if let url = URL(string: "https://www.duolingo.com/practice-hub/words") {
-					UIApplication.shared.open(url, options: [:], completionHandler: nil)
-				}
-			}
+struct NavStack: View {
+	var body: some View {
+		NavigationStack {
+			GameScreen()
 		}
 	}
 }
 
 #Preview {
-	ContentView()
+	NavStack()
+		.modelContainer(previewDatabsaeContainer)
 }
