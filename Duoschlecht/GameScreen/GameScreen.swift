@@ -18,7 +18,7 @@ struct GameLexemesContext<Content: View>: View {
 	var gameLexemes: GameUiState = GameUiState()
 	
 	init(count: Int, content: @escaping (GameUiState)->Content) {
-		self.count = count
+		self.count = count 
 		self.viewBuilder = content
 	}
 

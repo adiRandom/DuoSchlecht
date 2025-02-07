@@ -16,14 +16,6 @@ struct ContentView: View {
 	}
 }
 
-struct NavStack: View {
-	var body: some View {
-		NavigationStack {
-			GameScreen()
-		}
-	}
-}
-
 #Preview {
 	NavStack()
 		.modelContainer(previewDatabsaeContainer)
