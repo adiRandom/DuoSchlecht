@@ -12,13 +12,13 @@ import SwiftUI
 struct GameLexemesContext<Content: View>: View {
 	private let count: Int
 	@Query private var lexemes: [Lexem]
-	@ViewBuilder private let viewBuilder: (GameUiState)->Content
+	@ViewBuilder private let viewBuilder: (GameUiState) -> Content
 
 	@State
-	var gameLexemes: GameUiState = GameUiState()
-	
-	init(count: Int, content: @escaping (GameUiState)->Content) {
-		self.count = count 
+	var gameLexemes: GameUiState = .init()
+
+	init(count: Int, content: @escaping (GameUiState) -> Content) {
+		self.count = count
 		self.viewBuilder = content
 	}
 
@@ -29,14 +29,17 @@ struct GameLexemesContext<Content: View>: View {
 				gameLexemes = getGameUiState()
 			}
 	}
-	
-	private func getGameUiState()-> GameUiState{
+
+	private func getGameUiState() -> GameUiState {
 		let randomLexems = lexemes.isEmpty ? [] : (0 ..< count).map { _ in lexemes.randomElement()! }
 		return GameUiState(testedLexemes: randomLexems)
 	}
 }
 
 struct GameScreen: View {
+	@State var showCloseAlert: Bool = false
+	@Environment(\.dismiss) var dismiss
+
 	var body: some View {
 		return GameLexemesContext(count: 10) { uiState in
 			VStack(alignment: .leading) {
@@ -79,18 +82,20 @@ struct GameScreen: View {
 					.padding([.leading, .trailing], 16.0)
 				}
 			}
-			.padding([.top], -48.0)
 			.modelContainer(DatabaseManager.shared.container)
-			.toolbar {
-				ToolbarItem(placement: .principal) {
-					Text("🇩🇪 Quick Game").font(.system(size: 20.0, weight: Font.Weight.medium)).frame(maxWidth: .infinity, alignment: .center)
+			.navigationBarBackButtonHidden(true)
+			.showToolbar(showCloseAlert: $showCloseAlert)
+			.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
+				Button("Cancel", role: .cancel) {}
+				Button("Close", role: .destructive) {
+					dismiss()
 				}
 			}
 		}
 	}
 }
 
-struct Header: View {
+private struct Header: View {
 	let correctAnswers: Int
 	let answeredQuetions: Int
 	let totalQuetions: Int
@@ -131,10 +136,31 @@ struct Header: View {
 					.font(.system(size: 14.0, weight: .regular))
 					.foregroundStyle(Color.blue)
 			}
-		}.padding([.trailing], 16.0)
-			.onChange(of: correctAnswers) {
+		}
+		.padding([.trailing], 16.0)
+		.padding([.top], -42.0)
+		.onChange(of: correctAnswers) {
 				onCorrectIncrement()
 			}
+	}
+}
+
+private extension View {
+	func showToolbar(showCloseAlert: Binding<Bool>) -> some View {
+		return toolbar {
+			ToolbarItem(placement: .principal) {
+				Text("🇩🇪 Quick Game").font(.system(size: 20.0, weight: Font.Weight.medium))
+			}
+
+			ToolbarItem(placement: .navigationBarLeading) {
+				Button(action: {
+					showCloseAlert.wrappedValue = true
+				}) {
+					Image(systemName: "xmark")
+						.foregroundColor(.blue)
+				}
+			}
+		}
 	}
 }
 
