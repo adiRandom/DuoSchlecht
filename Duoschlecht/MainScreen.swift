@@ -16,10 +16,10 @@ struct MainScreen: View {
 				navController.navigateTo(data: NavPaths.QuickGame())
 			}
 			GameModeButton(gameMode: .TimeAttack) {
-				navController.navigateTo(data: NavPaths.QuickGame())
+				navController.navigateTo(data: NavPaths.TimeAttack())
 			}
 			GameModeButton(gameMode: .Infinite) {
-				navController.navigateTo(data: NavPaths.QuickGame())
+				navController.navigateTo(data: NavPaths.Infinite())
 			}
 		}
 		.padding([.leading, .trailing], 12.0)

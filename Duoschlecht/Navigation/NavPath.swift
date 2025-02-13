@@ -9,4 +9,6 @@ protocol NavPath: Hashable {}
 
 enum NavPaths {
 	struct QuickGame: NavPath {}
+	struct TimeAttack: NavPath {}
+	struct Infinite: NavPath {}
 }

@@ -10,3 +10,5 @@ enum GameMode: String {
 	case TimeAttack
 	case Infinite
 }
+
+let TIME_ATTACK_TIME_DEFAULT = 60 // 60s

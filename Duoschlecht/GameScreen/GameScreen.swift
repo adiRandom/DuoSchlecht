@@ -40,10 +40,12 @@ struct GameScreen: View {
 	@State var showCloseAlert: Bool = false
 	@Environment(\.dismiss) var dismiss
 
+	let gameMode: GameMode
+
 	var body: some View {
 		return GameLexemesContext(count: 10) { uiState in
 			VStack(alignment: .leading) {
-				Header(correctAnswers: uiState.correctAnswers, answeredQuetions: uiState.currentLexemIndex, totalQuetions: uiState.testedLexemes.count)
+				Header(correctAnswers: uiState.correctAnswers, answeredQuetions: uiState.currentLexemIndex, totalQuetions: uiState.testedLexemes.count, gameMode: gameMode)
 
 				if let currentLexem = uiState.currentLexem {
 					VStack(alignment: .center, spacing: 8.0) {
@@ -84,7 +86,7 @@ struct GameScreen: View {
 			}
 			.modelContainer(DatabaseManager.shared.container)
 			.navigationBarBackButtonHidden(true)
-			.showToolbar(showCloseAlert: $showCloseAlert)
+			.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode)
 			.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
 				Button("Cancel", role: .cancel) {}
 				Button("Close", role: .destructive) {
@@ -99,6 +101,10 @@ private struct Header: View {
 	let correctAnswers: Int
 	let answeredQuetions: Int
 	let totalQuetions: Int
+	let gameMode: GameMode
+	let timeAvailable: Int? = TIME_ATTACK_TIME_DEFAULT
+
+	private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
 	@State
 	var correctFontSize: CGFloat = REGULAR_CORRECT_SIZE
@@ -114,6 +120,38 @@ private struct Header: View {
 		}
 	}
 
+	@State
+	var elapsedTime: Int = 0
+	var progress: Float {
+		switch gameMode {
+		case .Infinite:
+			return 0.0
+		case .TimeAttack:
+			return Float(elapsedTime) / Float(timeAvailable ?? 1)
+		case .Quick:
+			return Float(answeredQuetions) / Float(totalQuetions)
+		}
+	}
+
+	var progressText: String {
+		switch gameMode {
+		case .Infinite:
+			return ""
+		case .TimeAttack:
+			guard let unwrappedTimeAvaialble = timeAvailable else {
+				return ""
+			}
+
+			let remainingTime = (unwrappedTimeAvaialble - elapsedTime)
+			let minutes = remainingTime / 60
+			let seconds = remainingTime % 60
+
+			return String(format: "%02d:%02d", minutes, seconds)
+		case .Quick:
+			return "\(answeredQuetions)"
+		}
+	}
+
 	var body: some View {
 		HStack {
 			VStack(alignment: .center) {
@@ -122,34 +160,48 @@ private struct Header: View {
 					.foregroundStyle(Color(hex: 0x37d447))
 			}
 			.frame(width: 72.0, height: 42.0)
+
 			Spacer()
 			VStack(spacing: 4.0) {
 				Text("Points")
 					.font(.system(size: 16.0, weight: .medium))
+
 				Text("1000")
 					.font(.system(size: 18.0, weight: .medium))
 			}
 			Spacer()
-			ZStack(alignment: .center) {
-				CircularProgressBar(progress: Double(answeredQuetions) / Double(totalQuetions), size: 36.0)
-				Text("\(answeredQuetions)")
-					.font(.system(size: 14.0, weight: .regular))
-					.foregroundStyle(Color.blue)
+
+			if gameMode != .Infinite {
+				ZStack(alignment: .center) {
+					CircularProgressBar(progress: Double(progress), lineWidth: gameMode == .TimeAttack ? 5.0 : 10.0, size: 48.0)
+					Text(progressText)
+						.font(.system(size: 14.0, weight: .regular))
+						.foregroundStyle(Color.blue)
+				}
 			}
 		}
-		.padding([.trailing], 16.0)
+		.padding([.trailing], gameMode == .Infinite ? 64.0 : 16.0)
 		.padding([.top], -42.0)
 		.onChange(of: correctAnswers) {
-				onCorrectIncrement()
-			}
+			onCorrectIncrement()
+		}
+		.onReceive(timer) { _ in
+			elapsedTime += 1
+		}
 	}
 }
 
 private extension View {
-	func showToolbar(showCloseAlert: Binding<Bool>) -> some View {
+	func showToolbar(showCloseAlert: Binding<Bool>, gameMode: GameMode) -> some View {
+		let title = switch gameMode {
+		case .Quick: "Quick Game"
+		case .TimeAttack: "Time Attack"
+		case .Infinite: "Infinite Run"
+		}
+
 		return toolbar {
 			ToolbarItem(placement: .principal) {
-				Text("🇩🇪 Quick Game").font(.system(size: 20.0, weight: Font.Weight.medium))
+				Text("🇩🇪 \(title)").font(.system(size: 20.0, weight: Font.Weight.medium))
 			}
 
 			ToolbarItem(placement: .navigationBarLeading) {
@@ -165,6 +217,6 @@ private extension View {
 }
 
 #Preview {
-	GameScreen()
+	GameScreen(gameMode: .Quick)
 		.modelContainer(previewDatabsaeContainer)
 }

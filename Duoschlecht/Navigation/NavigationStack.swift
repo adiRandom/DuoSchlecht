@@ -14,7 +14,11 @@ struct NavStack: View {
 		NavigationStack(path: $navController.path) {
 			MainScreen()
 				.navigationDestination(for: NavPaths.QuickGame.self) { _ in
-					GameScreen()
+					GameScreen(gameMode: .Quick)
+				}.navigationDestination(for: NavPaths.TimeAttack.self) { _ in
+					GameScreen(gameMode: .TimeAttack)
+				}.navigationDestination(for: NavPaths.Infinite.self) { _ in
+					GameScreen(gameMode: .Infinite)
 				}
 		}
 		.environment(navController)
