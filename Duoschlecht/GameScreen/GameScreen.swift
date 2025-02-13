@@ -39,13 +39,25 @@ struct GameLexemesContext<Content: View>: View {
 struct GameScreen: View {
 	@State var showCloseAlert: Bool = false
 	@Environment(\.dismiss) var dismiss
+	@State var points = Points()
 
 	let gameMode: GameMode
+
+	private func onAnswer(uiState: GameUiState, gender: Gender) {
+		let isCorrectAnswer = uiState.testAnswer(gender: gender)
+		points.awardPoints(isCorrectAnswer: isCorrectAnswer)
+	}
 
 	var body: some View {
 		return GameLexemesContext(count: 10) { uiState in
 			VStack(alignment: .leading) {
-				Header(correctAnswers: uiState.correctAnswers, answeredQuetions: uiState.currentLexemIndex, totalQuetions: uiState.testedLexemes.count, gameMode: gameMode)
+				Header(
+					correctAnswers: uiState.correctAnswers,
+					answeredQuetions: uiState.currentLexemIndex,
+					totalQuetions: uiState.testedLexemes.count,
+					gameMode: gameMode,
+					points: points.points
+				)
 
 				if let currentLexem = uiState.currentLexem {
 					VStack(alignment: .center, spacing: 8.0) {
@@ -61,7 +73,7 @@ struct GameScreen: View {
 							highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Male]!,
 							revertAfterPressDelay: ANSWER_DELAY
 						) {
-							uiState.testAnswer(gender: .Male)
+							onAnswer(uiState: uiState, gender: .Male)
 						}
 						GenderButton(
 							gender: .Female,
@@ -69,7 +81,7 @@ struct GameScreen: View {
 							highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Female]!,
 							revertAfterPressDelay: ANSWER_DELAY
 						) {
-							uiState.testAnswer(gender: .Female)
+							onAnswer(uiState: uiState, gender: .Female)
 						}
 						GenderButton(
 							gender: .Neuter,
@@ -77,7 +89,7 @@ struct GameScreen: View {
 							highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Neuter]!,
 							revertAfterPressDelay: ANSWER_DELAY
 						) {
-							uiState.testAnswer(gender: .Neuter)
+							onAnswer(uiState: uiState, gender: .Neuter)
 						}
 					}
 					.frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -87,6 +99,9 @@ struct GameScreen: View {
 			.modelContainer(DatabaseManager.shared.container)
 			.navigationBarBackButtonHidden(true)
 			.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode)
+			.onChange(of: uiState.currentLexem) {
+				points.startTimer()
+			}
 			.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
 				Button("Cancel", role: .cancel) {}
 				Button("Close", role: .destructive) {
@@ -103,6 +118,7 @@ private struct Header: View {
 	let totalQuetions: Int
 	let gameMode: GameMode
 	let timeAvailable: Int? = TIME_ATTACK_TIME_DEFAULT
+	let points: Int
 
 	private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -166,7 +182,7 @@ private struct Header: View {
 				Text("Points")
 					.font(.system(size: 16.0, weight: .medium))
 
-				Text("1000")
+				Text("\(points)")
 					.font(.system(size: 18.0, weight: .medium))
 			}
 			Spacer()

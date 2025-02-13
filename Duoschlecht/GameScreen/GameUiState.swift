@@ -43,7 +43,7 @@ import SwiftUI
 		self.testedLexemes = []
 	}
 
-	func testAnswer(gender: Gender) {
+	func testAnswer(gender: Gender)-> Bool {
 		if testedLexemes[currentLexemIndex].gender == gender {
 			correctAnswers += 1
 		} else {
@@ -53,6 +53,24 @@ import SwiftUI
 		DispatchQueue.main.asyncAfter(deadline: .now() + ANSWER_DELAY) {
 			self.highlightCorrectAnswer = false
 			self.currentLexemIndex += 1
+		}
+		
+		return testedLexemes[currentLexemIndex].gender == gender
+	}
+
+	private func mapTimeToPoints(elapsedTime: Int) -> Int {
+		if elapsedTime < 500 {
+			return 1000
+		} else if elapsedTime < 1000 {
+			return 800
+		} else if elapsedTime < 2000 {
+			return 500
+		} else if elapsedTime < 5000 {
+			return 300
+		} else if elapsedTime < 1000 {
+			return 200
+		} else {
+			return 100
 		}
 	}
 }
