@@ -13,12 +13,16 @@ import SwiftUI
 	init() {
 		self.path = NavigationPath()
 	}
-	
-	func navigateTo(data: any NavPath){
+
+	func navigateTo(data: any NavPath) {
+		if data is NavPaths.Home {
+			path = NavigationPath()
+		}
+		
 		path.append(data)
 	}
-	
-	func navigateBack(){
+
+	func navigateBack() {
 		path.removeLast()
 	}
 }

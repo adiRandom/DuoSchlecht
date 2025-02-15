@@ -9,25 +9,55 @@ import datalib
 import SwiftData
 import SwiftUI
 
-struct GameLexemesContext<Content: View>: View {
+struct GameScreen: View {
 	private let count: Int
+	private let gameMode: GameMode
+
+	@Environment(NavController.self) private var navController: NavController
 	@Query private var lexemes: [Lexem]
-	@ViewBuilder private let viewBuilder: (GameUiState) -> Content
+	@State var gameLexemes: GameUiState = .init()
+	@State var showCloseAlert: Bool = false
+	@State var points: Points = .init()
 
-	@State
-	var gameLexemes: GameUiState = .init()
-
-	init(count: Int, content: @escaping (GameUiState) -> Content) {
+	init(count: Int, gameMode: GameMode) {
 		self.count = count
-		self.viewBuilder = content
+		self.gameMode = gameMode
+		self.points = Points(gameMode: gameMode)
+	}
+
+	private func onAnswer(gender: Gender) {
+		let isCorrectAnswer = gameLexemes.testAnswer(gender: gender)
+		points.awardPoints(isCorrectAnswer: isCorrectAnswer)
+	}
+
+	private func onFinish() {
+		navController.navigateTo(data: NavPaths.EndGame(points: points))
 	}
 
 	var body: some View {
-		return viewBuilder(gameLexemes)
-			.modelContainer(DatabaseManager.shared.container)
-			.onChange(of: lexemes, initial: true) {
-				gameLexemes = getGameUiState()
+		return Group {
+			if gameLexemes.finished.not() {
+				GameScreenUi(
+					showCloseAlert: $showCloseAlert,
+					points: points,
+					uiState: gameLexemes,
+					gameMode: gameMode,
+					onAnswer: onAnswer
+				)
 			}
+		}
+		.modelContainer(DatabaseManager.shared.container)
+		.onChange(of: lexemes, initial: true) {
+			gameLexemes = getGameUiState()
+		}
+		.onChange(of: gameLexemes.currentLexem) {
+			points.startTimer()
+		}
+		.onChange(of: gameLexemes.finished) { _, finished in
+			if finished {
+				onFinish()
+			}
+		}
 	}
 
 	private func getGameUiState() -> GameUiState {
@@ -36,77 +66,67 @@ struct GameLexemesContext<Content: View>: View {
 	}
 }
 
-struct GameScreen: View {
-	@State var showCloseAlert: Bool = false
+struct GameScreenUi: View {
 	@Environment(\.dismiss) var dismiss
-	@State var points = Points()
-
+	@Binding var showCloseAlert: Bool
+	let points: Points
+	let uiState: GameUiState
 	let gameMode: GameMode
-
-	private func onAnswer(uiState: GameUiState, gender: Gender) {
-		let isCorrectAnswer = uiState.testAnswer(gender: gender)
-		points.awardPoints(isCorrectAnswer: isCorrectAnswer)
-	}
+	let onAnswer: (Gender) -> Void
 
 	var body: some View {
-		return GameLexemesContext(count: 10) { uiState in
-			VStack(alignment: .leading) {
-				Header(
-					correctAnswers: uiState.correctAnswers,
-					answeredQuetions: uiState.currentLexemIndex,
-					totalQuetions: uiState.testedLexemes.count,
-					gameMode: gameMode,
-					points: points.points
-				)
+		return VStack(alignment: .leading) {
+			Header(
+				correctAnswers: uiState.correctAnswers,
+				answeredQuetions: uiState.currentLexemIndex,
+				totalQuetions: uiState.testedLexemes.count,
+				gameMode: gameMode,
+				points: points.points
+			)
 
-				if let currentLexem = uiState.currentLexem {
-					VStack(alignment: .center, spacing: 8.0) {
-						Text(
-							currentLexem.word
-						)
-						.font(.system(size: 26.0, weight: Font.Weight.semibold))
-						.padding([.bottom], 128.0)
+			if let currentLexem = uiState.currentLexem {
+				VStack(alignment: .center, spacing: 8.0) {
+					Text(
+						currentLexem.word
+					)
+					.font(.system(size: 26.0, weight: Font.Weight.semibold))
+					.padding([.bottom], 128.0)
 
-						GenderButton(
-							gender: .Male,
-							wrongAnswer: uiState.isRightAnswer[.Male]!.not(),
-							highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Male]!,
-							revertAfterPressDelay: ANSWER_DELAY
-						) {
-							onAnswer(uiState: uiState, gender: .Male)
-						}
-						GenderButton(
-							gender: .Female,
-							wrongAnswer: uiState.isRightAnswer[.Female]!.not(),
-							highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Female]!,
-							revertAfterPressDelay: ANSWER_DELAY
-						) {
-							onAnswer(uiState: uiState, gender: .Female)
-						}
-						GenderButton(
-							gender: .Neuter,
-							wrongAnswer: uiState.isRightAnswer[.Neuter]!.not(),
-							highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Neuter]!,
-							revertAfterPressDelay: ANSWER_DELAY
-						) {
-							onAnswer(uiState: uiState, gender: .Neuter)
-						}
+					GenderButton(
+						gender: .Male,
+						wrongAnswer: uiState.isRightAnswer[.Male]!.not(),
+						highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Male]!,
+						revertAfterPressDelay: ANSWER_DELAY
+					) {
+						onAnswer(.Male)
 					}
-					.frame(maxWidth: .infinity, maxHeight: .infinity)
-					.padding([.leading, .trailing], 16.0)
+					GenderButton(
+						gender: .Female,
+						wrongAnswer: uiState.isRightAnswer[.Female]!.not(),
+						highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Female]!,
+						revertAfterPressDelay: ANSWER_DELAY
+					) { 
+						onAnswer(.Female)
+					}
+					GenderButton(
+						gender: .Neuter,
+						wrongAnswer: uiState.isRightAnswer[.Neuter]!.not(),
+						highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Neuter]!,
+						revertAfterPressDelay: ANSWER_DELAY
+					) {
+						onAnswer(.Neuter)
+					}
 				}
+				.frame(maxWidth: .infinity, maxHeight: .infinity)
+				.padding([.leading, .trailing], 16.0)
 			}
-			.modelContainer(DatabaseManager.shared.container)
-			.navigationBarBackButtonHidden(true)
-			.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode)
-			.onChange(of: uiState.currentLexem) {
-				points.startTimer()
-			}
-			.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
-				Button("Cancel", role: .cancel) {}
-				Button("Close", role: .destructive) {
-					dismiss()
-				}
+		}
+		.navigationBarBackButtonHidden(true)
+		.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode)
+		.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
+			Button("Cancel", role: .cancel) {}
+			Button("Close", role: .destructive) {
+				dismiss()
 			}
 		}
 	}
@@ -233,6 +253,6 @@ private extension View {
 }
 
 #Preview {
-	GameScreen(gameMode: .Quick)
+	GameScreen(count: 10, gameMode: .Quick)
 		.modelContainer(previewDatabsaeContainer)
 }

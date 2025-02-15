@@ -7,8 +7,11 @@ let DB_FILE = "database.sqlite"
 public struct DatabaseManager {
 	public static var shared = DatabaseManager()
 
-	static func getModelContext() -> ModelContext {
-		return ModelContext(DatabaseManager.shared.container)
+	static public func getModelContext() -> ModelContext {
+		let context =  ModelContext(DatabaseManager.shared.container)
+		context.autosaveEnabled = true
+		
+		return context
 	}
 
 	// The shared container for SwiftData

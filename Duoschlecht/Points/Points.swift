@@ -4,23 +4,32 @@
 //
 //  Created by Adrian Pascu on 13.02.2025.
 //
-import SwiftUI
+import SwiftData
+import Foundation
 
-@Observable
-public class Points: Equatable {
+@Model
+public final class Points: Equatable {
 	var points: Int = 0
-	public static func == (lhs: Points, rhs: Points) -> Bool {
-		return lhs.points == rhs.points
-	}
 	
-	private var timer = Date.nowMs()
+	@Attribute(.unique)
+	var gameMode: GameMode
+	
+	@Attribute(.ephemeral)
+	private var timer: Int64
+	
+	init(points: Int = 0, gameMode: GameMode = .Quick) {
+		self.points = points
+		self.gameMode = gameMode
+		self.timer = Date.nowMs()
+	}
+
 	
 	func startTimer() {
 		timer = Date.nowMs()
 	}
 	
 	func awardPoints(isCorrectAnswer: Bool) {
-		if isCorrectAnswer.not(){
+		if isCorrectAnswer.not() {
 			return
 		}
 		
@@ -44,3 +53,4 @@ public class Points: Equatable {
 		}
 	}
 }
+

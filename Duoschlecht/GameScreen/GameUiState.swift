@@ -31,6 +31,10 @@ import SwiftUI
 		]
 	}
 
+	var finished: Bool {
+		return currentLexem == nil
+	}
+
 	static func == (lhs: GameUiState, rhs: GameUiState) -> Bool {
 		return lhs.testedLexemes == rhs.testedLexemes && lhs.currentLexemIndex == rhs.currentLexemIndex && lhs.correctAnswers == rhs.correctAnswers && lhs.highlightCorrectAnswer == rhs.highlightCorrectAnswer
 	}
@@ -43,7 +47,7 @@ import SwiftUI
 		self.testedLexemes = []
 	}
 
-	func testAnswer(gender: Gender)-> Bool {
+	func testAnswer(gender: Gender) -> Bool {
 		if testedLexemes[currentLexemIndex].gender == gender {
 			correctAnswers += 1
 		} else {
@@ -54,7 +58,7 @@ import SwiftUI
 			self.highlightCorrectAnswer = false
 			self.currentLexemIndex += 1
 		}
-		
+
 		return testedLexemes[currentLexemIndex].gender == gender
 	}
 

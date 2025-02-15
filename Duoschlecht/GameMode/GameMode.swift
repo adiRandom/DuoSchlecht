@@ -5,7 +5,7 @@
 //  Created by Adrian Pascu on 07.02.2025.
 //
 
-enum GameMode: String {
+enum GameMode: String, Codable {
 	case Quick
 	case TimeAttack
 	case Infinite

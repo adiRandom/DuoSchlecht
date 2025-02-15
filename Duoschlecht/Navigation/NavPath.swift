@@ -11,4 +11,8 @@ enum NavPaths {
 	struct QuickGame: NavPath {}
 	struct TimeAttack: NavPath {}
 	struct Infinite: NavPath {}
+	struct Home: NavPath {}
+	struct EndGame: NavPath {
+		let points: Points
+	}
 }
