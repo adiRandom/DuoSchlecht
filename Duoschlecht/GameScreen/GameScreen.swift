@@ -17,7 +17,7 @@ struct GameScreen: View {
 	@Query private var lexemes: [Lexem]
 	@State var gameLexemes: GameUiState = .init()
 	@State var showCloseAlert: Bool = false
-	@State var points: Points = .init()
+	@State var points: Points = Points()
 
 	init(count: Int, gameMode: GameMode) {
 		self.count = count
@@ -105,7 +105,7 @@ struct GameScreenUi: View {
 						wrongAnswer: uiState.isRightAnswer[.Female]!.not(),
 						highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Female]!,
 						revertAfterPressDelay: ANSWER_DELAY
-					) { 
+					) {
 						onAnswer(.Female)
 					}
 					GenderButton(

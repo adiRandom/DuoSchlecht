@@ -8,11 +8,12 @@
 import datalib
 import SwiftData
 import SwiftUI
+import os
 
 extension Points {
-	private static func highScoreQuery(gameMode: GameMode) -> FetchDescriptor<Points> {
+	static func highScoreQuery(gameMode: GameMode) -> FetchDescriptor<Points> {
 		var descriptor = FetchDescriptor<Points>(predicate: #Predicate { points in
-			points.gameMode == gameMode
+			points.rawGameMode == gameMode.rawValue
 		}, sortBy: [SortDescriptor(\.points, order: .reverse)])
 		descriptor.fetchLimit = 1
 
@@ -26,18 +27,28 @@ extension Points {
 		} catch {
 			return true
 		}
-	}	
+	}
 
-	func saveHighScore(modelContext: ModelContext) {
+	func saveIfHighScore(modelContext: ModelContext) {
 		do {
+			let highScore = try modelContext.fetch(Points.highScoreQuery(gameMode: self.gameMode)).first
+			let isNewHighScore = (highScore?.points ?? 0) <= self.points
 			let gameMode = self.gameMode
-			try modelContext.delete(model: Points.self, where: #Predicate { points in
-				points.gameMode == gameMode
-			})
+
+			if isNewHighScore.not() {
+				return
+			}
+
+			if highScore != nil {
+				try modelContext.delete(model: Points.self, where: #Predicate { points in
+					points.gameMode == gameMode
+				})
+			}
+
 			modelContext.insert(self)
 			try modelContext.save()
 		} catch {
-			// No need to do anything
+			Logger().error("\(error.localizedDescription)")
 		}
 	}
 }

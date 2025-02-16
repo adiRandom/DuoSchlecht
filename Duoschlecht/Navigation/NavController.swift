@@ -17,6 +17,7 @@ import SwiftUI
 	func navigateTo(data: any NavPath) {
 		if data is NavPaths.Home {
 			path = NavigationPath()
+			return
 		}
 		
 		path.append(data)

@@ -5,16 +5,20 @@
 //  Created by Adrian Pascu on 19.01.2025.
 //
 
-import SwiftUI
-import SwiftData
 import datalib
+import SwiftData
+import SwiftUI
 
 @main
 struct DuoschlechtApp: App {
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
+	init() {
+		DatabaseManager.shared.configure(models: Points.self)
+	}
+
+	var body: some Scene {
+		WindowGroup {
+			ContentView()
+		}
 		.modelContainer(DatabaseManager.shared.container)
-    }
+	}
 }

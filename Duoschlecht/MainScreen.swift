@@ -6,12 +6,15 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct MainScreen: View {
 	@Environment(NavController.self) var navController: NavController
+	@Query var points: [Points]
 	
 	var body: some View {
 		VStack(spacing: 16.0) {
+			Text("\(points.count)")
 			GameModeButton(gameMode: .Quick) {
 				navController.navigateTo(data: NavPaths.QuickGame())
 			}

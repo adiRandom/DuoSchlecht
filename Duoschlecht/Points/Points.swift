@@ -4,26 +4,37 @@
 //
 //  Created by Adrian Pascu on 13.02.2025.
 //
-import SwiftData
 import Foundation
+import SwiftData
 
 @Model
 public final class Points: Equatable {
 	var points: Int = 0
 	
 	@Attribute(.unique)
-	var gameMode: GameMode
+	var rawGameMode: String
+	
+	var gameMode: GameMode {
+		get {
+			return GameMode(rawValue: rawGameMode) ?? .Quick
+		}
+		set {
+			rawGameMode = newValue.rawValue
+		}
+	}
 	
 	@Attribute(.ephemeral)
-	private var timer: Int64
+	private var timer: Int64 = Date.nowMs()
 	
-	init(points: Int = 0, gameMode: GameMode = .Quick) {
+	convenience init(points: Int = 0, gameMode: GameMode?) {
+		self.init(points: points, rawGameMode: gameMode?.rawValue ?? "Quick")
+	}
+	
+	init(points: Int = 0, rawGameMode: String = "Quick") {
 		self.points = points
-		self.gameMode = gameMode
-		self.timer = Date.nowMs()
+		self.rawGameMode = rawGameMode
 	}
 
-	
 	func startTimer() {
 		timer = Date.nowMs()
 	}
@@ -53,4 +64,3 @@ public final class Points: Equatable {
 		}
 	}
 }
-

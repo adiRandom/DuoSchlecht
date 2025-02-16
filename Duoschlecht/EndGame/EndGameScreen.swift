@@ -12,11 +12,8 @@ import SwiftUI
 struct EndGameScreen: View {
 	private let points: Points
 	@Environment(\.modelContext) private var modelContext: ModelContext
-	
 	@State private var isHighScore: Bool = false
-
-	@Environment(NavController.self)
-	var navControler: NavController
+	@Environment(NavController.self) var navControler: NavController
 	
 	init(points: Points) {
 		self.points = points
@@ -65,8 +62,8 @@ struct EndGameScreen: View {
 		.navigationBarBackButtonHidden()
 		.onAppear(){
 			loadQuery()
+			points.saveIfHighScore(modelContext: modelContext)
 		}
-		
 	}
 }
 
@@ -75,5 +72,4 @@ struct EndGameScreen: View {
 	EndGameScreen(points: Points(points: 10000, gameMode: GameMode.Quick))
 		.modelContainer(previewDatabsaeContainer)
 		.environment(NavController())
-		
 }

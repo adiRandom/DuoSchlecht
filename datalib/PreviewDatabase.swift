@@ -15,8 +15,8 @@ public let testLexemes = [
 
 public var previewDatabsaeContainer: ModelContainer {
 	do{
-		TranslationValueTransformer.register()
-		GenderValueTransformer.register()
+		TranslationValueTransformer().register()
+		GenderValueTransformer().register()
 		let config = ModelConfiguration(isStoredInMemoryOnly: true)
 		let modelContainer = try ModelContainer(for: Lexem.self, configurations: config)
 		

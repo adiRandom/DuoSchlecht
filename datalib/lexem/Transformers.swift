@@ -5,7 +5,7 @@
 //  Created by Adrian Pascu on 31.01.2025.
 //
 
-class TranslationValueTransformer: ValueTransformer {
+class TranslationValueTransformer: BaseValueTransformer {
 	override func transformedValue(_ value: Any?) -> Any? {
 		guard let array = value as? [String] else { return nil }
 		let arrAsString = array.joined(separator: ",") as NSString
@@ -35,14 +35,13 @@ class TranslationValueTransformer: ValueTransformer {
 		return true
 	}
 
-	static func register() {
-		let transformer = TranslationValueTransformer()
+	override func register() {
 		let name = NSValueTransformerName(rawValue: String(describing: TranslationValueTransformer.self))
-		ValueTransformer.setValueTransformer(transformer, forName: name)
+		ValueTransformer.setValueTransformer(self, forName: name)
 	}
 }
 
-class GenderValueTransformer: ValueTransformer {
+class GenderValueTransformer: BaseValueTransformer {
 	override func reverseTransformedValue(_ value: Any?) -> Any? {
 		guard let data = value as? Data else { return nil }
 		do {
@@ -71,9 +70,8 @@ class GenderValueTransformer: ValueTransformer {
 		return true
 	}
 
-	static func register() {
-		let transformer = GenderValueTransformer()
+	override func register() {
 		let name = NSValueTransformerName(rawValue: String(describing: GenderValueTransformer.self))
-		ValueTransformer.setValueTransformer(transformer, forName: name)
+		ValueTransformer.setValueTransformer(self, forName: name)
 	}
 }
