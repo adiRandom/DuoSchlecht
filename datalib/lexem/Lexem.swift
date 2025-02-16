@@ -20,7 +20,7 @@ public enum Gender: String, Codable {
 	}
 }
 
-public struct LexemDto {
+public struct LexemDto: Codable {
 	let text: String
 	let translations: [String]
 
@@ -31,7 +31,7 @@ public struct LexemDto {
 }
 
 @Model
-public final class Lexem: Equatable {
+public class Lexem: Equatable, Codable {
 	@Attribute(.unique)
 	public var word: String
 
@@ -44,9 +44,33 @@ public final class Lexem: Equatable {
 	@Attribute
 	public var imageUrl: String?
 
-	init(word: String, translations: [String], gender: Gender?) {
+	public init(word: String, translations: [String], gender: Gender?) {
 		self.word = word
 		self.translations = translations
 		self.gender = gender
+	}
+
+	public required init(from decoder: Decoder) throws {
+		let container = try decoder.container(keyedBy: CodingKeys.self)
+		
+		word = try container.decode(String.self, forKey: .word)
+		translations = try container.decode([String].self, forKey: .translations)
+		gender = try container.decodeIfPresent(Gender.self, forKey: .gender)
+		imageUrl = try container.decodeIfPresent(String.self, forKey: .imageUrl)
+	}
+
+	public func encode(to encoder: Encoder) throws {
+		var container = encoder.container(keyedBy: CodingKeys.self)
+		try container.encode(word, forKey: .word)
+		try container.encode(translations, forKey: .translations)
+		try container.encodeIfPresent(gender, forKey: .gender)
+		try container.encodeIfPresent(imageUrl, forKey: .imageUrl)
+	}
+
+	enum CodingKeys: CodingKey {
+		case word
+		case translations
+		case gender
+		case imageUrl
 	}
 }

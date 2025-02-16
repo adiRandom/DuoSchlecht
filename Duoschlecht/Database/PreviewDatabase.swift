@@ -2,10 +2,12 @@
 //  PreviewDatabase.swift
 //  Duoschlecht
 //
-//  Created by Adrian Pascu on 02.02.2025.
+//  Created by Adrian Pascu on 16.02.2025.
 //
 
+
 import SwiftData
+import datalib
 
 public let testLexemes = [
 	Lexem(word: "Test", translations: ["translation1"], gender: .Male),
@@ -13,12 +15,13 @@ public let testLexemes = [
 	Lexem(word: "TestLonger", translations: ["translation1"], gender: .Neuter)
 ]
 
+
 public var previewDatabsaeContainer: ModelContainer {
 	do{
 		TranslationValueTransformer().register()
 		GenderValueTransformer().register()
 		let config = ModelConfiguration(isStoredInMemoryOnly: true)
-		let modelContainer = try ModelContainer(for: Lexem.self, configurations: config)
+		let modelContainer = try ModelContainer(for: Lexem.self, Points.self, configurations: config)
 		
 		Task{ @MainActor in
 			let modelContext = modelContainer.mainContext

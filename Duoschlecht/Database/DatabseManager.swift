@@ -1,30 +1,16 @@
 import Foundation
 import SwiftData
 
-let SHARED_GROUP_ID = "group.3NTA26LD35.app.randomsoft.Duoschlecht"
 let DB_FILE = "database.sqlite"
-
-private let BASE_MODELS: [any PersistentModel.Type] = [Lexem.self]
-private let BASE_VALUE_TRANSFORMERS: [BaseValueTransformer] = [GenderValueTransformer(), TranslationValueTransformer()]
 
 public class DatabaseManager {
 	public static var shared = DatabaseManager()
 
 	@Lateinit
 	public var container: ModelContainer
-	
-	init(){
-		configure()
-	}
 
 	public func configure(models: any PersistentModel.Type..., valueTransformers: BaseValueTransformer...) {
-		var allModels = Array(BASE_MODELS)
-		allModels.append(contentsOf: models)
-		
-		var allValueTransformers = Array(BASE_VALUE_TRANSFORMERS)
-		allValueTransformers.append(contentsOf: valueTransformers)
-		
-		allValueTransformers.forEach{ transformer in
+		valueTransformers.forEach{ transformer in
 			transformer.register()
 		}
 
@@ -35,7 +21,7 @@ public class DatabaseManager {
 				fatalError("Unable to find shared app group container")
 			}
 
-			let schema = Schema(allModels)
+			let schema = Schema(models)
 
 			// Create the SwiftData model container
 			let configuration = ModelConfiguration(
@@ -44,9 +30,16 @@ public class DatabaseManager {
 
 			// Register your models here
 			self.container = try ModelContainer(for: schema, configurations: configuration)
+			
+			afterConfigure()
 		} catch {
 			fatalError("Failed to create SwiftData container: \(error)")
 		}
+	}
+	
+	private func afterConfigure(){
+		let context = DatabaseManager.getModelContext()
+		LexemService.shared.loadIntoDb(modelContext: context)
 	}
 
 	public static func getModelContext() -> ModelContext {

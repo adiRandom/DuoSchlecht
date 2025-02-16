@@ -31,7 +31,7 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
 		Task {
 			let lexemes = try await apiClient.getKnownWords()
 			let dtos = lexemes.map{return LexemDto(text: $0.text, translations: $0.translations)}
-			await LexemRepository.shared.saveLexemes(lexemes: dtos)
+			await LexemService.shared.saveLexemes(lexemes: dtos)
 			onComplete()
 		}
 	}

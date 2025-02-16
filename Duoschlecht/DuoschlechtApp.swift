@@ -12,7 +12,8 @@ import SwiftUI
 @main
 struct DuoschlechtApp: App {
 	init() {
-		DatabaseManager.shared.configure(models: Points.self)
+		DatabaseManager.shared.configure(models: Lexem.self, Points.self,
+										 valueTransformers: GenderValueTransformer(), TranslationValueTransformer())
 	}
 
 	var body: some Scene {
