@@ -974,8 +974,8 @@
             filePath = "Duoschlecht/GameMode/GameModeButton.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "30"
-            endingLineNumber = "30"
+            startingLineNumber = "29"
+            endingLineNumber = "29"
             landmarkName = "highScore"
             landmarkType = "24">
          </BreakpointContent>
@@ -990,8 +990,8 @@
             filePath = "Duoschlecht/GameMode/GameModeButton.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "31"
-            endingLineNumber = "31"
+            startingLineNumber = "30"
+            endingLineNumber = "30"
             landmarkName = "highScore"
             landmarkType = "24">
          </BreakpointContent>
@@ -1006,8 +1006,8 @@
             filePath = "Duoschlecht/GameMode/GameModeButton.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "38"
-            endingLineNumber = "38"
+            startingLineNumber = "37"
+            endingLineNumber = "37"
             landmarkName = "init(gameMode:onClick:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -1490,36 +1490,6 @@
             endingLineNumber = "45"
             landmarkName = "saveToFile(lexemes:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "4DE0BCAB-C111-4137-B08F-125F1C59AAB7 - 88a53e92776c82b4"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "datalib.LexemService.saveToFile(lexemes: Swift.Array&lt;datalib.Lexem&gt;) -&gt; ()"
-                  moduleName = "datalib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/datalib/lexem/LexemService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "45"
-                  endingLineNumber = "45">
-               </Location>
-               <Location
-                  uuid = "4DE0BCAB-C111-4137-B08F-125F1C59AAB7 - 88a53e92776c82b4"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "datalib.LexemService.saveToFile(lexemes: Swift.Array&lt;datalib.Lexem&gt;) -&gt; ()"
-                  moduleName = "datalib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/datalib/lexem/LexemService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "45"
-                  endingLineNumber = "45">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy

@@ -8,8 +8,12 @@
 protocol NavPath: Hashable {}
 
 enum NavPaths {
-	struct QuickGame: NavPath {}
-	struct TimeAttack: NavPath {}
+	struct QuickGame: NavPath {
+		let wordCount: Int
+	}
+	struct TimeAttack: NavPath {
+		let time: Int
+	}
 	struct Infinite: NavPath {}
 	struct Home: NavPath {}
 	struct EndGame: NavPath {

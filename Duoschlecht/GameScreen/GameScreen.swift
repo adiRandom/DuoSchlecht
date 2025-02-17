@@ -10,18 +10,34 @@ import SwiftData
 import SwiftUI
 
 struct GameScreen: View {
-	private let count: Int
+	private let wordCount: Int?
+	private let time: Int?
 	private let gameMode: GameMode
 
 	@Environment(NavController.self) private var navController: NavController
 	@Query private var lexemes: [Lexem]
 	@State var gameLexemes: GameUiState = .init()
 	@State var showCloseAlert: Bool = false
-	@State var points: Points = Points()
+	@State var points: Points = .init()
 
-	init(count: Int, gameMode: GameMode) {
-		self.count = count
+	init(wordCount: Int, gameMode: GameMode) {
+		self.wordCount = wordCount
+		self.time = nil
 		self.gameMode = gameMode
+		self.points = Points(gameMode: gameMode)
+	}
+
+	init(time: Int, gameMode: GameMode) {
+		self.gameMode = gameMode
+		self.wordCount = nil
+		self.time = time
+		self.points = Points(gameMode: gameMode)
+	}
+	
+	init(gameMode: GameMode){
+		self.gameMode = gameMode
+		self.wordCount = nil
+		self.time = nil
 		self.points = Points(gameMode: gameMode)
 	}
 
@@ -39,10 +55,12 @@ struct GameScreen: View {
 			if gameLexemes.finished.not() {
 				GameScreenUi(
 					showCloseAlert: $showCloseAlert,
+					time: time,
 					points: points,
 					uiState: gameLexemes,
 					gameMode: gameMode,
-					onAnswer: onAnswer
+					onAnswer: onAnswer,
+					onFinish: onFinish
 				)
 			}
 		}
@@ -61,7 +79,8 @@ struct GameScreen: View {
 	}
 
 	private func getGameUiState() -> GameUiState {
-		let randomLexems = lexemes.isEmpty ? [] : (0 ..< count).map { _ in lexemes.randomElement()! }
+		let lexemCount = wordCount ?? lexemes.count
+		let randomLexems = lexemes.isEmpty ? [] : (0 ..< lexemCount).map { _ in lexemes.randomElement()! }
 		return GameUiState(testedLexemes: randomLexems)
 	}
 }
@@ -69,10 +88,12 @@ struct GameScreen: View {
 struct GameScreenUi: View {
 	@Environment(\.dismiss) var dismiss
 	@Binding var showCloseAlert: Bool
+	let time: Int?
 	let points: Points
 	let uiState: GameUiState
 	let gameMode: GameMode
 	let onAnswer: (Gender) -> Void
+	let onFinish: () -> Void
 
 	var body: some View {
 		return VStack(alignment: .leading) {
@@ -81,6 +102,7 @@ struct GameScreenUi: View {
 				answeredQuetions: uiState.currentLexemIndex,
 				totalQuetions: uiState.testedLexemes.count,
 				gameMode: gameMode,
+				timeAvailable: time,
 				points: points.points
 			)
 
@@ -122,7 +144,9 @@ struct GameScreenUi: View {
 			}
 		}
 		.navigationBarBackButtonHidden(true)
-		.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode)
+		.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode) {
+			onFinish()
+		}
 		.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
 			Button("Cancel", role: .cancel) {}
 			Button("Close", role: .destructive) {
@@ -137,7 +161,7 @@ private struct Header: View {
 	let answeredQuetions: Int
 	let totalQuetions: Int
 	let gameMode: GameMode
-	let timeAvailable: Int? = TIME_ATTACK_TIME_DEFAULT
+	let timeAvailable: Int?
 	let points: Int
 
 	private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
@@ -228,7 +252,15 @@ private struct Header: View {
 }
 
 private extension View {
-	func showToolbar(showCloseAlert: Binding<Bool>, gameMode: GameMode) -> some View {
+	private func onXBtnPress(showCloseAlert: Binding<Bool>, gameMode: GameMode, onFinishGame: @escaping () -> Void) {
+		if gameMode == .Infinite {
+			onFinishGame()
+		} else {
+			showCloseAlert.wrappedValue = true
+		}
+	}
+
+	func showToolbar(showCloseAlert: Binding<Bool>, gameMode: GameMode, onFinishGame: @escaping () -> Void) -> some View {
 		let title = switch gameMode {
 		case .Quick: "Quick Game"
 		case .TimeAttack: "Time Attack"
@@ -242,7 +274,7 @@ private extension View {
 
 			ToolbarItem(placement: .navigationBarLeading) {
 				Button(action: {
-					showCloseAlert.wrappedValue = true
+					onXBtnPress(showCloseAlert: showCloseAlert, gameMode: gameMode, onFinishGame: onFinishGame)
 				}) {
 					Image(systemName: "xmark")
 						.foregroundColor(.blue)
@@ -253,6 +285,6 @@ private extension View {
 }
 
 #Preview {
-	GameScreen(count: 10, gameMode: .Quick)
+	GameScreen(wordCount: 10, gameMode: .Quick)
 		.modelContainer(previewDatabsaeContainer)
 }

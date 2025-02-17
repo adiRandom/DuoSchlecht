@@ -25,7 +25,6 @@ public struct GameModeButton: View {
 	let onClick: ()->Void
 
 	@Query() private var highScores: [Points]
-	// TODO: This doesn't load
 	private var highScore: String {
 		guard let score = highScores.first else { return "-" }
 		return String(describing: score.points)
@@ -40,7 +39,6 @@ public struct GameModeButton: View {
 
 	public var body: some View {
 		HStack(alignment: .center) {
-			Text("\(highScores.count)")
 			Image(GAME_MODE_IMAGES[gameMode]!)
 				.resizable()
 				.frame(width: 128.0, height: 128.0)
