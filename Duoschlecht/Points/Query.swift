@@ -41,7 +41,7 @@ extension Points {
 
 			if highScore != nil {
 				try modelContext.delete(model: Points.self, where: #Predicate { points in
-					points.gameMode == gameMode
+					points.rawGameMode == gameMode.rawValue
 				})
 			}
 

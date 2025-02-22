@@ -16,29 +16,35 @@ struct GameScreen: View {
 
 	@Environment(NavController.self) private var navController: NavController
 	@Query private var lexemes: [Lexem]
-	@State var gameLexemes: GameUiState = .init()
+	@State var gameLexemes: GameUiState
 	@State var showCloseAlert: Bool = false
-	@State var points: Points = .init()
+	@State var points: Points
 
 	init(wordCount: Int, gameMode: GameMode) {
 		self.wordCount = wordCount
 		self.time = nil
 		self.gameMode = gameMode
 		self.points = Points(gameMode: gameMode)
+		self.gameLexemes = .init()
 	}
 
 	init(time: Int, gameMode: GameMode) {
 		self.gameMode = gameMode
 		self.wordCount = nil
 		self.time = time
+		self.gameLexemes = .init()
 		self.points = Points(gameMode: gameMode)
 	}
-	
-	init(gameMode: GameMode){
+
+	init(gameMode: GameMode) {
 		self.gameMode = gameMode
 		self.wordCount = nil
 		self.time = nil
+		self.gameLexemes = .init()
 		self.points = Points(gameMode: gameMode)
+		
+		
+		print("Hello")
 	}
 
 	private func onAnswer(gender: Gender) {
@@ -46,11 +52,21 @@ struct GameScreen: View {
 		points.awardPoints(isCorrectAnswer: isCorrectAnswer)
 	}
 
-	private func onFinish() {
+	private func onFinish(points: Points) {
+		// TODO: This is called with quick for infinite (and maybe time attack :shrug) but with correct points value
 		navController.navigateTo(data: NavPaths.EndGame(points: points))
 	}
 
+	private struct FinishOnChangeState: Equatable {
+		let points: Points
+		let finished: Bool
+	}
+
 	var body: some View {
+		let finishOnChangeState = FinishOnChangeState(
+			points: points, finished: gameLexemes.finished
+		)
+
 		return Group {
 			if gameLexemes.finished.not() {
 				GameScreenUi(
@@ -71,9 +87,9 @@ struct GameScreen: View {
 		.onChange(of: gameLexemes.currentLexem) {
 			points.startTimer()
 		}
-		.onChange(of: gameLexemes.finished) { _, finished in
-			if finished {
-				onFinish()
+		.onChange(of: finishOnChangeState) { _, newState in
+			if newState.finished {
+				onFinish(points: newState.points)
 			}
 		}
 	}
@@ -93,7 +109,7 @@ struct GameScreenUi: View {
 	let uiState: GameUiState
 	let gameMode: GameMode
 	let onAnswer: (Gender) -> Void
-	let onFinish: () -> Void
+	let onFinish: (Points) -> Void
 
 	var body: some View {
 		return VStack(alignment: .leading) {
@@ -145,7 +161,7 @@ struct GameScreenUi: View {
 		}
 		.navigationBarBackButtonHidden(true)
 		.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode) {
-			onFinish()
+			onFinish(points)
 		}
 		.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
 			Button("Cancel", role: .cancel) {}
