@@ -8,10 +8,10 @@
 import datalib
 import SwiftData
 import SwiftUI
+import Combine
 
 struct GameScreen: View {
 	private let wordCount: Int?
-	private let time: Int?
 	private let gameMode: GameMode
 
 	@Environment(NavController.self) private var navController: NavController
@@ -19,10 +19,11 @@ struct GameScreen: View {
 	@State var gameLexemes: GameUiState
 	@State var showCloseAlert: Bool = false
 	@State var points: Points
+	@State var elapsedTime: Int = 0
+	@State var timeAttackTimer: TimeAttackTimer? = nil
 
 	init(wordCount: Int, gameMode: GameMode) {
 		self.wordCount = wordCount
-		self.time = nil
 		self.gameMode = gameMode
 		self.points = Points(gameMode: gameMode)
 		self.gameLexemes = .init()
@@ -31,20 +32,17 @@ struct GameScreen: View {
 	init(time: Int, gameMode: GameMode) {
 		self.gameMode = gameMode
 		self.wordCount = nil
-		self.time = time
 		self.gameLexemes = .init()
 		self.points = Points(gameMode: gameMode)
+	
+		self._timeAttackTimer = State(initialValue:TimeAttackTimer(time: time))
 	}
 
 	init(gameMode: GameMode) {
 		self.gameMode = gameMode
 		self.wordCount = nil
-		self.time = nil
 		self.gameLexemes = .init()
 		self.points = Points(gameMode: gameMode)
-		
-		
-		print("Hello")
 	}
 
 	private func onAnswer(gender: Gender) {
@@ -52,26 +50,16 @@ struct GameScreen: View {
 		points.awardPoints(isCorrectAnswer: isCorrectAnswer)
 	}
 
-	private func onFinish(points: Points) {
-		// TODO: This is called with quick for infinite (and maybe time attack :shrug) but with correct points value
+	private func onFinish() {
 		navController.navigateTo(data: NavPaths.EndGame(points: points))
 	}
-
-	private struct FinishOnChangeState: Equatable {
-		let points: Points
-		let finished: Bool
-	}
-
+	
 	var body: some View {
-		let finishOnChangeState = FinishOnChangeState(
-			points: points, finished: gameLexemes.finished
-		)
-
 		return Group {
 			if gameLexemes.finished.not() {
 				GameScreenUi(
 					showCloseAlert: $showCloseAlert,
-					time: time,
+					timer: timeAttackTimer,
 					points: points,
 					uiState: gameLexemes,
 					gameMode: gameMode,
@@ -87,10 +75,13 @@ struct GameScreen: View {
 		.onChange(of: gameLexemes.currentLexem) {
 			points.startTimer()
 		}
-		.onChange(of: finishOnChangeState) { _, newState in
-			if newState.finished {
-				onFinish(points: newState.points)
+		.onChange(of: gameLexemes.finished) { _, finished in
+			if finished {
+				onFinish()
 			}
+		}
+		.onReceive(timeAttackTimer?.timeElapsed ?? PassthroughSubject<Void, Never>()){_ in
+			onFinish()
 		}
 	}
 
@@ -104,21 +95,21 @@ struct GameScreen: View {
 struct GameScreenUi: View {
 	@Environment(\.dismiss) var dismiss
 	@Binding var showCloseAlert: Bool
-	let time: Int?
+	let timer: TimeAttackTimer?
 	let points: Points
 	let uiState: GameUiState
 	let gameMode: GameMode
 	let onAnswer: (Gender) -> Void
-	let onFinish: (Points) -> Void
+	let onFinish: () -> Void
 
 	var body: some View {
 		return VStack(alignment: .leading) {
-			Header(
+			GameScreenHeader(
 				correctAnswers: uiState.correctAnswers,
 				answeredQuetions: uiState.currentLexemIndex,
 				totalQuetions: uiState.testedLexemes.count,
 				gameMode: gameMode,
-				timeAvailable: time,
+				timeAttackTimer: timer,
 				points: points.points
 			)
 
@@ -161,108 +152,13 @@ struct GameScreenUi: View {
 		}
 		.navigationBarBackButtonHidden(true)
 		.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode) {
-			onFinish(points)
+			onFinish()
 		}
 		.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
 			Button("Cancel", role: .cancel) {}
 			Button("Close", role: .destructive) {
 				dismiss()
 			}
-		}
-	}
-}
-
-private struct Header: View {
-	let correctAnswers: Int
-	let answeredQuetions: Int
-	let totalQuetions: Int
-	let gameMode: GameMode
-	let timeAvailable: Int?
-	let points: Int
-
-	private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-
-	@State
-	var correctFontSize: CGFloat = REGULAR_CORRECT_SIZE
-	func onCorrectIncrement() {
-		withAnimation(.snappy(duration: CORRECT_ANSWER_ANIMATION_DURATION)) {
-			correctFontSize = LARGE_CORRECT_SIZE
-		}
-
-		DispatchQueue.main.asyncAfter(deadline: .now() + CORRECT_ANSWER_ANIMATION_DURATION + CORRECT_ANSWER_ANIMATION_HOLD_DURATION) {
-			withAnimation(.snappy(duration: CORRECT_ANSWER_ANIMATION_DURATION)) {
-				correctFontSize = REGULAR_CORRECT_SIZE
-			}
-		}
-	}
-
-	@State
-	var elapsedTime: Int = 0
-	var progress: Float {
-		switch gameMode {
-		case .Infinite:
-			return 0.0
-		case .TimeAttack:
-			return Float(elapsedTime) / Float(timeAvailable ?? 1)
-		case .Quick:
-			return Float(answeredQuetions) / Float(totalQuetions)
-		}
-	}
-
-	var progressText: String {
-		switch gameMode {
-		case .Infinite:
-			return ""
-		case .TimeAttack:
-			guard let unwrappedTimeAvaialble = timeAvailable else {
-				return ""
-			}
-
-			let remainingTime = (unwrappedTimeAvaialble - elapsedTime)
-			let minutes = remainingTime / 60
-			let seconds = remainingTime % 60
-
-			return String(format: "%02d:%02d", minutes, seconds)
-		case .Quick:
-			return "\(answeredQuetions)"
-		}
-	}
-
-	var body: some View {
-		HStack {
-			VStack(alignment: .center) {
-				Text("✅ \(correctAnswers)")
-					.font(.system(size: correctFontSize, weight: .medium))
-					.foregroundStyle(Color(hex: 0x37d447))
-			}
-			.frame(width: 72.0, height: 42.0)
-
-			Spacer()
-			VStack(spacing: 4.0) {
-				Text("Points")
-					.font(.system(size: 16.0, weight: .medium))
-
-				Text("\(points)")
-					.font(.system(size: 18.0, weight: .medium))
-			}
-			Spacer()
-
-			if gameMode != .Infinite {
-				ZStack(alignment: .center) {
-					CircularProgressBar(progress: Double(progress), lineWidth: gameMode == .TimeAttack ? 5.0 : 10.0, size: 48.0)
-					Text(progressText)
-						.font(.system(size: 14.0, weight: .regular))
-						.foregroundStyle(Color.blue)
-				}
-			}
-		}
-		.padding([.trailing], gameMode == .Infinite ? 64.0 : 16.0)
-		.padding([.top], -42.0)
-		.onChange(of: correctAnswers) {
-			onCorrectIncrement()
-		}
-		.onReceive(timer) { _ in
-			elapsedTime += 1
 		}
 	}
 }

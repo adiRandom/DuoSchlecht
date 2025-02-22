@@ -3,10 +3,21 @@
    version = "1.0">
    <ContextStates>
       <ContextState
-         contextName = "Points.saveIfHighScore(modelContext:):Query.swift">
+         contextName = "GameScreen.init(time:gameMode:):GameScreen.swift">
          <PersistentStrings>
             <PersistentString
-               value = "self.points">
+               value = "self.timeAttackTimer">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "GameScreenUi.onFinishInifinity():GameScreen.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "points">
+            </PersistentString>
+            <PersistentString
+               value = "points.gameMode">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -19,21 +30,53 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "closure #1 in closure #1 in closure #1 in ContentView.body.getter:ContentView.swift">
-      </ContextState>
-      <ContextState
-         contextName = "LexemRepository.saveLexemes(lexemes:):LexemRepository.swift">
+         contextName = "Points.isHighScore(modelContext:):Query.swift">
          <PersistentStrings>
             <PersistentString
-               value = "lexem.word">
+               value = "self.points">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "GameScreen.onFinish():GameScreen.swift">
+         contextName = "GameLexemesState.randomLexems.getter:GameLexemes.swift">
          <PersistentStrings>
             <PersistentString
-               value = "points.rawGameMode">
+               value = "lexemes">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "GameScreen.onFinish(points:):GameScreen.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "points.gameMode">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "Points.__allocating_init(points:gameMode:):Points.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "GameMode(rawValue:&quot;Infinite&quot;) ">
+            </PersistentString>
+            <PersistentString
+               value = "gameMode?.rawValue">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in GameScreenUi.body.getter:GameScreen.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "points.gameMode">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #3 in GameScreenHeader.body.getter:Header.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "timeAttackTimer">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -42,6 +85,14 @@
          <PersistentStrings>
             <PersistentString
                value = "points.gameMode">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "GameScreen.onFinish():GameScreen.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "points.rawGameMode">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -63,70 +114,10 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "SafariWebExtensionHandler.getLexemes(message:):SafariWebExtensionHandler.swift">
-      </ContextState>
-      <ContextState
-         contextName = "ApiClient.performRequest&lt;Duoschlecht_Sync.CourseDataResponse&gt;(_:):ApiClient.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "httpResponse.statusCode">
-            </PersistentString>
-            <PersistentString
-               value = "request.url">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "Points.isHighScore(modelContext:):Query.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "self.points">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
          contextName = "GameModeButton.highScore.getter:GameModeButton.swift">
          <PersistentStrings>
             <PersistentString
                value = "highScores">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "Points.__allocating_init(points:gameMode:):Points.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "GameMode(rawValue:&quot;Infinite&quot;) ">
-            </PersistentString>
-            <PersistentString
-               value = "gameMode?.rawValue">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "GameScreen.onFinish(points:):GameScreen.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "points.gameMode">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "TranslationValueTransformer.transformedValue(_:):Lexem.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "array.joined(separator: &quot;,&quot;)">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "GameScreenUi.onFinishInifinity():GameScreen.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "points">
-            </PersistentString>
-            <PersistentString
-               value = "points.gameMode">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -148,18 +139,43 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "closure #1 in GameScreenUi.body.getter:GameScreen.swift">
+         contextName = "SafariWebExtensionHandler.getLexemes(message:):SafariWebExtensionHandler.swift">
+      </ContextState>
+      <ContextState
+         contextName = "TranslationValueTransformer.transformedValue(_:):Lexem.swift">
          <PersistentStrings>
             <PersistentString
-               value = "points.gameMode">
+               value = "array.joined(separator: &quot;,&quot;)">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "GameLexemesState.randomLexems.getter:GameLexemes.swift">
+         contextName = "Points.saveIfHighScore(modelContext:):Query.swift">
          <PersistentStrings>
             <PersistentString
-               value = "lexemes">
+               value = "self.points">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in closure #1 in closure #1 in ContentView.body.getter:ContentView.swift">
+      </ContextState>
+      <ContextState
+         contextName = "LexemRepository.saveLexemes(lexemes:):LexemRepository.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "lexem.word">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "ApiClient.performRequest&lt;Duoschlecht_Sync.CourseDataResponse&gt;(_:):ApiClient.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "httpResponse.statusCode">
+            </PersistentString>
+            <PersistentString
+               value = "request.url">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
