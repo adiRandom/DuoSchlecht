@@ -8,8 +8,6 @@
 import SwiftData
 import SwiftUI
 
-private let WORDS_DEFAULT = 10
-
 struct MainScreen: View {
 	@Environment(NavController.self) var navController: NavController
 	@Query private var points: [Points]

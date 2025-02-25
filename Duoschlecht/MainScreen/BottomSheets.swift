@@ -89,7 +89,14 @@ extension View {
 
 	func selectorSheetForQuickGame(isPresented: Binding<Bool>, words: Binding<Int>, navController: NavController) -> some View {
 		let config = PresentBottomSheetConfig(
-			isPresented: isPresented, value: words, valueFormated: "\(words.wrappedValue)", increment: WORDS_INCREMENT, navController: navController, title: "How many words\n do you want to practice?", destination: NavPaths.QuickGame(wordCount: words.wrappedValue)
+			isPresented: isPresented,
+			value: words,
+			valueFormated: "\(words.wrappedValue)",
+			increment: WORDS_INCREMENT,
+			navController: navController,
+			title: "How many words\n do you want to practice?",
+			destination: NavPaths.QuickGame(wordCount: words.wrappedValue),
+			onStart: { UserDefaultsWrapper.words = words.wrappedValue }
 		)
 
 		return presentBottomSheet(for: config)
