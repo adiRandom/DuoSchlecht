@@ -91,14 +91,14 @@
 		0A70BCF52D620E9200ADCAD2 /* Exceptions for "Duoschlecht" folder in "Duoschlecht" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Database/DatabseManager.swift,
+				Data/DatabseManager.swift,
 			);
 			target = 0A1511B92D3D2D1200D51682 /* Duoschlecht */;
 		};
 		0A70BCF62D620E9200ADCAD2 /* Exceptions for "Duoschlecht" folder in "datalib" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Database/DatabseManager.swift,
+				Data/DatabseManager.swift,
 			);
 			target = 0A9B93522D498CA9005B802B /* datalib */;
 		};

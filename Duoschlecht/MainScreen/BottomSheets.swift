@@ -17,6 +17,18 @@ private struct PresentBottomSheetConfig {
 	let navController: NavController
 	let title: String
 	let destination: any NavPath
+	let onStart: (() -> Void)?
+
+	init(isPresented: Binding<Bool>, value: Binding<Int>, valueFormated: String, increment: Int, navController: NavController, title: String, destination: any NavPath, onStart: (() -> Void)? = nil) {
+		self.isPresented = isPresented
+		self.value = value
+		self.valueFormated = valueFormated
+		self.increment = increment
+		self.navController = navController
+		self.title = title
+		self.destination = destination
+		self.onStart = onStart
+	}
 }
 
 extension View {
@@ -58,6 +70,7 @@ extension View {
 				.padding([.bottom], 12.0)
 				Button(action: {
 					config.isPresented.wrappedValue = false
+					config.onStart?()
 					config.navController.navigateTo(data: config.destination)
 				}) {
 					Text("Start")
@@ -87,7 +100,13 @@ extension View {
 		let minutes = time.wrappedValue / 60
 
 		let config = PresentBottomSheetConfig(
-			isPresented: isPresented, value: time, valueFormated: "\(minutes):\(seconds)", increment: WORDS_INCREMENT, navController: navController, title: "For how long\n do you want to practice?", destination: NavPaths.TimeAttack(time: time.wrappedValue)
+			isPresented: isPresented, value: time,
+			valueFormated: "\(minutes):\(seconds)",
+			increment: WORDS_INCREMENT,
+			navController: navController,
+			title: "For how long\n do you want to practice?",
+			destination: NavPaths.TimeAttack(time: time.wrappedValue),
+			onStart: { UserDefaultsWrapper.lastTime = time.wrappedValue }
 		)
 
 		return presentBottomSheet(for: config)
