@@ -12,7 +12,7 @@ struct MainScreen: View {
 	@Environment(NavController.self) var navController: NavController
 	@Query private var points: [Points]
 	@State private var selectedGameMode: GameMode?
-	@State private var wordsForGamemode: Int = WORDS_DEFAULT
+	@State private var wordsForGamemode: Int = UserDefaultsWrapper.words
 	@State private var timeForGamemode: Int = UserDefaultsWrapper.lastTime
 	
 	private var showSelectorForQuickGame: Binding<Bool> {

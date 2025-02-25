@@ -61,20 +61,4 @@ import SwiftUI
 
 		return testedLexemes[currentLexemIndex].gender == gender
 	}
-
-	private func mapTimeToPoints(elapsedTime: Int) -> Int {
-		if elapsedTime < 500 {
-			return 1000
-		} else if elapsedTime < 1000 {
-			return 800
-		} else if elapsedTime < 2000 {
-			return 500
-		} else if elapsedTime < 5000 {
-			return 300
-		} else if elapsedTime < 1000 {
-			return 200
-		} else {
-			return 100
-		}
-	}
 }

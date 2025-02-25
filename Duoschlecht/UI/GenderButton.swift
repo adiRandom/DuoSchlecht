@@ -25,7 +25,7 @@ struct GenderButton: View {
 	let action: () -> Void
 	let hightlight: Bool
 	let revertAfterPressDelay: Double
-
+	
 	init(
 		gender: Gender,
 		wrongAnswer: Bool,
@@ -43,6 +43,7 @@ struct GenderButton: View {
 	}
 
 	@State private var isPressed = false
+	@State private var isClickable = true
 
 	var backgroundPressedColor: Color {
 		isWrongAnswer ? WRONG_COLOR : borderColor
@@ -51,20 +52,29 @@ struct GenderButton: View {
 	var borderColorToUse: Color {
 		isPressed && isWrongAnswer ? WRONG_COLOR : borderColor
 	}
+	
+	private func onClick(){
+		if isClickable.not(){
+			return
+		}
+		
+		isClickable = false
+		withAnimation(.easeInOut) {
+			isPressed.toggle()
+		}
+
+		DispatchQueue.main.asyncAfter(deadline: .now() + revertAfterPressDelay) {
+			withAnimation {
+				self.isPressed.toggle()
+				isClickable = true
+			}
+		}
+		
+		action()
+	}
 
 	var body: some View {
-		Button(action: {
-			withAnimation(.easeInOut) {
-				isPressed.toggle()
-			}
-
-			DispatchQueue.main.asyncAfter(deadline: .now() + revertAfterPressDelay) {
-				withAnimation {
-					self.isPressed.toggle()
-				}
-			}
-			action()
-		}) {
+		Button(action: self.onClick) {
 			Text(title)
 				.font(.system(size: 18, weight: .medium))
 				.foregroundColor(isPressed || hightlight ? textColorOnClick : borderColor)
