@@ -7,7 +7,6 @@
 
 
 import SwiftData
-import datalib
 
 public let testLexemes = [
 	Lexem(word: "Test", translations: ["translation1"], gender: .Male),

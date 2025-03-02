@@ -1,0 +1,12 @@
+{
+  "data" : [
+    {
+      "filename" : "german_nouns_filtered_new.json",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

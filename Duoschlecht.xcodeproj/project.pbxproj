@@ -7,34 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0A1511E92D3D2D2B00D51682 /* Duoschlecht-Sync.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0A1511D12D3D2D2B00D51682 /* Duoschlecht-Sync.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		0A9B935B2D498CA9005B802B /* datalib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A9B93532D498CA9005B802B /* datalib.framework */; };
-		0A9B935C2D498CA9005B802B /* datalib.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 0A9B93532D498CA9005B802B /* datalib.framework */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		0AB862352D4C177800B05755 /* datalib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A9B93532D498CA9005B802B /* datalib.framework */; };
-		0AB862362D4C177800B05755 /* datalib.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 0A9B93532D498CA9005B802B /* datalib.framework */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0A7303A52D73272F0051DF12 /* libDuolingoApi.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A73038E2D7327100051DF12 /* libDuolingoApi.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		0A1511E72D3D2D2B00D51682 /* PBXContainerItemProxy */ = {
+		0A7303A62D73272F0051DF12 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 0A1511B22D3D2D1200D51682 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 0A1511D02D3D2D2B00D51682;
-			remoteInfo = "Duoschlecht-Sync";
-		};
-		0A9B93592D498CA9005B802B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 0A1511B22D3D2D1200D51682 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 0A9B93522D498CA9005B802B;
-			remoteInfo = datalib;
-		};
-		0A9B93662D498CDB005B802B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 0A1511B22D3D2D1200D51682 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 0A9B93522D498CA9005B802B;
-			remoteInfo = datalib;
+			remoteGlobalIDString = 0A73038D2D7327100051DF12;
+			remoteInfo = DuolingoApi;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -45,9 +27,17 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				0A1511E92D3D2D2B00D51682 /* Duoschlecht-Sync.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0A73038C2D7327100051DF12 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "include/$(PRODUCT_NAME)";
+			dstSubfolderSpec = 16;
+			files = (
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		0A9B93612D498CA9005B802B /* Embed Frameworks */ = {
@@ -56,18 +46,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				0A9B935C2D498CA9005B802B /* datalib.framework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0AB862372D4C177800B05755 /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				0AB862362D4C177800B05755 /* datalib.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -76,69 +54,18 @@
 
 /* Begin PBXFileReference section */
 		0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Duoschlecht.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		0A1511D12D3D2D2B00D51682 /* Duoschlecht-Sync.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Duoschlecht-Sync.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
-		0A9B93532D498CA9005B802B /* datalib.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = datalib.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A73038E2D7327100051DF12 /* libDuolingoApi.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libDuolingoApi.a; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		0A1511EA2D3D2D2B00D51682 /* Exceptions for "Duoschlecht-Sync" folder in "Duoschlecht-Sync" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 0A1511D02D3D2D2B00D51682 /* Duoschlecht-Sync */;
-		};
-		0A70BCF52D620E9200ADCAD2 /* Exceptions for "Duoschlecht" folder in "Duoschlecht" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Data/DatabseManager.swift,
-			);
-			target = 0A1511B92D3D2D1200D51682 /* Duoschlecht */;
-		};
-		0A70BCF62D620E9200ADCAD2 /* Exceptions for "Duoschlecht" folder in "datalib" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Data/DatabseManager.swift,
-			);
-			target = 0A9B93522D498CA9005B802B /* datalib */;
-		};
-		0A9B935D2D498CA9005B802B /* Exceptions for "datalib" folder in "datalib" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			publicHeaders = (
-				datalib.h,
-			);
-			target = 0A9B93522D498CA9005B802B /* datalib */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		0A1511BC2D3D2D1200D51682 /* Duoschlecht */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				0A70BCF52D620E9200ADCAD2 /* Exceptions for "Duoschlecht" folder in "Duoschlecht" target */,
-				0A70BCF62D620E9200ADCAD2 /* Exceptions for "Duoschlecht" folder in "datalib" target */,
-			);
 			path = Duoschlecht;
 			sourceTree = "<group>";
 		};
-		0A1511D22D3D2D2B00D51682 /* Duoschlecht-Sync */ = {
+		0A73038F2D7327100051DF12 /* DuolingoApi */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				0A1511EA2D3D2D2B00D51682 /* Exceptions for "Duoschlecht-Sync" folder in "Duoschlecht-Sync" target */,
-			);
-			explicitFolders = (
-				Resources/_locales,
-				Resources/images,
-			);
-			path = "Duoschlecht-Sync";
-			sourceTree = "<group>";
-		};
-		0A9B93542D498CA9005B802B /* datalib */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				0A9B935D2D498CA9005B802B /* Exceptions for "datalib" folder in "datalib" target */,
-			);
-			path = datalib;
+			path = DuolingoApi;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -148,19 +75,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0A9B935B2D498CA9005B802B /* datalib.framework in Frameworks */,
+				0A7303A52D73272F0051DF12 /* libDuolingoApi.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		0A1511CE2D3D2D2B00D51682 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				0AB862352D4C177800B05755 /* datalib.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0A9B93502D498CA9005B802B /* Frameworks */ = {
+		0A73038B2D7327100051DF12 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -174,8 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				0A1511BC2D3D2D1200D51682 /* Duoschlecht */,
-				0A1511D22D3D2D2B00D51682 /* Duoschlecht-Sync */,
-				0A9B93542D498CA9005B802B /* datalib */,
+				0A73038F2D7327100051DF12 /* DuolingoApi */,
 				0A9B93632D498CDB005B802B /* Frameworks */,
 				0A1511BB2D3D2D1200D51682 /* Products */,
 			);
@@ -185,8 +103,7 @@
 			isa = PBXGroup;
 			children = (
 				0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */,
-				0A1511D12D3D2D2B00D51682 /* Duoschlecht-Sync.appex */,
-				0A9B93532D498CA9005B802B /* datalib.framework */,
+				0A73038E2D7327100051DF12 /* libDuolingoApi.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -199,16 +116,6 @@
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
-
-/* Begin PBXHeadersBuildPhase section */
-		0A9B934E2D498CA9005B802B /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
 		0A1511B92D3D2D1200D51682 /* Duoschlecht */ = {
@@ -224,8 +131,7 @@
 			buildRules = (
 			);
 			dependencies = (
-				0A1511E82D3D2D2B00D51682 /* PBXTargetDependency */,
-				0A9B935A2D498CA9005B802B /* PBXTargetDependency */,
+				0A7303A72D73272F0051DF12 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0A1511BC2D3D2D1200D51682 /* Duoschlecht */,
@@ -237,52 +143,27 @@
 			productReference = 0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */;
 			productType = "com.apple.product-type.application";
 		};
-		0A1511D02D3D2D2B00D51682 /* Duoschlecht-Sync */ = {
+		0A73038D2D7327100051DF12 /* DuolingoApi */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0A1511EB2D3D2D2B00D51682 /* Build configuration list for PBXNativeTarget "Duoschlecht-Sync" */;
+			buildConfigurationList = 0A7303922D7327100051DF12 /* Build configuration list for PBXNativeTarget "DuolingoApi" */;
 			buildPhases = (
-				0A1511CD2D3D2D2B00D51682 /* Sources */,
-				0A1511CE2D3D2D2B00D51682 /* Frameworks */,
-				0A1511CF2D3D2D2B00D51682 /* Resources */,
-				0AB862372D4C177800B05755 /* Embed Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				0A9B93672D498CDB005B802B /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				0A1511D22D3D2D2B00D51682 /* Duoschlecht-Sync */,
-			);
-			name = "Duoschlecht-Sync";
-			packageProductDependencies = (
-			);
-			productName = "Duoschlecht-Sync";
-			productReference = 0A1511D12D3D2D2B00D51682 /* Duoschlecht-Sync.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-		0A9B93522D498CA9005B802B /* datalib */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 0A9B935E2D498CA9005B802B /* Build configuration list for PBXNativeTarget "datalib" */;
-			buildPhases = (
-				0A9B934E2D498CA9005B802B /* Headers */,
-				0A9B934F2D498CA9005B802B /* Sources */,
-				0A9B93502D498CA9005B802B /* Frameworks */,
-				0A9B93512D498CA9005B802B /* Resources */,
+				0A73038A2D7327100051DF12 /* Sources */,
+				0A73038B2D7327100051DF12 /* Frameworks */,
+				0A73038C2D7327100051DF12 /* CopyFiles */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				0A9B93542D498CA9005B802B /* datalib */,
+				0A73038F2D7327100051DF12 /* DuolingoApi */,
 			);
-			name = datalib;
+			name = DuolingoApi;
 			packageProductDependencies = (
 			);
-			productName = datalib;
-			productReference = 0A9B93532D498CA9005B802B /* datalib.framework */;
-			productType = "com.apple.product-type.framework";
+			productName = DuolingoApi;
+			productReference = 0A73038E2D7327100051DF12 /* libDuolingoApi.a */;
+			productType = "com.apple.product-type.library.static";
 		};
 /* End PBXNativeTarget section */
 
@@ -297,10 +178,7 @@
 					0A1511B92D3D2D1200D51682 = {
 						CreatedOnToolsVersion = 16.2;
 					};
-					0A1511D02D3D2D2B00D51682 = {
-						CreatedOnToolsVersion = 16.2;
-					};
-					0A9B93522D498CA9005B802B = {
+					0A73038D2D7327100051DF12 = {
 						CreatedOnToolsVersion = 16.2;
 					};
 				};
@@ -320,28 +198,13 @@
 			projectRoot = "";
 			targets = (
 				0A1511B92D3D2D1200D51682 /* Duoschlecht */,
-				0A1511D02D3D2D2B00D51682 /* Duoschlecht-Sync */,
-				0A9B93522D498CA9005B802B /* datalib */,
+				0A73038D2D7327100051DF12 /* DuolingoApi */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		0A1511B82D3D2D1200D51682 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0A1511CF2D3D2D2B00D51682 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0A9B93512D498CA9005B802B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -358,14 +221,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		0A1511CD2D3D2D2B00D51682 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0A9B934F2D498CA9005B802B /* Sources */ = {
+		0A73038A2D7327100051DF12 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -375,20 +231,10 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		0A1511E82D3D2D2B00D51682 /* PBXTargetDependency */ = {
+		0A7303A72D73272F0051DF12 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 0A1511D02D3D2D2B00D51682 /* Duoschlecht-Sync */;
-			targetProxy = 0A1511E72D3D2D2B00D51682 /* PBXContainerItemProxy */;
-		};
-		0A9B935A2D498CA9005B802B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 0A9B93522D498CA9005B802B /* datalib */;
-			targetProxy = 0A9B93592D498CA9005B802B /* PBXContainerItemProxy */;
-		};
-		0A9B93672D498CDB005B802B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 0A9B93522D498CA9005B802B /* datalib */;
-			targetProxy = 0A9B93662D498CDB005B802B /* PBXContainerItemProxy */;
+			target = 0A73038D2D7327100051DF12 /* DuolingoApi */;
+			targetProxy = 0A7303A62D73272F0051DF12 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -572,136 +418,29 @@
 			};
 			name = Release;
 		};
-		0A1511EC2D3D2D2B00D51682 /* Debug */ = {
+		0A7303932D7327100051DF12 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = "Duoschlecht-Sync/Duoschlecht-Sync.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 3NTA26LD35;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Duoschlecht-Sync/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Duoschlecht-Sync";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				OTHER_LDFLAGS = (
-					"-framework",
-					SafariServices,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "app.randomsoft.Duoschlecht.Duoschlecht-Sync";
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		0A1511ED2D3D2D2B00D51682 /* Release */ = {
+		0A7303942D7327100051DF12 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = "Duoschlecht-Sync/Duoschlecht-Sync.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 3NTA26LD35;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Duoschlecht-Sync/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Duoschlecht-Sync";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				OTHER_LDFLAGS = (
-					"-framework",
-					SafariServices,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "app.randomsoft.Duoschlecht.Duoschlecht-Sync";
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		0A9B935F2D498CA9005B802B /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DEVELOPMENT_TEAM = 3NTA26LD35;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
-				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu17 gnu++20";
-				PRODUCT_BUNDLE_IDENTIFIER = app.randomsoft.datalib;
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_INSTALL_OBJC_HEADER = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
-		0A9B93602D498CA9005B802B /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DEVELOPMENT_TEAM = 3NTA26LD35;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
-				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu17 gnu++20";
-				PRODUCT_BUNDLE_IDENTIFIER = app.randomsoft.datalib;
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_INSTALL_OBJC_HEADER = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
 			};
 			name = Release;
 		};
@@ -726,20 +465,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0A1511EB2D3D2D2B00D51682 /* Build configuration list for PBXNativeTarget "Duoschlecht-Sync" */ = {
+		0A7303922D7327100051DF12 /* Build configuration list for PBXNativeTarget "DuolingoApi" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				0A1511EC2D3D2D2B00D51682 /* Debug */,
-				0A1511ED2D3D2D2B00D51682 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		0A9B935E2D498CA9005B802B /* Build configuration list for PBXNativeTarget "datalib" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				0A9B935F2D498CA9005B802B /* Debug */,
-				0A9B93602D498CA9005B802B /* Release */,
+				0A7303932D7327100051DF12 /* Debug */,
+				0A7303942D7327100051DF12 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

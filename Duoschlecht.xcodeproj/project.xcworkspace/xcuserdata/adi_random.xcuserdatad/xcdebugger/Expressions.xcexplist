@@ -3,14 +3,6 @@
    version = "1.0">
    <ContextStates>
       <ContextState
-         contextName = "GameScreen.init(time:gameMode:):GameScreen.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "self.timeAttackTimer">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
          contextName = "GameScreenUi.onFinishInifinity():GameScreen.swift">
          <PersistentStrings>
             <PersistentString
@@ -22,10 +14,46 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
+         contextName = "GameScreen.init(time:gameMode:):GameScreen.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "self.timeAttackTimer">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "LexemService.getGender(german:english:):LexemService.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "">
+            </PersistentString>
+            <PersistentString
+               value = "self.allNouns.filter{noun in noun.german.lowercased() == german.lowercased()}">
+            </PersistentString>
+            <PersistentString
+               value = "allNouns">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
          contextName = "DatabaseManager.configure(models:):DatabseManager.swift">
          <PersistentStrings>
             <PersistentString
                value = "models">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #2 in closure #1 in WebView.Coordinator.pollWebViewMessage(webView:):SyncWebView.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "jsResult">
+            </PersistentString>
+            <PersistentString
+               value = "jsResult as? String">
+            </PersistentString>
+            <PersistentString
+               value = "jsResult as [String:String]">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -50,6 +78,14 @@
          <PersistentStrings>
             <PersistentString
                value = "points.gameMode">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "static LexemService.getNounJson():LexemService.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "JSONDecoder().decode([Noun].self, from: jsonData).first{noun in noun.german == &quot;Salat&quot;}">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -97,6 +133,17 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
+         contextName = "closure #1 in WebView.Coordinator.webView(_:didFinish:):SyncWebView.swift">
+      </ContextState>
+      <ContextState
+         contextName = "GameModeButton.highScore.getter:GameModeButton.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "highScores">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
          contextName = "GameScreen.init(gameMode:):GameScreen.swift">
          <PersistentStrings>
             <PersistentString
@@ -114,14 +161,6 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "GameModeButton.highScore.getter:GameModeButton.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "highScores">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
          contextName = "GameScreen.onAnswer(gender:):GameScreen.swift">
          <PersistentStrings>
             <PersistentString
@@ -135,6 +174,17 @@
             </PersistentString>
             <PersistentString
                value = "points.gameMode">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in closure #1 in WebView.Coordinator.pollWebViewMessage(webView:):SyncWebView.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "jsResult as? String">
+            </PersistentString>
+            <PersistentString
+               value = "webView.evaluateJavaScript(&quot;window.extractedAuthToken&quot;)">
             </PersistentString>
          </PersistentStrings>
       </ContextState>

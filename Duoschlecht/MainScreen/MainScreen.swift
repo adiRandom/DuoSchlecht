@@ -5,6 +5,7 @@
 //  Created by Adrian Pascu on 07.02.2025.
 //
 
+import Foundation
 import SwiftData
 import SwiftUI
 
@@ -14,7 +15,8 @@ struct MainScreen: View {
 	@State private var selectedGameMode: GameMode?
 	@State private var wordsForGamemode: Int = UserDefaultsWrapper.words
 	@State private var timeForGamemode: Int = UserDefaultsWrapper.lastTime
-	
+	@State private var showDuolingoWebView: Bool = false
+
 	private var showSelectorForQuickGame: Binding<Bool> {
 		Binding {
 			selectedGameMode == .Quick
@@ -43,10 +45,19 @@ struct MainScreen: View {
 				navController.navigateTo(data: NavPaths.Infinite())
 			}
 		}
+		Button("Opne link") {
+			showDuolingoWebView = true
+		}
 		.padding([.leading, .trailing], 12.0)
 		.selectorSheetForQuickGame(isPresented: showSelectorForQuickGame, words: $wordsForGamemode, navController: navController)
 		.selectorSheetForTimeAttack(isPresented: showSelectorForTimeAttack, time: $timeForGamemode, navController: navController)
+		.sheet(
+			isPresented: $showDuolingoWebView,
+			content: {
+				SyncWebView(
+					isPresented: $showDuolingoWebView
+				)
+			}
+		)
 	}
 }
-
-

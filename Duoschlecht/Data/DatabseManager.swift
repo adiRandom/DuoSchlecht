@@ -15,31 +15,16 @@ public class DatabaseManager {
 		}
 
 		do {
-			// Get the shared App Group container URL
-			guard let appGroupURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SHARED_GROUP_ID)
-			else {
-				fatalError("Unable to find shared app group container")
-			}
-
 			let schema = Schema(models)
 
 			// Create the SwiftData model container
-			let configuration = ModelConfiguration(
-				url: appGroupURL.appendingPathComponent(DB_FILE)
-			)
+			let configuration = ModelConfiguration()
 
 			// Register your models here
 			self.container = try ModelContainer(for: schema, configurations: configuration)
-			
-			afterConfigure()
 		} catch {
 			fatalError("Failed to create SwiftData container: \(error)")
 		}
-	}
-	
-	private func afterConfigure(){
-		let context = DatabaseManager.getModelContext()
-		LexemService.shared.loadIntoDb(modelContext: context)
 	}
 
 	public static func getModelContext() -> ModelContext {
