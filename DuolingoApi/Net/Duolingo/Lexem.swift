@@ -8,6 +8,22 @@
 public struct LexemDto: Decodable {
 	public let text: String
 	public let translations: [String]
+	
+	public init(text: String, translations: [String]) {
+		self.text = text
+		self.translations = translations
+	}
+	
+	public init(from decoder: Decoder) throws {
+		let container = try decoder.container(keyedBy: CodingKeys.self)
+		text = try container.decode(String.self, forKey: .text)
+		translations = try container.decode([String].self, forKey: .translations)
+	}
+	
+	enum CodingKeys: String, CodingKey {
+		case text
+		case translations
+	}
 }
 
 struct PaginationDatga: Decodable {
