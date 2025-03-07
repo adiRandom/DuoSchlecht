@@ -5,9 +5,9 @@
 //  Created by Adrian Pascu on 01.02.2025.
 //
 
+import Combine
 import SwiftData
 import SwiftUI
-import Combine
 
 struct GameScreen: View {
 	private let wordCount: Int?
@@ -20,6 +20,7 @@ struct GameScreen: View {
 	@State var points: Points
 	@State var elapsedTime: Int = 0
 	@State var timeAttackTimer: TimeAttackTimer? = nil
+	@State var image: UnsplashImage?
 
 	init(wordCount: Int, gameMode: GameMode) {
 		self.wordCount = wordCount
@@ -33,8 +34,8 @@ struct GameScreen: View {
 		self.wordCount = nil
 		self.gameLexemes = .init()
 		self.points = Points(gameMode: gameMode)
-	
-		self._timeAttackTimer = State(initialValue:TimeAttackTimer(time: time))
+
+		self._timeAttackTimer = State(initialValue: TimeAttackTimer(time: time))
 	}
 
 	init(gameMode: GameMode) {
@@ -52,7 +53,15 @@ struct GameScreen: View {
 	private func onFinish() {
 		navController.navigateTo(data: NavPaths.EndGame(points: points))
 	}
-	
+
+	private func loadImage(lexem: Lexem?) {
+		Task { @MainActor in
+			if let query = lexem?.translations {
+				image = try? await UnsplashService().getImage(query: query)
+			}
+		}
+	}
+
 	var body: some View {
 		return Group {
 			if gameLexemes.finished.not() {
@@ -63,7 +72,8 @@ struct GameScreen: View {
 					uiState: gameLexemes,
 					gameMode: gameMode,
 					onAnswer: onAnswer,
-					onFinish: onFinish
+					onFinish: onFinish,
+					image: image
 				)
 			}
 		}
@@ -72,6 +82,7 @@ struct GameScreen: View {
 			gameLexemes = getGameUiState()
 		}
 		.onChange(of: gameLexemes.currentLexem) {
+			loadImage(lexem: gameLexemes.currentLexem)
 			points.startTimer()
 		}
 		.onChange(of: gameLexemes.finished) { _, finished in
@@ -79,7 +90,7 @@ struct GameScreen: View {
 				onFinish()
 			}
 		}
-		.onReceive(timeAttackTimer?.timeElapsed ?? PassthroughSubject<Void, Never>()){_ in
+		.onReceive(timeAttackTimer?.timeElapsed ?? PassthroughSubject<Void, Never>()) { _ in
 			onFinish()
 		}
 	}
@@ -100,6 +111,7 @@ struct GameScreenUi: View {
 	let gameMode: GameMode
 	let onAnswer: (Gender) -> Void
 	let onFinish: () -> Void
+	let image: UnsplashImage?
 
 	var body: some View {
 		return VStack(alignment: .leading) {
@@ -114,12 +126,23 @@ struct GameScreenUi: View {
 
 			if let currentLexem = uiState.currentLexem {
 				VStack(alignment: .center, spacing: 8.0) {
-					Text(
-						currentLexem.word
-					)
-					.font(.system(size: 26.0, weight: Font.Weight.semibold))
-					.padding([.bottom], 128.0)
-
+					if let image = image {
+						ImageCard(imageURL: URL(string: image.url)!)
+						UnsplashCredits(unsplashImage: image)
+							.padding([.bottom], 4.0)
+						Text(
+							currentLexem.word
+						)
+						.font(.system(size: 20, weight: Font.Weight.semibold))
+						.padding([.bottom], 64.0)
+					} else {
+						Text(
+							currentLexem.word
+						)
+						.font(.system(size: 26, weight: Font.Weight.semibold))
+						.padding([.bottom], 128.0)
+					}
+					
 					GenderButton(
 						gender: .Male,
 						wrongAnswer: uiState.isRightAnswer[.Male]!.not(),
@@ -149,15 +172,15 @@ struct GameScreenUi: View {
 				.padding([.leading, .trailing], 16.0)
 			}
 		}
-		.navigationBarBackButtonHidden(true)
-		.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode) {
-			onFinish()
-		}
 		.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
 			Button("Cancel", role: .cancel) {}
 			Button("Close", role: .destructive) {
 				dismiss()
 			}
+		}
+		.navigationBarBackButtonHidden(true)
+		.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode) {
+			onFinish()
 		}
 	}
 }

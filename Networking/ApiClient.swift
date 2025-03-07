@@ -7,34 +7,15 @@
 
 import Foundation
 
-internal actor ApiClient {
+public actor ApiClient {
 	private let session = URLSession.shared
 	private let baseUrl: URL
-	private let authToken: String
+	private let authToken: String?
 	
 	static let AUTH_HEADER = "Authorization"
 	static let ERROR_KEY = "error"
 	
-	static var shared: ApiClient?
-	static var safeShared: ApiClient {
-		get throws {
-			guard let instance = shared else {
-				throw GenericError(message: "Api client not initialized")
-			}
-			
-			return instance
-		}
-	}
-	
-	static func initialize(baseUrl: String, authToken: String) throws {
-		guard let client = ApiClient(baseUrl: baseUrl, authToken: authToken) else {
-			throw GenericError(message: "Invalid base url")
-		}
-		
-		shared = client
-	}
-	
-	init?(baseUrl: String, authToken: String) {
+	public init?(baseUrl: String, authToken: String?) {
 		guard let url = URL(string: baseUrl) else {
 			return nil
 		}
@@ -47,7 +28,7 @@ internal actor ApiClient {
 		request.setValue(authToken, forHTTPHeaderField: ApiClient.AUTH_HEADER)
 	}
 	
-	func post<T: Encodable, S: Decodable>(
+	public func post<T: Encodable, S: Decodable>(
 		endpoint: String,
 		body: T?,
 		headers: [String: String]? = nil,
@@ -70,7 +51,7 @@ internal actor ApiClient {
 		return try await performRequest(request)
 	}
 	
-	func get<S: Decodable>(
+	public func get<S: Decodable>(
 		endpoint: String,
 		headers: [String: String]? = nil,
 		responseType: S.Type
@@ -87,7 +68,7 @@ internal actor ApiClient {
 		return try await performRequest(request)
 	}
 	
-	func patch<T: Encodable, S: Decodable>(
+	public func patch<T: Encodable, S: Decodable>(
 		endpoint: String,
 		body: T?,
 		headers: [String: String]? = nil,

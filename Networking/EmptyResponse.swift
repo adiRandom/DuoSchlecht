@@ -5,6 +5,8 @@
 //  Created by Adrian Pascu on 27.01.2025.
 //
 
-struct EmptyResponse: Decodable{
-	
+public struct EmptyResponse: Decodable{
+	public init(){
+		
+	}
 }

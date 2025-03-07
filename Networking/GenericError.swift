@@ -5,6 +5,10 @@
 //  Created by Adrian Pascu on 27.01.2025.
 //
 
-struct GenericError: Error{
+public struct GenericError: Error{
 	let message: String
+	
+	public init(message: String){
+		self.message = message
+	}
 }

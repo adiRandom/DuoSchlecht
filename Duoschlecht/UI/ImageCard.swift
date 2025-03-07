@@ -1,0 +1,34 @@
+//
+//  ImageCard.swift
+//  Duoschlecht
+//
+//  Created by Adrian Pascu on 07.03.2025.
+//
+
+import SwiftUI
+
+struct ImageCard: View {
+	let imageURL: URL
+
+	var body: some View {
+		VStack {
+			AsyncImage(url: imageURL) { res in
+				res.image?.resizable().scaledToFit()
+			}
+			.frame(idealWidth: 208, maxHeight: 208)
+			.clipShape(.rect(cornerRadius: 8.0))
+		}
+		.padding([.leading, .trailing, .top, .bottom], 8.0)
+		.background(Color.cardGray)
+		.clipShape(RoundedRectangle(cornerRadius: 8.0))
+		.overlay(
+			RoundedRectangle(cornerRadius: 8.0)
+				.stroke(Color.cardStroke, lineWidth: 2.0)
+		)
+	}
+}
+
+#Preview {
+	ImageCard(imageURL: URL(string: "https://images.unsplash.com/photo-1576097449798-7c7f90e1248a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3MDkyMjV8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NDEzNjgxMTl8&ixlib=rb-4.0.3&q=80&w=1080")!
+	)
+}

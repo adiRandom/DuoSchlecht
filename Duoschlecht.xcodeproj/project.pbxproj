@@ -7,10 +7,26 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0A0FC6C12D7B4B5100511BA1 /* libNetworking.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */; };
+		0A0FC6C42D7B4B5A00511BA1 /* libNetworking.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */; };
 		0A7303A52D73272F0051DF12 /* libDuolingoApi.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A73038E2D7327100051DF12 /* libDuolingoApi.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		0A0FC6C22D7B4B5100511BA1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A1511B22D3D2D1200D51682 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A0FC6B42D7B4B0D00511BA1;
+			remoteInfo = Networking;
+		};
+		0A0FC6C52D7B4B5A00511BA1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A1511B22D3D2D1200D51682 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A0FC6B42D7B4B0D00511BA1;
+			remoteInfo = Networking;
+		};
 		0A7303A62D73272F0051DF12 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 0A1511B22D3D2D1200D51682 /* Project object */;
@@ -21,6 +37,15 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		0A0FC6B32D7B4B0D00511BA1 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "include/$(PRODUCT_NAME)";
+			dstSubfolderSpec = 16;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0A1511EE2D3D2D2B00D51682 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -53,11 +78,17 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libNetworking.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Duoschlecht.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A73038E2D7327100051DF12 /* libDuolingoApi.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libDuolingoApi.a; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		0A0FC6B62D7B4B0D00511BA1 /* Networking */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Networking;
+			sourceTree = "<group>";
+		};
 		0A1511BC2D3D2D1200D51682 /* Duoschlecht */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Duoschlecht;
@@ -71,11 +102,19 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		0A0FC6B22D7B4B0D00511BA1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0A1511B72D3D2D1200D51682 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				0A7303A52D73272F0051DF12 /* libDuolingoApi.a in Frameworks */,
+				0A0FC6C42D7B4B5A00511BA1 /* libNetworking.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,6 +122,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0A0FC6C12D7B4B5100511BA1 /* libNetworking.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -94,6 +134,7 @@
 			children = (
 				0A1511BC2D3D2D1200D51682 /* Duoschlecht */,
 				0A73038F2D7327100051DF12 /* DuolingoApi */,
+				0A0FC6B62D7B4B0D00511BA1 /* Networking */,
 				0A9B93632D498CDB005B802B /* Frameworks */,
 				0A1511BB2D3D2D1200D51682 /* Products */,
 			);
@@ -104,6 +145,7 @@
 			children = (
 				0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */,
 				0A73038E2D7327100051DF12 /* libDuolingoApi.a */,
+				0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -118,6 +160,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		0A0FC6B42D7B4B0D00511BA1 /* Networking */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A0FC6B92D7B4B0D00511BA1 /* Build configuration list for PBXNativeTarget "Networking" */;
+			buildPhases = (
+				0A0FC6B12D7B4B0D00511BA1 /* Sources */,
+				0A0FC6B22D7B4B0D00511BA1 /* Frameworks */,
+				0A0FC6B32D7B4B0D00511BA1 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				0A0FC6B62D7B4B0D00511BA1 /* Networking */,
+			);
+			name = Networking;
+			packageProductDependencies = (
+			);
+			productName = Networking;
+			productReference = 0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */;
+			productType = "com.apple.product-type.library.static";
+		};
 		0A1511B92D3D2D1200D51682 /* Duoschlecht */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 0A1511CA2D3D2D1300D51682 /* Build configuration list for PBXNativeTarget "Duoschlecht" */;
@@ -132,6 +196,7 @@
 			);
 			dependencies = (
 				0A7303A72D73272F0051DF12 /* PBXTargetDependency */,
+				0A0FC6C62D7B4B5A00511BA1 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0A1511BC2D3D2D1200D51682 /* Duoschlecht */,
@@ -154,6 +219,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				0A0FC6C32D7B4B5100511BA1 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0A73038F2D7327100051DF12 /* DuolingoApi */,
@@ -175,6 +241,9 @@
 				LastSwiftUpdateCheck = 1620;
 				LastUpgradeCheck = 1620;
 				TargetAttributes = {
+					0A0FC6B42D7B4B0D00511BA1 = {
+						CreatedOnToolsVersion = 16.2;
+					};
 					0A1511B92D3D2D1200D51682 = {
 						CreatedOnToolsVersion = 16.2;
 					};
@@ -199,6 +268,7 @@
 			targets = (
 				0A1511B92D3D2D1200D51682 /* Duoschlecht */,
 				0A73038D2D7327100051DF12 /* DuolingoApi */,
+				0A0FC6B42D7B4B0D00511BA1 /* Networking */,
 			);
 		};
 /* End PBXProject section */
@@ -214,6 +284,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		0A0FC6B12D7B4B0D00511BA1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0A1511B62D3D2D1200D51682 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -231,6 +308,16 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		0A0FC6C32D7B4B5100511BA1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0A0FC6B42D7B4B0D00511BA1 /* Networking */;
+			targetProxy = 0A0FC6C22D7B4B5100511BA1 /* PBXContainerItemProxy */;
+		};
+		0A0FC6C62D7B4B5A00511BA1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0A0FC6B42D7B4B0D00511BA1 /* Networking */;
+			targetProxy = 0A0FC6C52D7B4B5A00511BA1 /* PBXContainerItemProxy */;
+		};
 		0A7303A72D73272F0051DF12 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 0A73038D2D7327100051DF12 /* DuolingoApi */;
@@ -239,6 +326,32 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		0A0FC6BA2D7B4B0D00511BA1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 3NTA26LD35;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0A0FC6BB2D7B4B0D00511BA1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 3NTA26LD35;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		0A1511C82D3D2D1300D51682 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -447,6 +560,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		0A0FC6B92D7B4B0D00511BA1 /* Build configuration list for PBXNativeTarget "Networking" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A0FC6BA2D7B4B0D00511BA1 /* Debug */,
+				0A0FC6BB2D7B4B0D00511BA1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		0A1511B52D3D2D1200D51682 /* Build configuration list for PBXProject "Duoschlecht" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

@@ -5,6 +5,8 @@
 //  Created by Adrian Pascu on 01.03.2025.
 //
 
+import Networking
+
 private let BASE_URL = "https://www.duolingo.com/2017-06-30/users/"
 private let CHANGE_LANGUAGE_SEGMENT = "?fields=courses,currentCourse,fromLanguage,learningLanguage"
 private let CURRENT_COURSE_SEGMENT = "?fields=currentCourse"
@@ -12,19 +14,24 @@ private let GERMAN_COURSE = "de"
 private let LEARNT_LEXEMS_SEGMENT = "/courses/de/en/learned-lexemes?limit=50&sortBy=LEARNED_DATE&startIndex="
 
 public struct DuolingoApiClient {
+	private let apiClient: ApiClient
 	public init(userId: String, authToken: String) throws {
 		let baseUrl =  "\(BASE_URL)\(userId)"
 		let authToken = authToken
 
-		try ApiClient.initialize(baseUrl: baseUrl, authToken: authToken)
+		guard let apiClient = ApiClient(baseUrl: baseUrl, authToken: authToken) else{
+			throw GenericError(message: "Failed init api client")
+		}
+		
+		self.apiClient = apiClient
 	}
 
 	private func setCourseToGerman() async throws {
-		try await ApiClient.safeShared.patch(endpoint: CHANGE_LANGUAGE_SEGMENT, body: ChangeLangDto(), responseType: EmptyResponse.self)
+		try await apiClient.patch(endpoint: CHANGE_LANGUAGE_SEGMENT, body: ChangeLangDto(), responseType: EmptyResponse.self)
 	}
 	
 	private func getCourseData() async throws -> CourseData{
-		return (try await ApiClient.safeShared.get(endpoint: CURRENT_COURSE_SEGMENT, responseType: CourseDataResponse.self)).currentCourse
+		return (try await apiClient.get(endpoint: CURRENT_COURSE_SEGMENT, responseType: CourseDataResponse.self)).currentCourse
 	}
 	
 	private func isUserOnGermanCourse(course: CourseData)->Bool{
@@ -32,7 +39,7 @@ public struct DuolingoApiClient {
 	}
 	
 	private func getKnownLexemsPage(req: LexemRequest, startIndex: Int = 0) async throws -> LexemPage{
-		return try await ApiClient.safeShared.post(endpoint: "\(LEARNT_LEXEMS_SEGMENT)\(startIndex)", body: req, responseType: LexemPage.self)
+		return try await apiClient.post(endpoint: "\(LEARNT_LEXEMS_SEGMENT)\(startIndex)", body: req, responseType: LexemPage.self)
 	}
 	
 	public func getKnownWords() async throws -> [LexemDto] {
