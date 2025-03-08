@@ -7,13 +7,8 @@
 
 import SwiftUI
 
-private let GENDER_COLOR_MAP: [Gender: Color] = [
-	.Male: .blue,
-	.Female: .pink,
-	.Neuter: .green
-]
-
 private let WRONG_COLOR = Color(hex: 0xb5251b)
+private let CORECT_COLOR = Color(.green)
 
 struct GenderButton: View {
 	let title: String
@@ -23,63 +18,57 @@ struct GenderButton: View {
 	let textColorOnClick: Color = .white
 	let action: () -> Void
 	let hightlight: Bool
-	let revertAfterPressDelay: Double
-	
+	let isClickable: Bool
+
 	init(
 		gender: Gender,
 		wrongAnswer: Bool,
 		highlight: Bool = false,
-		revertAfterPressDelay: Double = 1.0,
+		isClickable: Bool = true,
 		action: @escaping () -> Void
 	) {
 		self.title = gender.article
 		self.gender = gender
 		self.action = action
 		self.isWrongAnswer = wrongAnswer
-		self.borderColor = GENDER_COLOR_MAP[gender]!
+		self.borderColor = .blue
 		self.hightlight = highlight
-		self.revertAfterPressDelay = revertAfterPressDelay
+		self.isClickable = isClickable
 	}
 
-	@State private var isPressed = false
-	@State private var isClickable = true
+	@State private var animateAnswer = false
+
 
 	var backgroundPressedColor: Color {
-		isWrongAnswer ? WRONG_COLOR : borderColor
+		isWrongAnswer ? WRONG_COLOR : CORECT_COLOR
 	}
 
 	var borderColorToUse: Color {
-		isPressed && isWrongAnswer ? WRONG_COLOR : borderColor
+		animateAnswer ? backgroundPressedColor : borderColor
 	}
-	
-	private func onClick(){
-		if isClickable.not(){
+
+	private func onClick() {
+		if isClickable.not() {
 			return
 		}
-		
-		isClickable = false
-		withAnimation(.easeInOut) {
-			isPressed.toggle()
-		}
 
-		DispatchQueue.main.asyncAfter(deadline: .now() + revertAfterPressDelay) {
-			withAnimation {
-				self.isPressed.toggle()
-				isClickable = true
-			}
-		}
-		
 		action()
+	}
+	
+	private func animate(){
+		withAnimation(.easeInOut) {
+			animateAnswer.toggle()
+		}
 	}
 
 	var body: some View {
 		Button(action: self.onClick) {
 			Text(title)
 				.font(.system(size: 18, weight: .medium))
-				.foregroundColor(isPressed || hightlight ? textColorOnClick : borderColor)
+				.foregroundColor(animateAnswer ? textColorOnClick : borderColor)
 				.padding()
 				.frame(maxWidth: .infinity)
-				.background(isPressed || hightlight ? backgroundPressedColor : Color.clear)
+				.background(animateAnswer ? backgroundPressedColor : Color.clear)
 				.overlay(
 					RoundedRectangle(cornerRadius: 10)
 						.stroke(borderColorToUse, lineWidth: 2)
@@ -88,6 +77,9 @@ struct GenderButton: View {
 				.contentShape(Rectangle())
 		}
 		.buttonStyle(PlainButtonStyle())
+		.onChange(of: hightlight){
+			animate()
+		}
 	}
 }
 
@@ -104,3 +96,4 @@ struct GenderButton: View {
 	}
 	.padding()
 }
+

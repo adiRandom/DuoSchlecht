@@ -1,0 +1,36 @@
+//
+//  GameScreenNavController.swift
+//  Duoschlecht
+//
+//  Created by Adrian Pascu on 07.03.2025.
+//
+import SwiftUI
+
+let CORRECT_DELAY = 1.5 // s
+
+@Observable class AnimatedLexemTester {
+	var highlightAnswers: Bool = false
+
+	func onAnswer(answer: Gender, lexemes: GameLexemes, points: Points) {
+		let isCorrectAnswer = answer == lexemes.rightAnswer
+		if isCorrectAnswer {
+			points.awardPoints()
+			animateHighlightAndAdvance(lexemes)
+		} else{
+			highlightAnswers = true
+		}
+	}
+	
+	// TODO: call
+	func reset(){
+		highlightAnswers = false
+	}
+
+	private func animateHighlightAndAdvance(_ lexemes: GameLexemes) {
+		highlightAnswers = true
+		DispatchQueue.main.asyncAfter(deadline: .now() + CORRECT_DELAY) {
+			self.highlightAnswers = false
+			lexemes.advance()
+		}
+	}
+}

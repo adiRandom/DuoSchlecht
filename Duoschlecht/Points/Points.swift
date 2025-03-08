@@ -11,6 +11,9 @@ import SwiftData
 public final class Points: Equatable {
 	var points: Int = 0
 	
+	@Attribute(.ephemeral)
+	var correctAnswers: Int = 0
+	
 	@Attribute(.unique)
 	var rawGameMode: String
 	
@@ -39,13 +42,10 @@ public final class Points: Equatable {
 		timer = Date.nowMs()
 	}
 	
-	func awardPoints(isCorrectAnswer: Bool) {
-		if isCorrectAnswer.not() {
-			return
-		}
-		
+	func awardPoints() {
 		let elapsedTime = Date.nowMs() - timer
 		points += getPoints(elapsedTime: elapsedTime)
+		correctAnswers += 1
 	}
 	
 	private func getPoints(elapsedTime: Int64) -> Int {

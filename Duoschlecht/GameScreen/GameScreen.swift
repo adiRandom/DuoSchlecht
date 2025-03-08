@@ -14,25 +14,25 @@ struct GameScreen: View {
 	private let gameMode: GameMode
 
 	@Environment(NavController.self) private var navController: NavController
-	@Query private var lexemes: [Lexem]
-	@State var gameLexemes: GameUiState
+	@State var gameLexemes: GameLexemes
 	@State var showCloseAlert: Bool = false
 	@State var points: Points
 	@State var elapsedTime: Int = 0
 	@State var timeAttackTimer: TimeAttackTimer? = nil
-	@State var image: UnsplashImage?
+	@State var image: UnsplashImage? = nil
+	@State var lexemTester: AnimatedLexemTester = AnimatedLexemTester()
 
 	init(wordCount: Int, gameMode: GameMode) {
 		self.wordCount = wordCount
 		self.gameMode = gameMode
 		self.points = Points(gameMode: gameMode)
-		self.gameLexemes = .init()
+		self.gameLexemes = GameLexemes(testedLexemes: wordCount)
 	}
 
 	init(time: Int, gameMode: GameMode) {
 		self.gameMode = gameMode
 		self.wordCount = nil
-		self.gameLexemes = .init()
+		self.gameLexemes = GameLexemes()
 		self.points = Points(gameMode: gameMode)
 
 		self._timeAttackTimer = State(initialValue: TimeAttackTimer(time: time))
@@ -41,13 +41,12 @@ struct GameScreen: View {
 	init(gameMode: GameMode) {
 		self.gameMode = gameMode
 		self.wordCount = nil
-		self.gameLexemes = .init()
+		self.gameLexemes = GameLexemes()
 		self.points = Points(gameMode: gameMode)
 	}
 
 	private func onAnswer(gender: Gender) {
-		let isCorrectAnswer = gameLexemes.testAnswer(gender: gender)
-		points.awardPoints(isCorrectAnswer: isCorrectAnswer)
+		lexemTester.onAnswer(answer: gender, lexemes: gameLexemes, points: points)
 	}
 
 	private func onFinish() {
@@ -67,9 +66,10 @@ struct GameScreen: View {
 			if gameLexemes.finished.not() {
 				GameScreenUi(
 					showCloseAlert: $showCloseAlert,
+					shouldHighlightButtons: $lexemTester.highlightAnswers,
 					timer: timeAttackTimer,
 					points: points,
-					uiState: gameLexemes,
+					gameLexemes: gameLexemes,
 					gameMode: gameMode,
 					onAnswer: onAnswer,
 					onFinish: onFinish,
@@ -78,9 +78,6 @@ struct GameScreen: View {
 			}
 		}
 		.modelContainer(DatabaseManager.shared.container)
-		.onChange(of: lexemes, initial: true) {
-			gameLexemes = getGameUiState()
-		}
 		.onChange(of: gameLexemes.currentLexem) {
 			loadImage(lexem: gameLexemes.currentLexem)
 			points.startTimer()
@@ -94,20 +91,15 @@ struct GameScreen: View {
 			onFinish()
 		}
 	}
-
-	private func getGameUiState() -> GameUiState {
-		let lexemCount = wordCount ?? lexemes.count
-		let randomLexems = lexemes.isEmpty ? [] : (0 ..< lexemCount).map { _ in lexemes.randomElement()! }
-		return GameUiState(testedLexemes: randomLexems)
-	}
 }
 
 struct GameScreenUi: View {
 	@Environment(\.dismiss) var dismiss
 	@Binding var showCloseAlert: Bool
+	@Binding var shouldHighlightButtons: Bool
 	let timer: TimeAttackTimer?
 	let points: Points
-	let uiState: GameUiState
+	let gameLexemes: GameLexemes
 	let gameMode: GameMode
 	let onAnswer: (Gender) -> Void
 	let onFinish: () -> Void
@@ -116,15 +108,15 @@ struct GameScreenUi: View {
 	var body: some View {
 		return VStack(alignment: .leading) {
 			GameScreenHeader(
-				correctAnswers: uiState.correctAnswers,
-				answeredQuetions: uiState.currentLexemIndex,
-				totalQuetions: uiState.testedLexemes.count,
+				correctAnswers: points.correctAnswers,
+				answeredQuetions: gameLexemes.currentLexemIndex,
+				totalQuetions: gameLexemes.testedLexemes.count,
 				gameMode: gameMode,
 				timeAttackTimer: timer,
 				points: points.points
 			)
 
-			if let currentLexem = uiState.currentLexem {
+			if let currentLexem = gameLexemes.currentLexem {
 				VStack(alignment: .center, spacing: 8.0) {
 					if let image = image {
 						ImageCard(imageURL: URL(string: image.url)!)
@@ -142,30 +134,12 @@ struct GameScreenUi: View {
 						.font(.system(size: 26, weight: Font.Weight.semibold))
 						.padding([.bottom], 128.0)
 					}
-					
-					GenderButton(
-						gender: .Male,
-						wrongAnswer: uiState.isRightAnswer[.Male]!.not(),
-						highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Male]!,
-						revertAfterPressDelay: ANSWER_DELAY
-					) {
-						onAnswer(.Male)
-					}
-					GenderButton(
-						gender: .Female,
-						wrongAnswer: uiState.isRightAnswer[.Female]!.not(),
-						highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Female]!,
-						revertAfterPressDelay: ANSWER_DELAY
-					) {
-						onAnswer(.Female)
-					}
-					GenderButton(
-						gender: .Neuter,
-						wrongAnswer: uiState.isRightAnswer[.Neuter]!.not(),
-						highlight: uiState.highlightCorrectAnswer && uiState.isRightAnswer[.Neuter]!,
-						revertAfterPressDelay: ANSWER_DELAY
-					) {
-						onAnswer(.Neuter)
+
+					GenderButtonBar(
+						correctAnswer: gameLexemes.rightAnswer,
+						shouldHighlightButtons: shouldHighlightButtons
+					) { gender in
+						onAnswer(gender)
 					}
 				}
 				.frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -216,9 +190,4 @@ private extension View {
 			}
 		}
 	}
-}
-
-#Preview {
-	GameScreen(wordCount: 10, gameMode: .Quick)
-		.modelContainer(previewDatabsaeContainer)
 }
