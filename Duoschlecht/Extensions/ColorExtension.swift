@@ -20,4 +20,5 @@ extension Color {
 	
 	public static let cardGray: Color = .init(hex: 0x1f1f1f)
 	public static let cardStroke: Color = .init(hex: 0x373737)
+	public static let duolingo: Color = .init(hex: 0x58CC02)
 }

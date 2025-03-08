@@ -30,5 +30,7 @@ struct SyncService {
 		let apiClient = try DuolingoApiClient(userId: decodedMessage.userId, authToken: decodedMessage.authToken)
 		let lexemes = try await apiClient.getKnownWords()
 		await Lexem.save(dtos: lexemes, modelContext: DatabaseManager.getModelContext())
+		
+		UserDefaultsWrapper.lastSyncTime = Date()
 	}
 }

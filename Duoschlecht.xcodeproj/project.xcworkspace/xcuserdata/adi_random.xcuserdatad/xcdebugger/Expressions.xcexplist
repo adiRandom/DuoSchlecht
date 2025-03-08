@@ -14,12 +14,18 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "GameScreen.init(time:gameMode:):GameScreen.swift">
+         contextName = "ApiClient.performRequest&lt;Duoschlecht_Sync.CourseDataResponse&gt;(_:):ApiClient.swift">
          <PersistentStrings>
             <PersistentString
-               value = "self.timeAttackTimer">
+               value = "httpResponse.statusCode">
+            </PersistentString>
+            <PersistentString
+               value = "request.url">
             </PersistentString>
          </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "static Noun.loadNounChunk(_:in:):NounQuery.swift">
       </ContextState>
       <ContextState
          contextName = "LexemService.getGender(german:english:):LexemService.swift">
@@ -32,6 +38,14 @@
             </PersistentString>
             <PersistentString
                value = "allNouns">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "SyncBanner.body.getter:SyncBanner.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "daysSinceLastSync">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -161,6 +175,17 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
+         contextName = "closure #1 in closure #1 in WebView.Coordinator.pollWebViewMessage(webView:):SyncWebView.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "jsResult as? String">
+            </PersistentString>
+            <PersistentString
+               value = "webView.evaluateJavaScript(&quot;window.extractedAuthToken&quot;)">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
          contextName = "GameScreen.onAnswer(gender:):GameScreen.swift">
          <PersistentStrings>
             <PersistentString
@@ -178,13 +203,19 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "closure #1 in closure #1 in WebView.Coordinator.pollWebViewMessage(webView:):SyncWebView.swift">
+         contextName = "closure #1 in ModelContext.insertAll&lt;Duoschlecht.Noun&gt;(_:):ModelContextExtensions.swift">
          <PersistentStrings>
             <PersistentString
-               value = "jsResult as? String">
+               value = "model.german">
             </PersistentString>
             <PersistentString
-               value = "webView.evaluateJavaScript(&quot;window.extractedAuthToken&quot;)">
+               value = "model">
+            </PersistentString>
+            <PersistentString
+               value = "model.english">
+            </PersistentString>
+            <PersistentString
+               value = "model.gender">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -219,13 +250,10 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "ApiClient.performRequest&lt;Duoschlecht_Sync.CourseDataResponse&gt;(_:):ApiClient.swift">
+         contextName = "GameScreen.init(time:gameMode:):GameScreen.swift">
          <PersistentStrings>
             <PersistentString
-               value = "httpResponse.statusCode">
-            </PersistentString>
-            <PersistentString
-               value = "request.url">
+               value = "self.timeAttackTimer">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
