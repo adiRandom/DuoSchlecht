@@ -8,8 +8,9 @@ import SwiftUI
 
 let CORRECT_DELAY = 1.5 // s
 
-@Observable class AnimatedLexemTester {
+@Observable class LexemTestingCoordinator {
 	var highlightAnswers: Bool = false
+	var showContinueButton: Bool = false
 
 	func onAnswer(answer: Gender, lexemes: GameLexemes, points: Points) {
 		let isCorrectAnswer = answer == lexemes.rightAnswer
@@ -18,12 +19,13 @@ let CORRECT_DELAY = 1.5 // s
 			animateHighlightAndAdvance(lexemes)
 		} else{
 			highlightAnswers = true
+			showContinueButton = true
 		}
 	}
 	
-	// TODO: call
 	func reset(){
 		highlightAnswers = false
+		showContinueButton = false
 	}
 
 	private func animateHighlightAndAdvance(_ lexemes: GameLexemes) {

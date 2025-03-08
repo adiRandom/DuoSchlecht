@@ -20,7 +20,7 @@ struct GameScreen: View {
 	@State var elapsedTime: Int = 0
 	@State var timeAttackTimer: TimeAttackTimer? = nil
 	@State var image: UnsplashImage? = nil
-	@State var lexemTester: AnimatedLexemTester = AnimatedLexemTester()
+	@State var lexemTester: LexemTestingCoordinator = .init()
 
 	init(wordCount: Int, gameMode: GameMode) {
 		self.wordCount = wordCount
@@ -60,6 +60,11 @@ struct GameScreen: View {
 			}
 		}
 	}
+	
+	private func onContinue() {
+		lexemTester.reset()
+		gameLexemes.advance()
+	}
 
 	var body: some View {
 		return Group {
@@ -67,12 +72,14 @@ struct GameScreen: View {
 				GameScreenUi(
 					showCloseAlert: $showCloseAlert,
 					shouldHighlightButtons: $lexemTester.highlightAnswers,
+					showContinueButton: lexemTester.showContinueButton,
 					timer: timeAttackTimer,
 					points: points,
 					gameLexemes: gameLexemes,
 					gameMode: gameMode,
 					onAnswer: onAnswer,
 					onFinish: onFinish,
+					onContinue: onContinue,
 					image: image
 				)
 			}
@@ -97,12 +104,14 @@ struct GameScreenUi: View {
 	@Environment(\.dismiss) var dismiss
 	@Binding var showCloseAlert: Bool
 	@Binding var shouldHighlightButtons: Bool
+	let showContinueButton: Bool
 	let timer: TimeAttackTimer?
 	let points: Points
 	let gameLexemes: GameLexemes
 	let gameMode: GameMode
 	let onAnswer: (Gender) -> Void
 	let onFinish: () -> Void
+	let onContinue: () -> Void
 	let image: UnsplashImage?
 
 	var body: some View {
@@ -135,15 +144,24 @@ struct GameScreenUi: View {
 						.padding([.bottom], 128.0)
 					}
 
+					Spacer()
 					GenderButtonBar(
 						correctAnswer: gameLexemes.rightAnswer,
 						shouldHighlightButtons: shouldHighlightButtons
 					) { gender in
 						onAnswer(gender)
 					}
+
+					if showContinueButton {
+						PrimaryButton("Continue") {
+							onContinue()
+						}.padding([.top], 16.0)
+					}
 				}
 				.frame(maxWidth: .infinity, maxHeight: .infinity)
 				.padding([.leading, .trailing], 16.0)
+				.padding([.top], 128.0)
+				.padding([.bottom], showContinueButton ? 54 : 128)
 			}
 		}
 		.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
