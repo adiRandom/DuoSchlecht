@@ -24,8 +24,8 @@ struct PrimaryButton: View {
 				.foregroundStyle(Color.white)
 				.padding()
 				.frame(width: 200, height: 50)
-				.background(Color.blue)
+				.background(Color.accent)
 				.cornerRadius(10.0)
-		}.backgroundStyle(Color.blue)
+		}.backgroundStyle(Color.accent)
 	}
 }

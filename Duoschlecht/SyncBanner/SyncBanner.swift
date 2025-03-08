@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SyncBanner: View {
 	@State private var showDuolingoWebView: Bool = false
+	@State private var showExplainer: Bool = false
 
 	private var daysSinceLastSync: Int? {
 		let lastSyncTime = UserDefaultsWrapper.lastSyncTime
@@ -28,6 +29,14 @@ struct SyncBanner: View {
 		return daysSinceLastSync == nil ? "Link your account to get your known words" : "Last sync was \(daysSinceLastSync!) days ago"
 	}
 
+	private func onButtonTap() {
+		if daysSinceLastSync == nil {
+			showExplainer = true
+		} else {
+			showDuolingoWebView = true
+		}
+	}
+
 	var body: some View {
 		HStack {
 			VStack(alignment: .leading) {
@@ -42,9 +51,7 @@ struct SyncBanner: View {
 					.foregroundStyle(Color.duolingo)
 			}
 			.padding([.trailing], 32)
-			DuolingoSmallButton(buttonText) {
-				showDuolingoWebView = true
-			}
+			DuolingoSmallButton(buttonText, onButtonTap)
 		}
 		.padding([.top, .bottom], 16)
 		.padding([.leading, .trailing], 12)
@@ -58,6 +65,15 @@ struct SyncBanner: View {
 				SyncWebView(
 					isPresented: $showDuolingoWebView
 				)
+			}
+		)
+		.sheet(
+			isPresented: $showExplainer,
+			content: {
+				SyncExplainerBottomSheet {
+					showExplainer = false
+					showDuolingoWebView = true
+				}
 			}
 		)
 		.isHidden(daysSinceLastSync == 0)
