@@ -55,7 +55,7 @@ struct GameScreen: View {
 
 	private func loadImage(lexem: Lexem?) {
 		Task { @MainActor in
-			if let query = lexem?.translation {
+			if let query = lexem?.translations[0] {
 				image = try? await UnsplashService().getImage(query: query)
 			}
 		}

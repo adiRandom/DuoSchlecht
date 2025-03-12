@@ -24,7 +24,8 @@ public enum Gender: String, Codable {
 public class Lexem: Equatable {
 	public var word: String
 
-	public var translation: String
+	@Attribute(.transformable(by: TranslationValueTransformer.self))
+	public var translations: [String]
 
 	@Attribute(.transformable(by: GenderValueTransformer.self))
 	public var gender: Gender?
@@ -32,9 +33,9 @@ public class Lexem: Equatable {
 	@Attribute
 	public var imageUrl: String?
 
-	public init(word: String, translation: String, gender: Gender?) {
+	public init(word: String, translations: [String], gender: Gender?) {
 		self.word = word
-		self.translation = translation
+		self.translations = translations
 		self.gender = gender
 	}
 }

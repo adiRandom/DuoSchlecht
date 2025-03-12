@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VariablesViewState
+   version = "1.0">
+   <ContextStates>
+      <ContextState
+         contextName = "static Lexem.getLexemesToSave(words:existingLexemes:nouns:):LexemQuery.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "nouns[&quot;bibliothek&quot;]">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "static Lexem.save(words:modelContext:):LexemQuery.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "lexemesToSave">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+   </ContextStates>
+</VariablesViewState>

@@ -22,7 +22,7 @@ private func loadNounsFromFile() -> [String: [Noun]] {
 	do {
 		let nouns = try JSONDecoder().decode([Noun].self, from: jsonData)
 		return nouns.reduce(into: [:]) { result, noun in
-			if result[noun.german] == nil {
+			if result[noun.german.lowercased()] == nil {
 				result[noun.german.lowercased()] = [noun]
 			} else {
 				result[noun.german.lowercased()]?.append(noun)
@@ -44,6 +44,10 @@ extension Lexem {
 		}
 	}
 	
+	static func getAllDescriptor() -> FetchDescriptor<Lexem> {
+		return FetchDescriptor<Lexem>(sortBy: [.init(\.word)])
+	}
+	
 	static func save(lexemes: [Lexem], modelContext: ModelContext) throws {
 		modelContext.insertAll(lexemes)
 		try modelContext.save()
@@ -55,16 +59,23 @@ extension Lexem {
 	}
 	
 	private static func mapNounGroupToLexemDto(_ nounGroup: [Noun]) -> [Lexem] {
-		return nounGroup.map { noun in Lexem(word: noun.german, translation: noun.english, gender: noun.gender) }
+		let word = nounGroup[0].german
+		let translationsForGender = nounGroup.reduce(into: [:]) { result, noun in
+			result[noun.gender] = (result[noun.gender] ?? []) + [noun.english]
+		}
+		
+		return translationsForGender.map{key, value in
+			Lexem(word: word, translations: value, gender: key)
+		}
 	}
 	
 	private static func getLexemesToSave(words: [String], existingLexemes: [Lexem], nouns: WordMap) -> [Lexem] {
 		let nounsForWords = words
-			.filter { word in word.first?.isUppercase == true}
+			.filter { word in word.first?.isUppercase == true }
 			.compactMap { word in nouns[word.lowercased()] }
 		
 		return nounsForWords.filter { nounGroup in
-			isNounGroupAlreadySaved(nouns: nounGroup, existingLexemes: existingLexemes)
+			isNounGroupAlreadySaved(nouns: nounGroup, existingLexemes: existingLexemes).not()
 		}.flatMap(mapNounGroupToLexemDto)
 	}
 	
@@ -74,6 +85,7 @@ extension Lexem {
 			let existingLexemes = Lexem.getAll(modelContext: modelContext)
 			
 			let lexemesToSave = getLexemesToSave(words: words, existingLexemes: existingLexemes, nouns: nouns)
+			print(lexemesToSave.count)
 			try Lexem.save(lexemes: lexemesToSave, modelContext: modelContext)
 		} catch {
 			print(error)
