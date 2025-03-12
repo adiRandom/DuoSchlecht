@@ -14,12 +14,12 @@ private let GERMAN_COURSE = "de"
 private let LEARNT_LEXEMS_SEGMENT = "/courses/de/en/learned-lexemes?limit=50&sortBy=LEARNED_DATE&startIndex="
 
 public struct DuolingoApiClient {
-	private let apiClient: ApiClient
+	private let apiClient: DuoschlechtApiClient
 	public init(userId: String, authToken: String) throws {
 		let baseUrl =  "\(BASE_URL)\(userId)"
 		let authToken = authToken
 
-		guard let apiClient = ApiClient(baseUrl: baseUrl, authToken: authToken) else{
+		guard let apiClient = DuoschlechtApiClient(baseUrl: baseUrl, authToken: authToken) else{
 			throw GenericError(message: "Failed init api client")
 		}
 		

@@ -11,10 +11,9 @@ import UIKit
 
 private let NOUNS_FILE_NAME = "nouns"
 
-typealias SlugMap = [String: Gender]
+typealias WordMap = [String: [Noun]]
 
-// Return map slug->gender
-private func loadNounsFromFile() -> SlugMap {
+private func loadNounsFromFile() -> [String: [Noun]] {
 	guard let jsonData = NSDataAsset(name: NOUNS_FILE_NAME)?.data else {
 		print("Failed to load JSON from assets")
 		return [:]
@@ -23,7 +22,11 @@ private func loadNounsFromFile() -> SlugMap {
 	do {
 		let nouns = try JSONDecoder().decode([Noun].self, from: jsonData)
 		return nouns.reduce(into: [:]) { result, noun in
-			result[Lexem.getSlug(word: noun.german, translation: noun.english)] = noun.gender
+			if result[noun.german] == nil {
+				result[noun.german.lowercased()] = [noun]
+			} else {
+				result[noun.german.lowercased()]?.append(noun)
+			}
 		}
 	} catch {
 		print("Error parsing JSON: \(error)")
@@ -46,35 +49,32 @@ extension Lexem {
 		try modelContext.save()
 	}
 	
-	private static func filterLexemsToSave(dtos: [LexemDto], existingLexemes: [Lexem], slugs: SlugMap) -> [LexemDto] {
-		let flatTranslationDtos = dtos.flatMap { dto in
-			dto.translations.map { translation in
-				LexemDto(text: dto.text, translations: [translation])
-			}
-		}
-		
-		return flatTranslationDtos.filter { lexem in
-			let slug = Lexem.getSlug(word: lexem.text, translation: lexem.translations.first!)
-			let startsWithCapital = lexem.text.first?.isUppercase ?? false
-			let isAlreadySaved = existingLexemes.contains { existingLexem in existingLexem.slug == slug }
-			let isInAllNouns = slugs[slug] != nil
-			
-			return startsWithCapital && isInAllNouns && isAlreadySaved.not()
-		}
+	private static func isNounGroupAlreadySaved(nouns: [Noun], existingLexemes: [Lexem]) -> Bool {
+		let word = nouns[0].german
+		return existingLexemes.contains { lexem in lexem.word == word }
 	}
 	
-	static func save(dtos: [LexemDto], modelContext: ModelContext) async {
+	private static func mapNounGroupToLexemDto(_ nounGroup: [Noun]) -> [Lexem] {
+		return nounGroup.map { noun in Lexem(word: noun.german, translation: noun.english, gender: noun.gender) }
+	}
+	
+	private static func getLexemesToSave(words: [String], existingLexemes: [Lexem], nouns: WordMap) -> [Lexem] {
+		let nounsForWords = words
+			.filter { word in word.first?.isUppercase == true}
+			.compactMap { word in nouns[word.lowercased()] }
+		
+		return nounsForWords.filter { nounGroup in
+			isNounGroupAlreadySaved(nouns: nounGroup, existingLexemes: existingLexemes)
+		}.flatMap(mapNounGroupToLexemDto)
+	}
+	
+	static func save(words: [String], modelContext: ModelContext) async {
 		do {
 			let nouns = loadNounsFromFile()
 			let existingLexemes = Lexem.getAll(modelContext: modelContext)
 			
-			let lexemesToSave = filterLexemsToSave(dtos: dtos, existingLexemes: existingLexemes, slugs: nouns)
-			let lexemes = await lexemesToSave.asyncMap { lexem in
-				let gender = nouns[Lexem.getSlug(word: lexem.text, translation: lexem.translations.first!)]
-				return Lexem(word: lexem.text, translations: lexem.translations.first!, gender: gender)
-			}.filter { lexem in lexem.gender != nil }
-			
-			try Lexem.save(lexemes: lexemes, modelContext: modelContext)
+			let lexemesToSave = getLexemesToSave(words: words, existingLexemes: existingLexemes, nouns: nouns)
+			try Lexem.save(lexemes: lexemesToSave, modelContext: modelContext)
 		} catch {
 			print(error)
 		}

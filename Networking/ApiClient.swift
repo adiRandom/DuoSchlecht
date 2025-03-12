@@ -7,7 +7,7 @@
 
 import Foundation
 
-public actor ApiClient {
+public actor DuoschlechtApiClient {
 	private let session = URLSession.shared
 	private let baseUrl: URL
 	private let authToken: String?
@@ -25,7 +25,7 @@ public actor ApiClient {
 	}
 	
 	private func applyAuth(request: inout URLRequest) {
-		request.setValue(authToken, forHTTPHeaderField: ApiClient.AUTH_HEADER)
+		request.setValue(authToken, forHTTPHeaderField: DuoschlechtApiClient.AUTH_HEADER)
 	}
 	
 	public func post<T: Encodable, S: Decodable>(

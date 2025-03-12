@@ -9,9 +9,9 @@
 import SwiftData
 
 public let testLexemes = [
-	Lexem(word: "Test", translations: "translation1", gender: .Male),
-	Lexem(word: "Test2", translations: "translation1", gender: .Female),
-	Lexem(word: "TestLonger", translations: "translation1", gender: .Neuter)
+	Lexem(word: "Test", translation: "translation1", gender: .Male),
+	Lexem(word: "Test2", translation: "translation1", gender: .Female),
+	Lexem(word: "TestLonger", translation: "translation1", gender: .Neuter)
 ]
 
 

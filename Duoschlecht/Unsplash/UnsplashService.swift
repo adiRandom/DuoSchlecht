@@ -7,10 +7,10 @@
 import Networking
 
 struct UnsplashService {
-	private let apiClient: ApiClient
+	private let apiClient: DuoschlechtApiClient
 	
 	init() throws {
-		guard let apiClient = ApiClient(baseUrl: "https://api-coavjrrevq-ew.a.run.app", authToken: nil) else{
+		guard let apiClient = DuoschlechtApiClient(baseUrl: "https://api-coavjrrevq-ew.a.run.app", authToken: nil) else{
 			throw GenericError(message: "Failed to init unsplash api client")
 		}
 		

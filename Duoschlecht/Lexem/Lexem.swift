@@ -24,25 +24,17 @@ public enum Gender: String, Codable {
 public class Lexem: Equatable {
 	public var word: String
 
-	public var translations: String
+	public var translation: String
 
 	@Attribute(.transformable(by: GenderValueTransformer.self))
 	public var gender: Gender?
 
 	@Attribute
 	public var imageUrl: String?
-	
-	public var slug: String{
-		Lexem.getSlug(word: word, translation: translations)
-	}
 
-	public init(word: String, translations: String, gender: Gender?) {
+	public init(word: String, translation: String, gender: Gender?) {
 		self.word = word
-		self.translations = translations
+		self.translation = translation
 		self.gender = gender
-	}
-
-	public static func getSlug(word: String, translation: String) -> String{
-		return "\(word.lowercased())-\(translation.lowercased())"
 	}
 }
