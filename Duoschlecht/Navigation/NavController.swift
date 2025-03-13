@@ -19,7 +19,7 @@ import SwiftUI
 			path = NavigationPath()
 			return
 		}
-		
+
 		path.append(data)
 	}
 

@@ -3,10 +3,10 @@
    version = "1.0">
    <ContextStates>
       <ContextState
-         contextName = "static Lexem.getLexemesToSave(words:existingLexemes:nouns:):LexemQuery.swift">
+         contextName = "closure #1 in closure #1 in KnownWords.body.getter:KnownWords.swift">
          <PersistentStrings>
             <PersistentString
-               value = "nouns[&quot;bibliothek&quot;]">
+               value = "self.editMode">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -15,6 +15,22 @@
          <PersistentStrings>
             <PersistentString
                value = "lexemesToSave">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #2 in static Lexem.getLexemesToSave(words:existingLexemes:):LexemQuery.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "LexemDictionary.shared">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "static Lexem.getLexemesToSave(words:existingLexemes:nouns:):LexemQuery.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "nouns[&quot;bibliothek&quot;]">
             </PersistentString>
          </PersistentStrings>
       </ContextState>

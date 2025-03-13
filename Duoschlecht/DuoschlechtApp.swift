@@ -13,6 +13,9 @@ struct DuoschlechtApp: App {
 	init() {
 		DatabaseManager.shared.configure(models: Lexem.self, Points.self,
 										 valueTransformers: GenderValueTransformer(), TranslationValueTransformer())
+		Task{
+			await LexemDictionary.shared.load()
+		}
 	}
 
 	var body: some Scene {

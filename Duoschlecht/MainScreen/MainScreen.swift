@@ -6,8 +6,8 @@
 //
 
 import Foundation
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct MainScreen: View {
 	@Environment(NavController.self) var navController: NavController
@@ -31,7 +31,7 @@ struct MainScreen: View {
 			selectedGameMode = newValue ? .TimeAttack : nil
 		}
 	}
-	
+
 	var body: some View {
 		VStack(spacing: 16.0) {
 			SyncBanner()

@@ -9,31 +9,6 @@ import DuolingoApi
 import SwiftData
 import UIKit
 
-private let NOUNS_FILE_NAME = "nouns"
-
-typealias WordMap = [String: [Noun]]
-
-private func loadNounsFromFile() -> [String: [Noun]] {
-	guard let jsonData = NSDataAsset(name: NOUNS_FILE_NAME)?.data else {
-		print("Failed to load JSON from assets")
-		return [:]
-	}
-	
-	do {
-		let nouns = try JSONDecoder().decode([Noun].self, from: jsonData)
-		return nouns.reduce(into: [:]) { result, noun in
-			if result[noun.german.lowercased()] == nil {
-				result[noun.german.lowercased()] = [noun]
-			} else {
-				result[noun.german.lowercased()]?.append(noun)
-			}
-		}
-	} catch {
-		print("Error parsing JSON: \(error)")
-		return [:]
-	}
-}
-
 extension Lexem {
 	static func getAll(modelContext: ModelContext) -> [Lexem] {
 		let fetchDescriptor = FetchDescriptor<Lexem>()
@@ -58,34 +33,31 @@ extension Lexem {
 		return existingLexemes.contains { lexem in lexem.word == word }
 	}
 	
-	private static func mapNounGroupToLexemDto(_ nounGroup: [Noun]) -> [Lexem] {
-		let word = nounGroup[0].german
-		let translationsForGender = nounGroup.reduce(into: [:]) { result, noun in
-			result[noun.gender] = (result[noun.gender] ?? []) + [noun.english]
+	private static func filterNounsToSave(word: String, existingLexemes: [Lexem]) -> Bool {
+		let isNoun = word.first?.isUppercase
+		if isNoun == false {
+			return false
 		}
 		
-		return translationsForGender.map{key, value in
-			Lexem(word: word, translations: value, gender: key)
-		}
+		let alreadySaved = existingLexemes.contains { $0.word.lowercased() == word.lowercased() }
+		return alreadySaved.not()
 	}
 	
-	private static func getLexemesToSave(words: [String], existingLexemes: [Lexem], nouns: WordMap) -> [Lexem] {
-		let nounsForWords = words
-			.filter { word in word.first?.isUppercase == true }
-			.compactMap { word in nouns[word.lowercased()] }
-		
-		return nounsForWords.filter { nounGroup in
-			isNounGroupAlreadySaved(nouns: nounGroup, existingLexemes: existingLexemes).not()
-		}.flatMap(mapNounGroupToLexemDto)
+	private static func getLexemesToSave(words: [String], existingLexemes: [Lexem]) async -> [Lexem] {
+		return await words
+			.filter { word in
+				filterNounsToSave(word: word, existingLexemes: existingLexemes)
+			}
+			.asyncMap { word in
+				await LexemDictionary.shared.getForWord(word)
+			}.flatMap { $0 }
 	}
 	
 	static func save(words: [String], modelContext: ModelContext) async {
 		do {
-			let nouns = loadNounsFromFile()
 			let existingLexemes = Lexem.getAll(modelContext: modelContext)
 			
-			let lexemesToSave = getLexemesToSave(words: words, existingLexemes: existingLexemes, nouns: nouns)
-			print(lexemesToSave.count)
+			let lexemesToSave = await getLexemesToSave(words: words, existingLexemes: existingLexemes)
 			try Lexem.save(lexemes: lexemesToSave, modelContext: modelContext)
 		} catch {
 			print(error)

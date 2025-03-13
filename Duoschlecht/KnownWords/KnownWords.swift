@@ -5,29 +5,52 @@
 //  Created by Adrian Pascu on 12.03.2025.
 //
 
+import AlphabetScrollBar
 import SwiftData
 import SwiftUI
 
-struct KnwonWords: View {
+struct KnownWords: View {
 	@Query(Lexem.getAllDescriptor()) var lexemes: [Lexem]
+	@State private var showAddSheet: Bool = false
+	@State private var searchText: String = ""
 
 	var body: some View {
-		if lexemes.isEmpty {
-			EmptyState()
-				.onAppear {
-					print(Lexem.getAll(modelContext: DatabaseManager.getModelContext()).count)
+		VStack {
+			if lexemes.isEmpty {
+				EmptyState()
+			} else {
+				KnownWordsList(lexemes: lexemes)
+			}
+		}
+		.sheet(isPresented: $showAddSheet) {
+			AddLexemSheet(isPresented: $showAddSheet)
+		}
+		.toolbar {
+			ToolbarItem(placement: .automatic) {
+				Button("", systemImage: "plus") {
+					self.showAddSheet.toggle()
 				}
-		} else {
-			List(lexemes) { lexem in
-				ListItem(lexem: lexem)
 			}
 		}
 	}
 }
 
-private struct ListItem: View {
-	let lexem: Lexem
+struct KnownWordsList: View {
+	let lexemes: [Lexem]
 
+	var body: some View {
+		List {
+			ForEach(lexemes) { lexem in
+				LexemListItem(lexem: lexem)
+			}.onDelete { lexem in
+				print(lexem)
+			}
+		}
+	}
+}
+
+struct LexemListItem: View {
+	let lexem: Lexem
 	@State private var isExpanded = false
 
 	private func genderText() -> some View {
@@ -75,6 +98,56 @@ private struct ListItem: View {
 				.animation(.easeInOut, value: isExpanded)
 		}
 		.padding(.vertical, 4)
+	}
+}
+
+struct AddLexemSheet: View {
+	@Binding var isPresented: Bool
+	@State private var searchText: String = ""
+	@State private var lexemes: [Lexem] = []
+
+	private let queryDebouncer = Debouncer(delay: 1.0, queue: .global(qos: .userInitiated)) // s
+
+	func debounceQueryLexemes(query: String) {
+		if query == ""{
+			self.lexemes = []
+			return
+		}
+		
+		queryDebouncer.debounce {
+			let filtered = await LexemDictionary.shared.query(query: query)
+			await MainActor.run {
+				self.lexemes = filtered
+			}
+		}
+	}
+
+	var body: some View {
+		NavigationStack {
+			VStack {
+				if lexemes.isEmpty {
+					if searchText.isEmpty {
+						Text("Start typing to search for a word")
+					} else {
+						Text("No noun found for your query")
+					}
+				} else {
+					List(lexemes) { lexem in
+						LexemListItem(lexem: lexem)
+					}
+				}
+			}
+			.searchable(text: $searchText, prompt: "Search")
+			.navigationTitle("Add Words")
+			.navigationBarItems(
+				trailing: Button("Done") {
+					isPresented = false
+				}
+			)
+		}
+		.onChange(of: searchText) {
+			debounceQueryLexemes(query: searchText)
+		}
 	}
 }
 

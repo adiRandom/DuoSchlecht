@@ -4,7 +4,9 @@
 //
 //  Created by Adrian Pascu on 29.01.2025.
 //
+import AlphabetScrollBar
 import SwiftData
+import Foundation
 
 public enum Gender: String, Codable {
 	case Male
@@ -21,7 +23,7 @@ public enum Gender: String, Codable {
 }
 
 @Model
-public class Lexem: Equatable {
+public class Lexem: Equatable, Identifiable {
 	public var word: String
 
 	@Attribute(.transformable(by: TranslationValueTransformer.self))

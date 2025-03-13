@@ -8,31 +8,38 @@
 import SwiftUI
 
 struct NavStack: View {
-	@State var navController = NavController()
 	@State var loadingController = LoadingController()
 
 	var body: some View {
 		ZStack {
-			NavigationStack(path: $navController.path) {
-				TabView {
-					Tab("Home", systemImage: "house") {
+			TabView {
+				Tab("Home", systemImage: "house") {
+					NavScreen {
 						MainScreen()
-					}
-					Tab("Words", systemImage: "character.book.closed") {
-						KnwonWords()
+							.navigationDestination(for: NavPaths.QuickGame.self) { args in
+								GameScreen(wordCount: args.wordCount, gameMode: .Quick)
+							}.navigationDestination(for: NavPaths.TimeAttack.self) { args in
+								GameScreen(time: args.time, gameMode: .TimeAttack)
+							}.navigationDestination(for: NavPaths.Infinite.self) { _ in
+								GameScreen(gameMode: .Infinite)
+							}.navigationDestination(for: NavPaths.EndGame.self) { navPath in
+								EndGameScreen(points: navPath.points)
+							}
 					}
 				}
-				.tint(.accent)
-				.navigationDestination(for: NavPaths.QuickGame.self) { args in
-					GameScreen(wordCount: args.wordCount, gameMode: .Quick)
-				}.navigationDestination(for: NavPaths.TimeAttack.self) { args in
-					GameScreen(time: args.time, gameMode: .TimeAttack)
-				}.navigationDestination(for: NavPaths.Infinite.self) { _ in
-					GameScreen(gameMode: .Infinite)
-				}.navigationDestination(for: NavPaths.EndGame.self) { navPath in
-					EndGameScreen(points: navPath.points)
+				Tab("Words", systemImage: "character.book.closed") {
+					NavScreen {
+						KnownWords()
+							.toolbar {
+								ToolbarItem(placement: .navigationBarTrailing) {
+									EditButton()
+								}
+							}
+							.navigationTitle("Known words")
+					}
 				}
 			}
+			.tint(.accent)
 
 			if loadingController.isLoading {
 				LoadingOverlay()
@@ -40,7 +47,6 @@ struct NavStack: View {
 		}
 		.animation(.snappy, value: loadingController.isLoading)
 		.environment(loadingController)
-		.environment(navController)
 		.modelContainer(DatabaseManager.shared.container)
 	}
 }

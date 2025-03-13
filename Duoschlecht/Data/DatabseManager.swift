@@ -26,7 +26,7 @@ public class DatabaseManager {
 			fatalError("Failed to create SwiftData container: \(error)")
 		}
 	}
-
+ 
 	public static func getModelContext() -> ModelContext {
 		let context = ModelContext(DatabaseManager.shared.container)
 		context.autosaveEnabled = true
