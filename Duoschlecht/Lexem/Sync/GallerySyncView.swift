@@ -14,10 +14,16 @@ struct GallerySyncView<Content: View>: View {
 	@State private var isPresented: Bool = false
 
 	@ViewBuilder
-	let content: (Binding<Bool>) -> Content
+	private let content: (Binding<Bool>) -> Content
 
-	init(@ViewBuilder _ content: @escaping (Binding<Bool>) -> Content) {
+	private let onSelect: () -> Void
+
+	init(
+		onSelect: @escaping (() -> Void) = {},
+		@ViewBuilder _ content: @escaping (Binding<Bool>) -> Content
+	) {
 		self.content = content
+		self.onSelect = onSelect
 	}
 
 	func processVideo(item: PhotosPickerItem?) {
@@ -31,7 +37,7 @@ struct GallerySyncView<Content: View>: View {
 
 				await MainActor.run {
 					self.loadingController.isLoading = false
-					selectedItem = nil
+					self.selectedItem = nil
 				}
 			}
 		}
@@ -43,6 +49,7 @@ struct GallerySyncView<Content: View>: View {
 				.photosPicker(isPresented: self.$isPresented, selection: self.$selectedItem)
 				.onChange(of: self.selectedItem) { _, newValue in
 					self.processVideo(item: newValue)
+					self.onSelect()
 				}
 		}
 	}

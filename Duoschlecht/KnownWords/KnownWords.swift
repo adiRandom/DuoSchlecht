@@ -101,55 +101,6 @@ struct LexemListItem: View {
 	}
 }
 
-struct AddLexemSheet: View {
-	@Binding var isPresented: Bool
-	@State private var searchText: String = ""
-	@State private var lexemes: [Lexem] = []
-
-	private let queryDebouncer = Debouncer(delay: 1.0, queue: .global(qos: .userInitiated)) // s
-
-	func debounceQueryLexemes(query: String) {
-		if query == ""{
-			self.lexemes = []
-			return
-		}
-		
-		queryDebouncer.debounce {
-			let filtered = await LexemDictionary.shared.query(query: query)
-			await MainActor.run {
-				self.lexemes = filtered
-			}
-		}
-	}
-
-	var body: some View {
-		NavigationStack {
-			VStack {
-				if lexemes.isEmpty {
-					if searchText.isEmpty {
-						Text("Start typing to search for a word")
-					} else {
-						Text("No noun found for your query")
-					}
-				} else {
-					List(lexemes) { lexem in
-						LexemListItem(lexem: lexem)
-					}
-				}
-			}
-			.searchable(text: $searchText, prompt: "Search")
-			.navigationTitle("Add Words")
-			.navigationBarItems(
-				trailing: Button("Done") {
-					isPresented = false
-				}
-			)
-		}
-		.onChange(of: searchText) {
-			debounceQueryLexemes(query: searchText)
-		}
-	}
-}
 
 private struct EmptyState: View {
 	var body: some View {
