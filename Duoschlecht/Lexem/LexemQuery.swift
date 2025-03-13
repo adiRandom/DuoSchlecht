@@ -28,6 +28,11 @@ extension Lexem {
 		try modelContext.save()
 	}
 	
+	static func save(lexem: Lexem, modelContext: ModelContext) throws {
+		modelContext.insert(lexem)
+		try modelContext.save()
+	}
+	
 	private static func isNounGroupAlreadySaved(nouns: [Noun], existingLexemes: [Lexem]) -> Bool {
 		let word = nouns[0].german
 		return existingLexemes.contains { lexem in lexem.word == word }
@@ -62,5 +67,10 @@ extension Lexem {
 		} catch {
 			print(error)
 		}
+	}
+	
+	static func delete(lexem: Lexem, modelContext: ModelContext) throws {
+		modelContext.delete(lexem)
+		try modelContext.save()
 	}
 }

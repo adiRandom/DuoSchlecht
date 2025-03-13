@@ -5,7 +5,6 @@
 //  Created by Adrian Pascu on 12.03.2025.
 //
 
-import AlphabetScrollBar
 import SwiftData
 import SwiftUI
 
@@ -23,7 +22,7 @@ struct KnownWords: View {
 			}
 		}
 		.sheet(isPresented: $showAddSheet) {
-			AddLexemSheet(isPresented: $showAddSheet)
+			AddLexemSheet(isPresented: $showAddSheet, knownLexemes: lexemes)
 		}
 		.toolbar {
 			ToolbarItem(placement: .automatic) {
@@ -37,70 +36,21 @@ struct KnownWords: View {
 
 struct KnownWordsList: View {
 	let lexemes: [Lexem]
+	@Environment(\.modelContext) private var modelContext
 
 	var body: some View {
 		List {
 			ForEach(lexemes) { lexem in
-				LexemListItem(lexem: lexem)
-			}.onDelete { lexem in
-				print(lexem)
-			}
-		}
-	}
-}
-
-struct LexemListItem: View {
-	let lexem: Lexem
-	@State private var isExpanded = false
-
-	private func genderText() -> some View {
-		var text = ""
-		var color: Color = .green
-
-		switch lexem.gender {
-		case .Male:
-			text = "M"
-			color = .blue
-		case .Female:
-			text = "F"
-			color = .pink
-		case .Neuter:
-			text = "N"
-			color = .green
-		case .none:
-			text = "N"
-			color = .green
-		}
-
-		return Text(text).font(.system(size: 20)).foregroundStyle(color)
-	}
-
-	var body: some View {
-		VStack(alignment: .leading, spacing: 2) {
-			HStack {
-				genderText().padding(.trailing, 8)
-				Text(lexem.word)
-					.font(.system(size: 20, weight: .semibold))
-				Spacer()
-				Image(systemName: "chevron.down")
-					.rotationEffect(.degrees(isExpanded ? 180 : 0))
-					.animation(.easeInOut, value: isExpanded)
-			}
-			Text(lexem.translations.joined(separator: ", "))
-				.font(.system(size: 16))
-				.foregroundStyle(.gray)
-				.multilineTextAlignment(.leading)
-				.lineLimit(isExpanded ? nil : 1)
-				.truncationMode(.tail)
-				.onTapGesture {
-					isExpanded.toggle()
+				LexemListItem(lexem: lexem, showAddButton: false)
+			}.onDelete { lexemIndices in
+				lexemIndices.forEach{ lexemIndex in
+					let lexem = lexemes[lexemIndex]
+					try? Lexem.delete(lexem: lexem, modelContext: modelContext)
 				}
-				.animation(.easeInOut, value: isExpanded)
+			}
 		}
-		.padding(.vertical, 4)
 	}
 }
-
 
 private struct EmptyState: View {
 	var body: some View {

@@ -11,8 +11,14 @@ struct AddLexemSheet: View {
 	@Binding var isPresented: Bool
 	@State private var searchText: String = ""
 	@State private var lexemes: [Lexem] = []
-
+	
+	private let knownLexemes: [Lexem]
 	private let queryDebouncer = Debouncer(delay: 1.0, queue: .global(qos: .userInitiated)) // s
+	
+	init(isPresented: Binding<Bool>, knownLexemes: [Lexem]){
+		self._isPresented = isPresented
+		self.knownLexemes = knownLexemes
+	}
 
 	func debounceQueryLexemes(query: String) {
 		if query == "" {
@@ -38,6 +44,10 @@ struct AddLexemSheet: View {
 	
 	private func onSelectVideo(){
 		isPresented = false
+	}
+	
+	private func showAddButton(_ lexem: Lexem) -> Bool{
+		return knownLexemes.contains{$0.word == lexem.word}.not()
 	}
 
 	var body: some View {
@@ -68,7 +78,7 @@ struct AddLexemSheet: View {
 					}
 				} else {
 					List(lexemes) { lexem in
-						LexemListItem(lexem: lexem)
+						LexemListItem(lexem: lexem, showAddButton: showAddButton(lexem))
 					}
 				}
 			}
