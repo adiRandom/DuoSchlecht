@@ -19,7 +19,16 @@ private struct PresentBottomSheetConfig {
 	let destination: any NavPath
 	let onStart: (() -> Void)?
 
-	init(isPresented: Binding<Bool>, value: Binding<Int>, valueFormated: String, increment: Int, navController: NavController, title: String, destination: any NavPath, onStart: (() -> Void)? = nil) {
+	init(
+		isPresented: Binding<Bool>,
+		value: Binding<Int>,
+		valueFormated: String,
+		increment: Int,
+		navController: NavController,
+		title: String,
+		destination: any NavPath,
+		onStart: (() -> Void)? = nil
+	) {
 		self.isPresented = isPresented
 		self.value = value
 		self.valueFormated = valueFormated
@@ -40,7 +49,7 @@ extension View {
 					.padding([.top], 32.0)
 					.multilineTextAlignment(.center)
 					.fixedSize(horizontal: false, vertical: true)
-					.font(.system(size: 20.0, weight: .bold))
+					.font(.system(size: 18.0, weight: .semibold))
 				HStack(alignment: .center, spacing: 12.0) {
 					Button(action: {
 						if config.value.wrappedValue >= config.increment {
@@ -49,37 +58,30 @@ extension View {
 					}) {
 						Image(systemName: "minus.circle")
 							.resizable()
-							.frame(width: 48.0, height: 48.0)
+							.frame(width: 28.0, height: 28.0)
 					}
 					Text("\(config.valueFormated)")
-						.padding([.top, .bottom], 4.0)
-						.padding([.leading, .trailing], 12.0)
-						.font(.system(size: 18.0, weight: .medium))
-						.foregroundStyle(Color.blue)
-						.background(Color.gray)
-						.clipShape(.rect(cornerRadius: 4.0))
+						.padding([.top, .bottom], 8.0)
+						.padding([.leading, .trailing], 20.0)
+						.font(.system(size: 24.0, weight: .medium))
+						.foregroundStyle(.accent)
+						.background(.textFieldBg)
+						.clipShape(.rect(cornerRadius: 10.0))
 
 					Button(action: {
 						config.value.wrappedValue += config.increment
 					}) {
 						Image(systemName: "plus.circle")
 							.resizable()
-							.frame(width: 48.0, height: 48.0)
+							.frame(width: 28.0, height: 28.0)
 					}
 				}
 				.padding([.bottom], 12.0)
-				Button(action: {
+				PrimaryButton("Start") {
 					config.isPresented.wrappedValue = false
 					config.onStart?()
 					config.navController.navigateTo(data: config.destination)
-				}) {
-					Text("Start")
-						.foregroundStyle(Color.white)
-						.padding()
-						.frame(width: 200, height: 50)
-						.background(Color.blue)
-						.cornerRadius(10.0)
-				}.backgroundStyle(Color.blue)
+				}
 			}
 			.presentationDetents([.height(250.0)])
 			.presentationCornerRadius(10.0)

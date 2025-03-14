@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0A0FC6C12D7B4B5100511BA1 /* libNetworking.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */; };
+		0A39BD682D842D3900045BE8 /* DotLottie in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD672D842D3900045BE8 /* DotLottie */; };
 		0A66C3DD2D81CC8800DABA9A /* AlphabetScrollBar in Frameworks */ = {isa = PBXBuildFile; productRef = 0A66C3DC2D81CC8800DABA9A /* AlphabetScrollBar */; };
 		0A7303A52D73272F0051DF12 /* libDuolingoApi.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A73038E2D7327100051DF12 /* libDuolingoApi.a */; };
 		EBA1B776EF939AA6DA5AD919 /* libPods-Duoschlecht.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9141FA7DFAB442DE537B93C5 /* libPods-Duoschlecht.a */; };
@@ -125,6 +126,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0A7303A52D73272F0051DF12 /* libDuolingoApi.a in Frameworks */,
+				0A39BD682D842D3900045BE8 /* DotLottie in Frameworks */,
 				EBA1B776EF939AA6DA5AD919 /* libPods-Duoschlecht.a in Frameworks */,
 				0A66C3DD2D81CC8800DABA9A /* AlphabetScrollBar in Frameworks */,
 			);
@@ -282,6 +284,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				0A66C3DB2D81CC8800DABA9A /* XCRemoteSwiftPackageReference "AlphabetScrollBar" */,
+				0A39BD662D842D3900045BE8 /* XCRemoteSwiftPackageReference "dotlottie-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 0A1511BB2D3D2D1200D51682 /* Products */;
@@ -662,6 +665,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		0A39BD662D842D3900045BE8 /* XCRemoteSwiftPackageReference "dotlottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/LottieFiles/dotlottie-ios";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
 		0A66C3DB2D81CC8800DABA9A /* XCRemoteSwiftPackageReference "AlphabetScrollBar" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Salubrejoe/AlphabetScrollBar.git";
@@ -673,6 +684,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		0A39BD672D842D3900045BE8 /* DotLottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A39BD662D842D3900045BE8 /* XCRemoteSwiftPackageReference "dotlottie-ios" */;
+			productName = DotLottie;
+		};
 		0A66C3DC2D81CC8800DABA9A /* AlphabetScrollBar */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 0A66C3DB2D81CC8800DABA9A /* XCRemoteSwiftPackageReference "AlphabetScrollBar" */;
