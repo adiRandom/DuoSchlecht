@@ -18,12 +18,16 @@ struct NavStack: View {
 						MainScreen()
 							.navigationDestination(for: NavPaths.QuickGame.self) { args in
 								GameScreen(wordCount: args.wordCount, gameMode: .Quick)
+									.toolbar(.hidden, for: .tabBar)
 							}.navigationDestination(for: NavPaths.TimeAttack.self) { args in
 								GameScreen(time: args.time, gameMode: .TimeAttack)
+									.toolbar(.hidden, for: .tabBar)
 							}.navigationDestination(for: NavPaths.Infinite.self) { _ in
 								GameScreen(gameMode: .Infinite)
+									.toolbar(.hidden, for: .tabBar)
 							}.navigationDestination(for: NavPaths.EndGame.self) { navPath in
 								EndGameScreen(points: navPath.points)
+									.toolbar(.hidden, for: .tabBar)
 							}
 					}
 				}
