@@ -18,50 +18,6 @@
             endingLineNumber = "57"
             landmarkName = "getLexemesToSave(words:existingLexemes:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "13F4ECC3-EA8C-44FA-B8E6-0CBA44C639EE - 4263be90bfdd91f7"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for closure #2 (Swift.String) async -&gt; Swift.Array&lt;Duoschlecht.Lexem&gt; in static Duoschlecht.Lexem.getLexemesToSave(words: Swift.Array&lt;Swift.String&gt;, existingLexemes: Swift.Array&lt;Duoschlecht.Lexem&gt;) async -&gt; Swift.Array&lt;Duoschlecht.Lexem&gt;"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/LexemQuery.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "57"
-                  endingLineNumber = "57">
-               </Location>
-               <Location
-                  uuid = "13F4ECC3-EA8C-44FA-B8E6-0CBA44C639EE - c80f0d4693b63ffc"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(2) await resume partial function for closure #2 (Swift.String) async -&gt; Swift.Array&lt;Duoschlecht.Lexem&gt; in static Duoschlecht.Lexem.getLexemesToSave(words: Swift.Array&lt;Swift.String&gt;, existingLexemes: Swift.Array&lt;Duoschlecht.Lexem&gt;) async -&gt; Swift.Array&lt;Duoschlecht.Lexem&gt;"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/LexemQuery.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "57"
-                  endingLineNumber = "57">
-               </Location>
-               <Location
-                  uuid = "13F4ECC3-EA8C-44FA-B8E6-0CBA44C639EE - a2d00ee14a284df1"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(3) suspend resume partial function for closure #2 (Swift.String) async -&gt; Swift.Array&lt;Duoschlecht.Lexem&gt; in static Duoschlecht.Lexem.getLexemesToSave(words: Swift.Array&lt;Swift.String&gt;, existingLexemes: Swift.Array&lt;Duoschlecht.Lexem&gt;) async -&gt; Swift.Array&lt;Duoschlecht.Lexem&gt;"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/LexemQuery.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "57"
-                  endingLineNumber = "57">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -78,50 +34,6 @@
             endingLineNumber = "17"
             landmarkName = "init()"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "11AF93FA-C946-45F2-9052-421C23E6EC54 - 33200136aecbb568"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for closure #1 () async -&gt; () in Duoschlecht.DuoschlechtApp.init() -&gt; Duoschlecht.DuoschlechtApp"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/DuoschlechtApp.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "17"
-                  endingLineNumber = "17">
-               </Location>
-               <Location
-                  uuid = "11AF93FA-C946-45F2-9052-421C23E6EC54 - 88bda1db2d02f397"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(2) suspend resume partial function for closure #1 () async -&gt; () in Duoschlecht.DuoschlechtApp.init() -&gt; Duoschlecht.DuoschlechtApp"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/DuoschlechtApp.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "17"
-                  endingLineNumber = "17">
-               </Location>
-               <Location
-                  uuid = "11AF93FA-C946-45F2-9052-421C23E6EC54 - de49408fab783186"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(3) suspend resume partial function for closure #1 () async -&gt; () in Duoschlecht.DuoschlechtApp.init() -&gt; Duoschlecht.DuoschlechtApp"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/DuoschlechtApp.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "17"
-                  endingLineNumber = "17">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -138,50 +50,6 @@
             endingLineNumber = "16"
             landmarkName = "init()"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "21999F47-9163-471A-9B3D-0D057C4398CE - cdda15ac60a40a6d"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Duoschlecht.DuoschlechtApp.init() -&gt; Duoschlecht.DuoschlechtApp"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/DuoschlechtApp.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "16"
-                  endingLineNumber = "16">
-               </Location>
-               <Location
-                  uuid = "21999F47-9163-471A-9B3D-0D057C4398CE - f5168a1dc567f31d"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 () async -&gt; () in Duoschlecht.DuoschlechtApp.init() -&gt; Duoschlecht.DuoschlechtApp"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/DuoschlechtApp.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "16"
-                  endingLineNumber = "16">
-               </Location>
-               <Location
-                  uuid = "21999F47-9163-471A-9B3D-0D057C4398CE - 33200136aecbb489"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for closure #1 () async -&gt; () in Duoschlecht.DuoschlechtApp.init() -&gt; Duoschlecht.DuoschlechtApp"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/DuoschlechtApp.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "16"
-                  endingLineNumber = "16">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -198,50 +66,6 @@
             endingLineNumber = "17"
             landmarkName = "load()"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "85B33E03-49F5-4D4E-B4C3-159A52F27C85 - bfa491735132b180"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Duoschlecht.LexemDictionary.load() -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Dictionary/LexemDictionary.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "17"
-                  endingLineNumber = "17">
-               </Location>
-               <Location
-                  uuid = "85B33E03-49F5-4D4E-B4C3-159A52F27C85 - e0a0142f4229c330"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 () async -&gt; () in Duoschlecht.LexemDictionary.load() -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Dictionary/LexemDictionary.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "17"
-                  endingLineNumber = "17">
-               </Location>
-               <Location
-                  uuid = "85B33E03-49F5-4D4E-B4C3-159A52F27C85 - 39412f1c4f92f9c9"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for closure #1 () async -&gt; () in Duoschlecht.LexemDictionary.load() -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Dictionary/LexemDictionary.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "17"
-                  endingLineNumber = "17">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -322,64 +146,6 @@
             endingLineNumber = "32"
             landmarkName = "query(query:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "65732579-79EF-4C9B-80A3-D806765745A7 - 61454229d3bcae29"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Duoschlecht.LexemDictionary.query(query: Swift.String) async -&gt; Swift.Array&lt;Duoschlecht.Lexem&gt;"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Dictionary/LexemDictionary.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "32"
-                  endingLineNumber = "32">
-               </Location>
-               <Location
-                  uuid = "65732579-79EF-4C9B-80A3-D806765745A7 - 9e61ff0be15a953c"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) await resume partial function for Duoschlecht.LexemDictionary.query(query: Swift.String) async -&gt; Swift.Array&lt;Duoschlecht.Lexem&gt;"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Dictionary/LexemDictionary.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "32"
-                  endingLineNumber = "32">
-               </Location>
-               <Location
-                  uuid = "65732579-79EF-4C9B-80A3-D806765745A7 - ae789aaaa95a29d0"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(2) suspend resume partial function for Duoschlecht.LexemDictionary.query(query: Swift.String) async -&gt; Swift.Array&lt;Duoschlecht.Lexem&gt;"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Dictionary/LexemDictionary.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "32"
-                  endingLineNumber = "32">
-               </Location>
-               <Location
-                  uuid = "65732579-79EF-4C9B-80A3-D806765745A7 - 6e6e36b4c96ede3a"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Duoschlecht.Lexem) -&gt; Swift.Bool in Duoschlecht.LexemDictionary.query(query: Swift.String) async -&gt; Swift.Array&lt;Duoschlecht.Lexem&gt;"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Dictionary/LexemDictionary.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "33"
-                  endingLineNumber = "33">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -412,36 +178,6 @@
             endingLineNumber = "23"
             landmarkName = "debounce(action:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "1E77B094-763D-49D6-B2EC-63C3B5131B63 - e733015eb7b639c4"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Duoschlecht.Debouncer.debounce(action: @Sendable () async -&gt; ()) -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Utils/Debouncer.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "23"
-                  endingLineNumber = "23">
-               </Location>
-               <Location
-                  uuid = "1E77B094-763D-49D6-B2EC-63C3B5131B63 - ee288daffe242aa9"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 () -&gt; () in Duoschlecht.Debouncer.debounce(action: @Sendable () async -&gt; ()) -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Utils/Debouncer.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "24"
-                  endingLineNumber = "24">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -458,50 +194,6 @@
             endingLineNumber = "25"
             landmarkName = "debounce(action:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "6E55E2A8-777F-4C34-A950-219CCE7C556A - 97c3ec01e5e637f5"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 () async -&gt; () in closure #1 () -&gt; () in Duoschlecht.Debouncer.debounce(action: @Sendable () async -&gt; ()) -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Utils/Debouncer.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "25"
-                  endingLineNumber = "25">
-               </Location>
-               <Location
-                  uuid = "6E55E2A8-777F-4C34-A950-219CCE7C556A - 816bbc0ca5d94a3c"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) await resume partial function for closure #1 () async -&gt; () in closure #1 () -&gt; () in Duoschlecht.Debouncer.debounce(action: @Sendable () async -&gt; ()) -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Utils/Debouncer.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "25"
-                  endingLineNumber = "25">
-               </Location>
-               <Location
-                  uuid = "6E55E2A8-777F-4C34-A950-219CCE7C556A - a534af8198f23eb1"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(2) suspend resume partial function for closure #1 () async -&gt; () in closure #1 () -&gt; () in Duoschlecht.Debouncer.debounce(action: @Sendable () async -&gt; ()) -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Utils/Debouncer.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "25"
-                  endingLineNumber = "25">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -550,78 +242,6 @@
             endingLineNumber = "55"
             landmarkName = "getLexemes(media:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "9DBA0D34-6BA3-4693-A141-70A8CF95F768 - ae3d39c9a86b9516"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(2) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "55"
-                  endingLineNumber = "55">
-               </Location>
-               <Location
-                  uuid = "9DBA0D34-6BA3-4693-A141-70A8CF95F768 - 49435981b82fd816"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(3) await resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "55"
-                  endingLineNumber = "55">
-               </Location>
-               <Location
-                  uuid = "9DBA0D34-6BA3-4693-A141-70A8CF95F768 - 3c80195429095714"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(4) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "55"
-                  endingLineNumber = "55">
-               </Location>
-               <Location
-                  uuid = "9DBA0D34-6BA3-4693-A141-70A8CF95F768 - dbaf2792eb507c19"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(9) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "55"
-                  endingLineNumber = "55">
-               </Location>
-               <Location
-                  uuid = "9DBA0D34-6BA3-4693-A141-70A8CF95F768 - edfb04ff03227f8c"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(10) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "55"
-                  endingLineNumber = "55">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -638,78 +258,6 @@
             endingLineNumber = "60"
             landmarkName = "getLexemes(media:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "04D8A800-6210-4C4A-A9E2-81DED1ECA254 - 8dc778d6aa2411b7"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(6) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "60"
-                  endingLineNumber = "60">
-               </Location>
-               <Location
-                  uuid = "04D8A800-6210-4C4A-A9E2-81DED1ECA254 - d252a3967f8247b7"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(7) await resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "60"
-                  endingLineNumber = "60">
-               </Location>
-               <Location
-                  uuid = "04D8A800-6210-4C4A-A9E2-81DED1ECA254 - 120a58512ac3d3b5"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(8) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "60"
-                  endingLineNumber = "60">
-               </Location>
-               <Location
-                  uuid = "04D8A800-6210-4C4A-A9E2-81DED1ECA254 - d7839df6a6b39820"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(11) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "60"
-                  endingLineNumber = "60">
-               </Location>
-               <Location
-                  uuid = "04D8A800-6210-4C4A-A9E2-81DED1ECA254 - 380876eed9c3391f"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(12) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "60"
-                  endingLineNumber = "60">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -726,106 +274,6 @@
             endingLineNumber = "59"
             landmarkName = "getLexemes(media:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "6FA0E892-3CE3-45F9-8122-14DBEBE36DCC - ae3d39c9a86b959a"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(2) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "59"
-                  endingLineNumber = "59">
-               </Location>
-               <Location
-                  uuid = "6FA0E892-3CE3-45F9-8122-14DBEBE36DCC - 3c80195429095798"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(4) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "59"
-                  endingLineNumber = "59">
-               </Location>
-               <Location
-                  uuid = "6FA0E892-3CE3-45F9-8122-14DBEBE36DCC - 14cb5e885bd98418"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(5) await resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "59"
-                  endingLineNumber = "59">
-               </Location>
-               <Location
-                  uuid = "6FA0E892-3CE3-45F9-8122-14DBEBE36DCC - 8dc778d6aa241196"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(6) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "59"
-                  endingLineNumber = "59">
-               </Location>
-               <Location
-                  uuid = "6FA0E892-3CE3-45F9-8122-14DBEBE36DCC - dbaf2792eb507c95"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(9) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "59"
-                  endingLineNumber = "59">
-               </Location>
-               <Location
-                  uuid = "6FA0E892-3CE3-45F9-8122-14DBEBE36DCC - edfb04ff03227f00"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(10) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "59"
-                  endingLineNumber = "59">
-               </Location>
-               <Location
-                  uuid = "6FA0E892-3CE3-45F9-8122-14DBEBE36DCC - d7839df6a6b39801"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(11) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "59"
-                  endingLineNumber = "59">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -842,64 +290,6 @@
             endingLineNumber = "63"
             landmarkName = "getLexemes(media:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "FE7B8337-A50F-4A3F-BD70-C995420F69AC - 8dc778d6aa241012"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(6) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "63"
-                  endingLineNumber = "63">
-               </Location>
-               <Location
-                  uuid = "FE7B8337-A50F-4A3F-BD70-C995420F69AC - 120a58512ac3d210"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(8) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "63"
-                  endingLineNumber = "63">
-               </Location>
-               <Location
-                  uuid = "FE7B8337-A50F-4A3F-BD70-C995420F69AC - d7839df6a6b39985"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(11) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "63"
-                  endingLineNumber = "63">
-               </Location>
-               <Location
-                  uuid = "FE7B8337-A50F-4A3F-BD70-C995420F69AC - 380876eed9c338ba"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(12) suspend resume partial function for Duoschlecht.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem) async throws -&gt; ()"
-                  moduleName = "Duoschlecht.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/Xcode%20Projects/Duoschlecht/Duoschlecht/Lexem/Sync/SyncService.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "63"
-                  endingLineNumber = "63">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

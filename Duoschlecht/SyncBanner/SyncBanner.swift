@@ -39,8 +39,10 @@ struct SyncBanner: View {
 					.foregroundStyle(.white)
 
 				HStack {
-					GallerySyncView { _ in
-						PrimarySmallButton("Import", systemIcon: "photo.fill") {}
+					GallerySyncView { isPresented in
+						PrimarySmallButton("Import", systemIcon: "photo.fill") {
+							isPresented.wrappedValue = true
+						}
 							.padding(.trailing)
 					}
 					LabelButton("Add manually") {

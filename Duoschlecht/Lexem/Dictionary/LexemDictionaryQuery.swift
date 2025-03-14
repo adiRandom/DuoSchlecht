@@ -28,7 +28,7 @@ private func loadNounsFromFile() -> [String: [Noun]] {
 			}
 		}
 	} catch {
-		print("Error parsing JSON: \(error)")
+		print("Error parsing JSON: \(error)") 
 		return [:]
 	}
 }
