@@ -6,6 +6,7 @@
 //
 
 import Combine
+import DotLottie
 import SwiftData
 import SwiftUI
 
@@ -21,6 +22,7 @@ struct GameScreen: View {
 	@State var timeAttackTimer: TimeAttackTimer? = nil
 	@State var image: UnsplashImage? = nil
 	@State var lexemTester: LexemTestingCoordinator = .init()
+	@State var presentTimerEndScreen: Bool = false
 
 	init(wordCount: Int, gameMode: GameMode) {
 		self.wordCount = wordCount
@@ -60,14 +62,14 @@ struct GameScreen: View {
 			}
 		}
 	}
-	
+
 	private func onContinue() {
 		lexemTester.reset()
 		gameLexemes.advance()
 	}
 
 	var body: some View {
-		return Group {
+		return ZStack {
 			if gameLexemes.finished.not() {
 				GameScreenUi(
 					showCloseAlert: $showCloseAlert,
@@ -83,6 +85,10 @@ struct GameScreen: View {
 					image: image
 				)
 			}
+
+			if presentTimerEndScreen {
+				TimeAttackOverlay(onDone: onFinish)
+			}
 		}
 		.modelContainer(DatabaseManager.shared.container)
 		.onChange(of: gameLexemes.currentLexem) {
@@ -95,7 +101,7 @@ struct GameScreen: View {
 			}
 		}
 		.onReceive(timeAttackTimer?.timeElapsed ?? PassthroughSubject<Void, Never>()) { _ in
-			onFinish()
+			presentTimerEndScreen = true
 		}
 	}
 }
@@ -204,6 +210,73 @@ private extension View {
 				}) {
 					Image(systemName: "xmark")
 						.foregroundColor(.blue)
+				}
+			}
+		}
+	}
+}
+
+private struct TimeAttackOverlay: View {
+	private let onDone: () -> Void
+
+	@State private var isPresented: Bool = false
+
+	init(onDone: @escaping () -> Void) {
+		self.onDone = onDone
+	}
+
+	private class LottieObserver: Observer {
+		init(onDone: @escaping () -> Void) {
+			self.onDone = onDone
+		}
+
+		func onFrame(frameNo: Float) {}
+
+		func onLoad() {}
+
+		func onLoadError() {}
+
+		func onLoop(loopCount: UInt32) {}
+
+		func onPause() {}
+
+		func onPlay() {}
+
+		func onRender(frameNo: Float) {}
+
+		func onStop() {}
+
+		private let onDone: () -> Void
+
+		func onComplete() {
+			onDone()
+		}
+	}
+
+	var body: some View {
+		let lottie = DotLottieView(
+			dotLottie: DotLottieAnimation(
+				fileName: "timer",
+				config: AnimationConfig(
+					autoplay: true,
+					width: 160,
+					height: 160
+				)
+			))
+		lottie.subscribe(observer: LottieObserver(onDone: onDone))
+
+		return ZStack {
+			Color.black.opacity(0.5)
+				.edgesIgnoringSafeArea(.all)
+
+			if isPresented {
+				lottie
+					.transition(.opacity)
+			}
+		}.onAppear {
+			DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+				withAnimation {
+					isPresented = true
 				}
 			}
 		}

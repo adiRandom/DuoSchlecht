@@ -35,6 +35,7 @@ class TimeAttackTimer {
 			
 				if let remainingTime = self?.remainingTime, remainingTime < 0 {
 					self?.timeElapsed.send(())
+					self?.timer?.cancel()
 				}
 			}
 	}
