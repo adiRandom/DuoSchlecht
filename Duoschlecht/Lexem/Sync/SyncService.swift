@@ -6,6 +6,8 @@
 //
 
 import DuolingoApi
+import PhotosUI
+import SwiftUI
 import UIKit
 
 private struct DuolingoMessage: Codable {
@@ -29,25 +31,35 @@ struct SyncService {
 //
 //		let apiClient = try DuolingoApiClient(userId: decodedMessage.userId, authToken: decodedMessage.authToken)
 //		let lexemes = try await apiClient.getKnownWords()
-////		await Lexem.save(dtos: lexemes, modelContext: DatabaseManager.getModelContext())
+		////		await Lexem.save(dtos: lexemes, modelContext: DatabaseManager.getModelContext())
 //
 //		UserDefaultsWrapper.lastSyncTime = Date()
 	}
 
-	func getLexemes(videoData: Data) async throws{
-		// Create a temporary file to store the video
-		let tempDirectory = FileManager.default.temporaryDirectory
-		let tempFileURL = tempDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("mp4")
-
-		try videoData.write(to: tempFileURL)
-
-		// Process the video with VideoAnalyzer
+	private func getLexemesFromVideo(videoUrl: URL) async throws {
 		let analyzer = VideoAnalyzer()
-		let words = try await analyzer.analyzeVideo(at: tempFileURL)
+		let words = try await analyzer.analyzeVideo(at: videoUrl)
 		await Lexem.save(words: Array(words), modelContext: DatabaseManager.getModelContext())
+	}
 
-		// Clean up temporary file
-		try? FileManager.default.removeItem(at: tempFileURL)
+	private func getLexemesFromImage(image: UIImage) async throws {
+		let analyzer = ImageAnalyzer()
+		let words = try await analyzer.recognizeText(in: image)
+		await Lexem.save(words: Array(words), modelContext: DatabaseManager.getModelContext())
+	}
+
+	func getLexemes(media: PhotosPickerItem) async throws {
+		// Create a temporary file to store the video
+		if let data = try? await media.loadTransferable(type: Data.self) {
+			if let uiImage = UIImage(data: data) {
+				try? await getLexemesFromImage(image: uiImage)
+			}
+		}
+
+		if let url = try? await media.loadTransferable(type: Movie.self) {
+			try? await getLexemesFromVideo(videoUrl: url.url)
+		}
+		
 		UserDefaultsWrapper.lastSyncTime = Date()
 	}
 }

@@ -12,15 +12,10 @@ import MLKitVision
 import UIKit
 
 class VideoAnalyzer {
-	private let textRecognizer: TextRecognizer
+	private let frameAnalyzer: ImageAnalyzer = ImageAnalyzer()
 	private let sampleRate = 0.016 // Extract one frame every 1 second
 	private let maxConcurrentFrames = 5 // Process up to 5 frames in parallel
-    
-	init() {
-		// Initialize the ML Kit text recognizer with Latin script options
-		let latinOptions = TextRecognizerOptions()
-		self.textRecognizer = TextRecognizer.textRecognizer(options: latinOptions)
-	}
+	
     
 	/// Analyzes a video and extracts German text from its frames
 	/// - Parameter videoURL: The URL to the video file
@@ -60,7 +55,7 @@ class VideoAnalyzer {
 								let image = try await self.extractFrame(from: asset, at: time)
                                 
 								// Process the image with ML Kit
-								let words = try await self.recognizeText(in: image)
+								let words = try await self.frameAnalyzer.recognizeText(in: image)
 								return (frameIndex, words)
 							} catch {
 								print("Error processing frame \(frameIndex): \(error)")
@@ -109,47 +104,5 @@ class VideoAnalyzer {
 		}
 	}
     
-	/// Recognizes text in an image using ML Kit
-	private func recognizeText(in image: UIImage) async throws -> Set<String> {
-		guard let cgImage = image.cgImage else {
-			return []
-		}
-        
-		// Convert UIImage to VisionImage for ML Kit
-		let visionImage = VisionImage(image: image)
-		visionImage.orientation = image.imageOrientation
-        
-		// Perform text recognition
-		return try await withCheckedThrowingContinuation { continuation in
-			self.textRecognizer.process(visionImage) { result, error in
-				if let error = error {
-					continuation.resume(throwing: VideoAnalyzerError.textRecognitionError(error))
-					return
-				}
-                
-				guard let textBlocks = result?.blocks else {
-					continuation.resume(returning: [])
-					return
-				}
-                
-				// Process recognized text and filter for German words
-				var germanWords = Set<String>()
-				for block in textBlocks {
-					for line in block.lines {
-						for element in line.elements {
-							// Filter for German words
-							let word = element.text.trimmingCharacters(in: .punctuationCharacters)
-							if
-								word.count > 1
-							{
-								germanWords.insert(word)
-							}
-						}
-					}
-				}
-                
-				continuation.resume(returning: germanWords)
-			}
-		}
-	}
+	
 }

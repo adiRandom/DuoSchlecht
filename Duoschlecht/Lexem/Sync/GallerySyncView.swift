@@ -31,9 +31,7 @@ struct GallerySyncView<Content: View>: View {
 			self.loadingController.isLoading = true
 
 			Task {
-				if let videoData = try? await newItem.loadTransferable(type: Data.self) {
-					try? await SyncService().getLexemes(videoData: videoData)
-				}
+				try? await SyncService().getLexemes(media: newItem)
 
 				await MainActor.run {
 					self.loadingController.isLoading = false
@@ -46,7 +44,11 @@ struct GallerySyncView<Content: View>: View {
 	var body: some View {
 		VStack {
 			self.content(self.$isPresented)
-				.photosPicker(isPresented: self.$isPresented, selection: self.$selectedItem)
+				.photosPicker(
+					isPresented: self.$isPresented,
+					selection: self.$selectedItem,
+					matching: .any(of: [.videos, .images])
+				)
 				.onChange(of: self.selectedItem) { _, newValue in
 					self.processVideo(item: newValue)
 					self.onSelect()
