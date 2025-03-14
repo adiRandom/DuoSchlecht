@@ -110,6 +110,9 @@ struct GameScreenUi: View {
 	@Environment(\.dismiss) var dismiss
 	@Binding var showCloseAlert: Bool
 	@Binding var shouldHighlightButtons: Bool
+
+	@State var displayTranslationAlert: Bool = false
+	
 	let showContinueButton: Bool
 	let timer: TimeAttackTimer?
 	let points: Points
@@ -141,12 +144,23 @@ struct GameScreenUi: View {
 							currentLexem.word
 						)
 						.font(.system(size: 20, weight: Font.Weight.semibold))
+						.padding(.bottom)
+
+						TranslationLabel {
+							displayTranslationAlert = true
+						}
 						.padding([.bottom], 64.0)
+
 					} else {
 						Text(
 							currentLexem.word
 						)
 						.font(.system(size: 26, weight: Font.Weight.semibold))
+						.padding(.bottom)
+
+						TranslationLabel {
+							displayTranslationAlert = true
+						}
 						.padding([.bottom], 128.0)
 					}
 
@@ -168,6 +182,16 @@ struct GameScreenUi: View {
 				.padding([.leading, .trailing], 16.0)
 				.padding([.top], 128.0)
 				.padding([.bottom], showContinueButton ? 54 : 128)
+				.alert(
+					gameLexemes.currentLexem?.word ?? "",
+					isPresented: $displayTranslationAlert,
+					actions: {
+						Button("Ok") {}
+					},
+					message: {
+						Text(gameLexemes.currentLexem?.translations.joined(separator: ", ") ?? "")
+					}
+				)
 			}
 		}
 		.alert("Are you sure you want to end the game? Your score will not be saved", isPresented: $showCloseAlert) {
@@ -179,6 +203,23 @@ struct GameScreenUi: View {
 		.navigationBarBackButtonHidden(true)
 		.showToolbar(showCloseAlert: $showCloseAlert, gameMode: gameMode) {
 			onFinish()
+		}
+	}
+}
+
+private struct TranslationLabel: View {
+	let onClick: () -> Void
+	var body: some View {
+		HStack {
+			Image(systemName: "info.circle")
+				.resizable()
+				.frame(width: 18, height: 18)
+				.foregroundStyle(.accent)
+			Text("Translation")
+				.foregroundStyle(.gray)
+		}
+		.onTapGesture {
+			onClick()
 		}
 	}
 }
