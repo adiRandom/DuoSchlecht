@@ -22,6 +22,7 @@ struct LexemListItem: View {
 
 	private func onAdd() {
 		try? Lexem.save(lexem: lexem, modelContext: modelContext)
+		UserDefaultsWrapper.lastSyncTime = Date()
 	}
 
 	private func genderText() -> some View {

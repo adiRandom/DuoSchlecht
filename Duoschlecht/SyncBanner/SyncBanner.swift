@@ -2,14 +2,14 @@
 //  SyncBanner.swift
 //  Duoschlecht
 //
-//  Created by Adrian Pascu on 08.03.2025.
+//  Created by Adrian Pascu on 14.03.2025.
 //
 
 import SwiftUI
 
 struct SyncBanner: View {
-	@State private var showDuolingoWebView: Bool = false
-	@State private var showExplainer: Bool = false
+	let knownLexemes: [Lexem]
+	@State var presentAddWordBottomSheet = false
 
 	private var daysSinceLastSync: Int? {
 		let lastSyncTime = UserDefaultsWrapper.lastSyncTime
@@ -21,61 +21,45 @@ struct SyncBanner: View {
 		return Int(now.timeIntervalSince(lastSyncTime!) / (60*60*24))
 	}
 
-	private var buttonText: String {
-		return daysSinceLastSync == nil ? "Connect" : "Sync"
-	}
-
 	private var label: String {
-		return daysSinceLastSync == nil ? "Link your account to get your known words" : "Last sync was \(daysSinceLastSync!) days ago"
-	}
-
-	private func onButtonTap() {
-		if daysSinceLastSync == nil {
-			showExplainer = true
-		} else {
-			showDuolingoWebView = true
-		}
+		return daysSinceLastSync == nil ? "Bring your known words to start playing" : "You last added words \(daysSinceLastSync!) \(daysSinceLastSync == 1 ? "day" : "days") ago"
 	}
 
 	var body: some View {
 		HStack {
+			Image(systemName: "character.book.closed")
+				.resizable()
+				.frame(width: 48, height: 60)
+				.foregroundStyle(.accent)
+				.padding([.trailing], 8)
 			VStack(alignment: .leading) {
-				Image(.duolingoLogo)
-					.resizable()
-					.aspectRatio(contentMode: .fit)
-					.frame(width: 100)
 				Text(label)
 					.multilineTextAlignment(.leading)
-					.font(.system(size: 14))
-					.frame(width: 170)
-					.foregroundStyle(Color.duolingo)
+					.font(.system(size: 16, weight: .semibold))
+					.foregroundStyle(.white)
+
+				HStack {
+					GallerySyncView { _ in
+						PrimarySmallButton("Import", systemIcon: "photo.fill") {}
+							.padding(.trailing)
+					}
+					LabelButton("Add manually") {
+						presentAddWordBottomSheet = true
+					}
+				}
 			}
-			.padding([.trailing], 32)
-			DuolingoSmallButton(buttonText, onButtonTap)
+			Spacer()
 		}
 		.padding([.top, .bottom], 16)
 		.padding([.leading, .trailing], 12)
+		.frame(maxWidth: .infinity)
 		.overlay {
 			RoundedRectangle(cornerRadius: 8)
-				.stroke(Color.duolingo, lineWidth: 4)
+				.stroke(.accent, lineWidth: 4)
 		}
-		.sheet(
-			isPresented: $showDuolingoWebView,
-			content: {
-				SyncWebView(
-					isPresented: $showDuolingoWebView
-				)
-			}
-		)
-		.sheet(
-			isPresented: $showExplainer,
-			content: {
-				SyncExplainerBottomSheet {
-					showExplainer = false
-					showDuolingoWebView = true
-				}
-			}
-		)
+		.sheet(isPresented: $presentAddWordBottomSheet) {
+			AddLexemSheet(isPresented: $presentAddWordBottomSheet, knownLexemes: knownLexemes)
+		}
 		.isHidden(daysSinceLastSync == 0)
 	}
 }

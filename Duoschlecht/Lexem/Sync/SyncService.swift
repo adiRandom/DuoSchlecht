@@ -48,5 +48,6 @@ struct SyncService {
 
 		// Clean up temporary file
 		try? FileManager.default.removeItem(at: tempFileURL)
+		UserDefaultsWrapper.lastSyncTime = Date()
 	}
 }

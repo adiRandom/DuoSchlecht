@@ -25,12 +25,10 @@ struct LabelButton: View {
 			if systemIcon != nil {
 				Label(text, systemImage: systemIcon!)
 					.foregroundStyle(Color.accent)
-					.frame(width: 200, height: 50)
 					.cornerRadius(10.0)
 			} else {
 				Text(text)
 					.foregroundStyle(Color.accent)
-					.frame(width: 200, height: 50)
 					.cornerRadius(10.0)
 			}
 		}.backgroundStyle(Color.accent)

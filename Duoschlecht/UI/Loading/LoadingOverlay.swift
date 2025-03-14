@@ -16,7 +16,7 @@ struct LoadingOverlay: View {
 					.foregroundColor(.white)
 			}
 			.padding(20)
-			.background(Color.black.opacity(0.7))
+			.background(Color.black.opacity(0.8))
 			.cornerRadius(10)
 		}
 	}
