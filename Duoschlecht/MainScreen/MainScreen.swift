@@ -34,16 +34,18 @@ struct MainScreen: View {
 
 	var body: some View {
 		VStack(spacing: 16.0) {
-			SyncBanner()
-				.padding([.bottom], 16.0)
-			GameModeButton(gameMode: .Quick) {
-				selectedGameMode = .Quick
+			HStack(spacing: 20) {
+				GameModeButton(gameMode: .Quick) {
+					selectedGameMode = .Quick
+				}
+				GameModeButton(gameMode: .TimeAttack) {
+					selectedGameMode = .TimeAttack
+				}
 			}
-			GameModeButton(gameMode: .TimeAttack) {
-				selectedGameMode = .TimeAttack
-			}
-			GameModeButton(gameMode: .Infinite) {
-				navController.navigateTo(data: NavPaths.Infinite())
+			HStack {
+				GameModeButton(gameMode: .Infinite) {
+					navController.navigateTo(data: NavPaths.Infinite())
+				}
 			}
 		}
 		.padding([.leading, .trailing], 12.0)
