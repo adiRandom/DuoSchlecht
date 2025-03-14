@@ -16,6 +16,7 @@ struct MainScreen: View {
 	@State private var selectedGameMode: GameMode?
 	@State private var wordsForGamemode: Int = UserDefaultsWrapper.words
 	@State private var timeForGamemode: Int = UserDefaultsWrapper.lastTime
+	@State private var knownWordsOnly: Bool = UserDefaultsWrapper.knownWordsOnly
 
 	private var showSelectorForQuickGame: Binding<Bool> {
 		Binding {
@@ -34,13 +35,22 @@ struct MainScreen: View {
 	}
 
 	private var grayscaleAmount: Double {
-		return knownLexemes.count == 0 ? 1 : 0
+		return knownLexemes.count == 0 && knownWordsOnly ? 1 : 0
 	}
 
 	var body: some View {
 		VStack(spacing: 16.0) {
 			SyncBanner(knownLexemes: knownLexemes)
 				.padding(.bottom, 16)
+			Picker("What words to include", selection: $knownWordsOnly) {
+				Text("📚 Known Words").tag(true)
+				Text("🧠 All Words").tag(false)
+			}
+			.frame(width: 250)
+			.colorMultiply(.accent)
+			.pickerStyle(.segmented)
+			.padding(.bottom)
+			
 			Spacer()
 			HStack(spacing: 20) {
 				GameModeButton(gameMode: .Quick) {
@@ -58,20 +68,28 @@ struct MainScreen: View {
 					selectedGameMode = .TimeAttack
 				}.grayscale(grayscaleAmount)
 			}
+
 			HStack {
 				GameModeButton(gameMode: .Infinite) {
 					if knownLexemes.count == 0 {
 						return
 					}
 
-					navController.navigateTo(data: NavPaths.Infinite())
+					navController.navigateTo(
+						data: NavPaths.Infinite(
+							knownWordsOnly: knownWordsOnly
+						)
+					)
 				}.grayscale(grayscaleAmount)
 			}
 			Spacer()
 		}
 		.padding(.top)
 		.padding([.leading, .trailing], 12.0)
-		.selectorSheetForQuickGame(isPresented: showSelectorForQuickGame, words: $wordsForGamemode, navController: navController)
-		.selectorSheetForTimeAttack(isPresented: showSelectorForTimeAttack, time: $timeForGamemode, navController: navController)
+		.selectorSheetForQuickGame(isPresented: showSelectorForQuickGame, words: $wordsForGamemode, navController: navController, knownWordsOnly: knownWordsOnly)
+		.selectorSheetForTimeAttack(isPresented: showSelectorForTimeAttack, time: $timeForGamemode, navController: navController, knownWordsOnly: knownWordsOnly)
+		.onChange(of: knownWordsOnly) { _, newValue in
+			UserDefaultsWrapper.knownWordsOnly = newValue
+		}
 	}
 }

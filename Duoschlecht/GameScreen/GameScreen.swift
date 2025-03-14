@@ -24,26 +24,26 @@ struct GameScreen: View {
 	@State var lexemTester: LexemTestingCoordinator = .init()
 	@State var presentTimerEndScreen: Bool = false
 
-	init(wordCount: Int, gameMode: GameMode) {
+	init(wordCount: Int, gameMode: GameMode, knownWordsOnly: Bool) {
 		self.wordCount = wordCount
 		self.gameMode = gameMode
 		self.points = Points(gameMode: gameMode)
-		self.gameLexemes = GameLexemes(testedLexemes: wordCount)
+		self.gameLexemes = GameLexemes(testedLexemes: wordCount, knownWordsOnly: knownWordsOnly)
 	}
 
-	init(time: Int, gameMode: GameMode) {
+	init(time: Int, gameMode: GameMode, knownWordsOnly: Bool) {
 		self.gameMode = gameMode
 		self.wordCount = nil
-		self.gameLexemes = GameLexemes()
+		self.gameLexemes = GameLexemes(knownWordsOnly: knownWordsOnly)
 		self.points = Points(gameMode: gameMode)
 
 		self._timeAttackTimer = State(initialValue: TimeAttackTimer(time: time))
 	}
 
-	init(gameMode: GameMode) {
+	init(gameMode: GameMode, knownWordsOnly: Bool) {
 		self.gameMode = gameMode
 		self.wordCount = nil
-		self.gameLexemes = GameLexemes()
+		self.gameLexemes = GameLexemes(knownWordsOnly: knownWordsOnly)
 		self.points = Points(gameMode: gameMode)
 	}
 
@@ -112,7 +112,7 @@ struct GameScreenUi: View {
 	@Binding var shouldHighlightButtons: Bool
 
 	@State var displayTranslationAlert: Bool = false
-	
+
 	let showContinueButton: Bool
 	let timer: TimeAttackTimer?
 	let points: Points

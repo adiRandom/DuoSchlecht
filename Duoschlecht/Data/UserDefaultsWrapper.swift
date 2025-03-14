@@ -16,6 +16,8 @@ class UserDefaultsWrapper {
 
 	private static let LAST_SYNC_TIME = "lastSyncTime"
 
+	private static let KNOWN_WORDS_ONLY_KEY = "knownWords"
+
 	static var lastTime: Int {
 		get {
 			UserDefaults.standard.object(forKey: LAST_TIME_KEY) as? Int ?? TIME_DEFAULT
@@ -40,6 +42,16 @@ class UserDefaultsWrapper {
 		}
 		set {
 			UserDefaults.standard.set(newValue, forKey: LAST_SYNC_TIME)
+		}
+	}
+
+	static var knownWordsOnly: Bool {
+		get {
+			UserDefaults.standard.object(forKey: KNOWN_WORDS_ONLY_KEY) as? Bool ?? true
+		}
+
+		set {
+			UserDefaults.standard.set(newValue, forKey: KNOWN_WORDS_ONLY_KEY)
 		}
 	}
 }

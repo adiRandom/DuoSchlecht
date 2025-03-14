@@ -89,7 +89,12 @@ extension View {
 		}
 	}
 
-	func selectorSheetForQuickGame(isPresented: Binding<Bool>, words: Binding<Int>, navController: NavController) -> some View {
+	func selectorSheetForQuickGame(
+		isPresented: Binding<Bool>,
+		words: Binding<Int>,
+		navController: NavController,
+		knownWordsOnly: Bool
+	) -> some View {
 		let config = PresentBottomSheetConfig(
 			isPresented: isPresented,
 			value: words,
@@ -97,14 +102,21 @@ extension View {
 			increment: WORDS_INCREMENT,
 			navController: navController,
 			title: "How many words\n do you want to practice?",
-			destination: NavPaths.QuickGame(wordCount: words.wrappedValue),
+			destination: NavPaths.QuickGame(
+				wordCount: words.wrappedValue, knownWordsOnly: knownWordsOnly
+			),
 			onStart: { UserDefaultsWrapper.words = words.wrappedValue }
 		)
 
 		return presentBottomSheet(for: config)
 	}
 
-	func selectorSheetForTimeAttack(isPresented: Binding<Bool>, time: Binding<Int>, navController: NavController) -> some View {
+	func selectorSheetForTimeAttack(
+		isPresented: Binding<Bool>,
+		time: Binding<Int>,
+		navController: NavController,
+		knownWordsOnly: Bool
+	) -> some View {
 		let seconds = time.wrappedValue % 60
 		let minutes = time.wrappedValue / 60
 
@@ -114,7 +126,9 @@ extension View {
 			increment: WORDS_INCREMENT,
 			navController: navController,
 			title: "For how long\n do you want to practice?",
-			destination: NavPaths.TimeAttack(time: time.wrappedValue),
+			destination: NavPaths.TimeAttack(
+				time: time.wrappedValue, knownWordsOnly: knownWordsOnly
+			),
 			onStart: { UserDefaultsWrapper.lastTime = time.wrappedValue }
 		)
 

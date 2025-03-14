@@ -9,7 +9,7 @@ import SwiftData
 import SwiftUI
 
 @Observable class GameLexemes: Equatable {
-	let testedLexemes: [Lexem]
+	var testedLexemes: [Lexem]
 	var currentLexemIndex: Int = 0
 	var currentLexem: Lexem? {
 		if currentLexemIndex >= testedLexemes.count {
@@ -32,14 +32,27 @@ import SwiftUI
 		return lhs.testedLexemes == rhs.testedLexemes && lhs.currentLexemIndex == rhs.currentLexemIndex
 	}
 
-	init(testedLexemes: Int = .max) {
-		let modelContext = DatabaseManager.getModelContext()
-		let lexemes = Lexem.getAll(modelContext: modelContext)
+	init(testedLexemes: Int = .max, knownWordsOnly: Bool) {
+		if knownWordsOnly {
+			let modelContext = DatabaseManager.getModelContext()
+			let lexemes = Lexem.getAll(modelContext: modelContext)
 
-		self.testedLexemes = GameLexemes.pickRandomLexemes(
-			lexemes: lexemes,
-			count: testedLexemes == .max ? lexemes.count : testedLexemes
-		)
+			self.testedLexemes = GameLexemes.pickRandomLexemes(
+				lexemes: lexemes,
+				count: testedLexemes == .max ? lexemes.count : testedLexemes
+			)
+		} else {
+			self.testedLexemes = []
+			
+			Task{
+				let lexemes = await LexemDictionary.shared.getLexemes()
+				
+				self.testedLexemes = GameLexemes.pickRandomLexemes(
+					lexemes: lexemes,
+					count: testedLexemes == .max ? lexemes.count : testedLexemes
+				)
+			}
+		}
 	}
 
 	private static func pickRandomLexemes(lexemes: [Lexem], count: Int) -> [Lexem] {

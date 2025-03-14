@@ -17,13 +17,13 @@ struct NavStack: View {
 					NavScreen {
 						MainScreen()
 							.navigationDestination(for: NavPaths.QuickGame.self) { args in
-								GameScreen(wordCount: args.wordCount, gameMode: .Quick)
+								GameScreen(wordCount: args.wordCount, gameMode: .Quick, knownWordsOnly: args.knownWordsOnly)
 									.toolbar(.hidden, for: .tabBar)
 							}.navigationDestination(for: NavPaths.TimeAttack.self) { args in
-								GameScreen(time: args.time, gameMode: .TimeAttack)
+								GameScreen(time: args.time, gameMode: .TimeAttack, knownWordsOnly: args.knownWordsOnly)
 									.toolbar(.hidden, for: .tabBar)
-							}.navigationDestination(for: NavPaths.Infinite.self) { _ in
-								GameScreen(gameMode: .Infinite)
+							}.navigationDestination(for: NavPaths.Infinite.self) { args in
+								GameScreen(gameMode: .Infinite, knownWordsOnly: args.knownWordsOnly)
 									.toolbar(.hidden, for: .tabBar)
 							}.navigationDestination(for: NavPaths.EndGame.self) { navPath in
 								EndGameScreen(points: navPath.points)

@@ -24,7 +24,7 @@ actor LexemDictionary {
 		self.lexemes.value = lexemes
 	}
 	
-	private func getLexemes() async -> [Lexem] {
+	func getLexemes() async -> [Lexem] {
 		return await lexemes.values.first { $0.isEmpty.not() } ?? []
 	}
 	
