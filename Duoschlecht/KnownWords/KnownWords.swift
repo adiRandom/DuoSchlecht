@@ -41,7 +41,7 @@ struct KnownWordsList: View {
 	var body: some View {
 		List {
 			ForEach(lexemes) { lexem in
-				LexemListItem(lexem: lexem, showAddButton: false)
+				LexemListItem(lexem: lexem, isInitialySaved: true)
 			}.onDelete { lexemIndices in
 				lexemIndices.forEach{ lexemIndex in
 					let lexem = lexemes[lexemIndex]

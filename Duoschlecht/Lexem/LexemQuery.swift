@@ -28,9 +28,12 @@ extension Lexem {
 		try modelContext.save()
 	}
 	
-	static func save(lexem: Lexem, modelContext: ModelContext) throws {
+	static func insert(lexem: Lexem, modelContext: ModelContext, autoSave: Bool = true) throws {
 		modelContext.insert(lexem)
-		try modelContext.save()
+		
+		if autoSave {
+			try modelContext.save()
+		}
 	}
 	
 	private static func isNounGroupAlreadySaved(nouns: [Noun], existingLexemes: [Lexem]) -> Bool {

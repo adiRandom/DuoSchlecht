@@ -17,6 +17,8 @@ struct AddLexemSheet: View {
 	@State private var lexemes: [Lexem] = []
 	@State private var emptyStateText = EMPTY_STATE
 
+	@Environment(\.modelContext) private var modelContext
+
 	private let knownLexemes: [Lexem]
 
 	init(isPresented: Binding<Bool>, knownLexemes: [Lexem]) {
@@ -46,7 +48,12 @@ struct AddLexemSheet: View {
 	}
 
 	private func showAddButton(_ lexem: Lexem) -> Bool {
-		return knownLexemes.contains { $0.word == lexem.word }.not()
+		return knownLexemes.contains { $0.word == lexem.word }
+	}
+
+	private func onDismiss() {
+		// Save all newly added words
+		try? modelContext.save()
 	}
 
 	var body: some View {
@@ -77,7 +84,7 @@ struct AddLexemSheet: View {
 					}
 				} else {
 					List(lexemes) { lexem in
-						LexemListItem(lexem: lexem, showAddButton: showAddButton(lexem))
+						LexemListItem(lexem: lexem, isInitialySaved: showAddButton(lexem))
 					}
 				}
 			}
@@ -91,6 +98,11 @@ struct AddLexemSheet: View {
 		}
 		.onSubmit(of: .search) {
 			performQuery(query: searchText)
+		}
+		.onChange(of: isPresented) { _, newValue in
+			if newValue.not() {
+				onDismiss()
+			}
 		}
 	}
 }

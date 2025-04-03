@@ -9,19 +9,24 @@ import SwiftUI
 
 struct LexemListItem: View {
 	private let lexem: Lexem
-	private let showAddButton: Bool
+	
+	@State private var showAddButton: Bool
 
 	@Environment(\.modelContext) private var modelContext
 
-	init(lexem: Lexem, showAddButton: Bool) {
+	init(lexem: Lexem, isInitialySaved: Bool) {
 		self.lexem = lexem
-		self.showAddButton = showAddButton
+		self._showAddButton = State(initialValue: isInitialySaved.not())
 	}
 
 	@State private var isExpanded = false
 
 	private func onAdd() {
-		try? Lexem.save(lexem: lexem, modelContext: modelContext)
+		withAnimation {
+			showAddButton.toggle()
+		}
+
+		try? Lexem.insert(lexem: lexem, modelContext: modelContext, autoSave: false)
 		UserDefaultsWrapper.lastSyncTime = Date()
 	}
 
@@ -50,18 +55,15 @@ struct LexemListItem: View {
 	var body: some View {
 		HStack {
 			if showAddButton {
-				Button(action: {
-					withAnimation {
-						onAdd()
-					}
-				}) {
+				Button(action: onAdd) {
 					Image(systemName: "plus.circle")
 						.resizable()
 						.frame(width: 20, height: 20)
 						.foregroundStyle(.accent)
 				}
-				.transition(.move(edge: .leading))
 				.padding(.trailing)
+				.animation(.easeInOut, value: showAddButton)
+				.transition(.move(edge: .leading))
 			}
 
 			VStack(alignment: .leading, spacing: 2) {
@@ -85,7 +87,6 @@ struct LexemListItem: View {
 					}
 					.animation(.easeInOut, value: isExpanded)
 			}
-			.animation(.easeInOut, value: showAddButton)
 		}
 		.padding(.vertical, 4)
 	}
