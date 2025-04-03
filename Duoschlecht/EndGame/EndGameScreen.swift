@@ -62,7 +62,9 @@ struct EndGameScreen: View {
 				if presentLottie {
 					PrimaryButton("Continue") {
 						navControler.navigateTo(data: NavPaths.Home())
-					}.transition(.opacity.combined(with: .scale))
+					}
+					.transition(.opacity.combined(with: .scale))
+					.zIndex(2)
 				}
 			}
 
@@ -74,7 +76,10 @@ struct EndGameScreen: View {
 						speed: 0.5
 					)
 				).view()
+					.frame(maxWidth: .infinity, maxHeight: .infinity) // Limit frame size
+					.allowsHitTesting(false) // Ensure it does not block interactions
 					.transition(.opacity)
+					.zIndex(1)
 			}
 		}
 		.navigationBarBackButtonHidden()

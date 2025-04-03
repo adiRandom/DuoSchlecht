@@ -10,6 +10,9 @@ import SwiftUI
 
 @Observable class GameLexemes: Equatable {
 	var testedLexemes: [Lexem]
+	var lexemCount: Int {
+		testedLexemes.count
+	}
 	var currentLexemIndex: Int = 0
 	var currentLexem: Lexem? {
 		if currentLexemIndex >= testedLexemes.count {

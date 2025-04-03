@@ -5,6 +5,7 @@
 //  Created by Adrian Pascu on 07.03.2025.
 //
 
+import Kingfisher
 import SwiftUI
 
 struct ImageCard: View {
@@ -12,11 +13,12 @@ struct ImageCard: View {
 
 	var body: some View {
 		VStack {
-			AsyncImage(url: imageURL) { res in
-				res.image?.resizable().scaledToFit()
-			}
-			.frame(idealWidth: 208, maxHeight: 208)
-			.clipShape(.rect(cornerRadius: 8.0))
+			KFImage.url(imageURL)
+				.fade(duration: 0.25)
+				.setProcessor(ResizingImageProcessor(referenceSize: CGSize(width: 208, height: 208), mode: .aspectFit))
+				.scaledToFit()
+				.frame(idealWidth: 208, maxHeight: 208)
+				.clipShape(.rect(cornerRadius: 8.0))
 		}
 		.padding([.leading, .trailing, .top, .bottom], 8.0)
 		.background(Color.cardGray)

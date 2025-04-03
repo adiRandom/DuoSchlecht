@@ -7,47 +7,46 @@
 
 import SwiftUI
 
+private let EMPTY_STATE = "Search Nouns to Save"
+private let NO_RESULT = "No noun found for your saerch"
+private let SEARCHING = "Searching..."
+
 struct AddLexemSheet: View {
 	@Binding var isPresented: Bool
 	@State private var searchText: String = ""
 	@State private var lexemes: [Lexem] = []
-	
+	@State private var emptyStateText = EMPTY_STATE
+
 	private let knownLexemes: [Lexem]
-	private let queryDebouncer = Debouncer(delay: 1.0, queue: .global(qos: .userInitiated)) // s
-	
-	init(isPresented: Binding<Bool>, knownLexemes: [Lexem]){
+
+	init(isPresented: Binding<Bool>, knownLexemes: [Lexem]) {
 		self._isPresented = isPresented
 		self.knownLexemes = knownLexemes
 	}
 
-	func debounceQueryLexemes(query: String) {
+	func performQuery(query: String) {
 		if query == "" {
 			lexemes = []
 			return
 		}
 
-		queryDebouncer.debounce {
+		emptyStateText = SEARCHING
+
+		Task {
 			let filtered = await LexemDictionary.shared.query(query: query)
 			await MainActor.run {
 				self.lexemes = filtered
+				self.emptyStateText = filtered.isEmpty ? NO_RESULT : EMPTY_STATE
 			}
 		}
 	}
 
-	private var emptyStateText: String {
-		if searchText.isEmpty {
-			return "Start typing to search for a word"
-		} else {
-			return "No noun found for your query"
-		}
-	}
-	
-	private func onSelectVideo(){
+	private func onSelectVideo() {
 		isPresented = false
 	}
-	
-	private func showAddButton(_ lexem: Lexem) -> Bool{
-		return knownLexemes.contains{$0.word == lexem.word}.not()
+
+	private func showAddButton(_ lexem: Lexem) -> Bool {
+		return knownLexemes.contains { $0.word == lexem.word }.not()
 	}
 
 	var body: some View {
@@ -90,8 +89,8 @@ struct AddLexemSheet: View {
 				}
 			)
 		}
-		.onChange(of: searchText) {
-			debounceQueryLexemes(query: searchText)
+		.onSubmit(of: .search) {
+			performQuery(query: searchText)
 		}
 	}
 }

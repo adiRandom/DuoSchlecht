@@ -1,5 +1,5 @@
 {
-  "originHash" : "c760549f265307862b227866da3b4abaf79416e98dd376870a52635f789b1115",
+  "originHash" : "a4e5a5c34865ccca6af84a757a2dc31efff0485a809cea2da5c47adf24d0ba59",
   "pins" : [
     {
       "identity" : "alphabetscrollbar",
@@ -17,6 +17,15 @@
       "state" : {
         "branch" : "main",
         "revision" : "5882d81ccb677e2da0175fc9c97980bb61af3eb9"
+      }
+    },
+    {
+      "identity" : "kingfisher",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/onevcat/Kingfisher.git",
+      "state" : {
+        "revision" : "4c6b067f96953ee19526e49e4189403a2be21fb3",
+        "version" : "8.3.1"
       }
     }
   ],

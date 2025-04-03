@@ -13,6 +13,7 @@ import SwiftUI
 struct GameScreen: View {
 	private let wordCount: Int?
 	private let gameMode: GameMode
+	private let imageLoader: UnsplashImageLoader
 
 	@Environment(NavController.self) private var navController: NavController
 	@State var gameLexemes: GameLexemes
@@ -20,7 +21,9 @@ struct GameScreen: View {
 	@State var points: Points
 	@State var elapsedTime: Int = 0
 	@State var timeAttackTimer: TimeAttackTimer? = nil
+
 	@State var image: UnsplashImage? = nil
+
 	@State var lexemTester: LexemTestingCoordinator = .init()
 	@State var presentTimerEndScreen: Bool = false
 
@@ -28,14 +31,20 @@ struct GameScreen: View {
 		self.wordCount = wordCount
 		self.gameMode = gameMode
 		self.points = Points(gameMode: gameMode)
-		self.gameLexemes = GameLexemes(testedLexemes: wordCount, knownWordsOnly: knownWordsOnly)
+
+		let gameLexemes = GameLexemes(testedLexemes: wordCount, knownWordsOnly: knownWordsOnly)
+		self.gameLexemes = gameLexemes
+		self.imageLoader = UnsplashImageLoader(lexemes: gameLexemes.testedLexemes)
 	}
 
 	init(time: Int, gameMode: GameMode, knownWordsOnly: Bool) {
 		self.gameMode = gameMode
 		self.wordCount = nil
-		self.gameLexemes = GameLexemes(knownWordsOnly: knownWordsOnly)
 		self.points = Points(gameMode: gameMode)
+
+		let gameLexemes = GameLexemes(knownWordsOnly: knownWordsOnly)
+		self.gameLexemes = gameLexemes
+		self.imageLoader = UnsplashImageLoader(lexemes: gameLexemes.testedLexemes)
 
 		self._timeAttackTimer = State(initialValue: TimeAttackTimer(time: time))
 	}
@@ -43,8 +52,11 @@ struct GameScreen: View {
 	init(gameMode: GameMode, knownWordsOnly: Bool) {
 		self.gameMode = gameMode
 		self.wordCount = nil
-		self.gameLexemes = GameLexemes(knownWordsOnly: knownWordsOnly)
 		self.points = Points(gameMode: gameMode)
+
+		let gameLexemes = GameLexemes(knownWordsOnly: knownWordsOnly)
+		self.gameLexemes = gameLexemes
+		self.imageLoader = UnsplashImageLoader(lexemes: gameLexemes.testedLexemes)
 	}
 
 	private func onAnswer(gender: Gender) {
@@ -56,9 +68,13 @@ struct GameScreen: View {
 	}
 
 	private func loadImage(lexem: Lexem?) {
-		Task { @MainActor in
-			if let query = lexem?.translations[0] {
-				image = try? await UnsplashService().getImage(query: query)
+		Task {
+			if let query = lexem {
+				let unsplashImage = await imageLoader.getImage(for: query)
+
+				await MainActor.run {
+					image = unsplashImage
+				}
 			}
 		}
 	}
@@ -66,6 +82,12 @@ struct GameScreen: View {
 	private func onContinue() {
 		lexemTester.reset()
 		gameLexemes.advance()
+	}
+
+	private func onNewLexem() {
+		print("\(Date.nowMs()) Load image for: \(gameLexemes.currentLexem?.word)")
+		loadImage(lexem: gameLexemes.currentLexem)
+		points.startTimer()
 	}
 
 	var body: some View {
@@ -91,9 +113,11 @@ struct GameScreen: View {
 			}
 		}
 		.modelContainer(DatabaseManager.shared.container)
+		.onAppear {
+			onNewLexem()
+		}
 		.onChange(of: gameLexemes.currentLexem) {
-			loadImage(lexem: gameLexemes.currentLexem)
-			points.startTimer()
+			onNewLexem()
 		}
 		.onChange(of: gameLexemes.finished) { _, finished in
 			if finished {
@@ -128,7 +152,7 @@ struct GameScreenUi: View {
 			GameScreenHeader(
 				correctAnswers: points.correctAnswers,
 				answeredQuetions: gameLexemes.currentLexemIndex,
-				totalQuetions: gameLexemes.testedLexemes.count,
+				totalQuetions: gameLexemes.lexemCount,
 				gameMode: gameMode,
 				timeAttackTimer: timer,
 				points: points.points
@@ -143,6 +167,9 @@ struct GameScreenUi: View {
 						Text(
 							currentLexem.word
 						)
+						.onChange(of: currentLexem.word) {
+							print("\(Date.nowMs()) Text: \(currentLexem.word)")
+						}
 						.font(.system(size: 20, weight: Font.Weight.semibold))
 						.padding(.bottom)
 
@@ -155,6 +182,9 @@ struct GameScreenUi: View {
 						Text(
 							currentLexem.word
 						)
+						.onChange(of: currentLexem.word) {
+							print("\(Date.nowMs()) Text: \(currentLexem.word)")
+						}
 						.font(.system(size: 26, weight: Font.Weight.semibold))
 						.padding(.bottom)
 
@@ -181,7 +211,7 @@ struct GameScreenUi: View {
 				.frame(maxWidth: .infinity, maxHeight: .infinity)
 				.padding([.leading, .trailing], 16.0)
 				.padding([.top], 128.0)
-				.padding([.bottom], showContinueButton ? 54 : 128)
+				.padding([.bottom], showContinueButton ? 40 : 128)
 				.alert(
 					gameLexemes.currentLexem?.word ?? "",
 					isPresented: $displayTranslationAlert,

@@ -25,18 +25,16 @@ struct PrimaryButton: View {
 			if systemIcon != nil {
 				Label(text, systemImage: systemIcon!)
 					.foregroundStyle(Color.white)
-					.padding()
 					.frame(width: 200, height: 50)
-					.background(Color.accent)
-					.cornerRadius(10.0)
+					
 			} else {
 				Text(text)
 					.foregroundStyle(Color.white)
-					.padding()
 					.frame(width: 200, height: 50)
-					.background(Color.accent)
-					.cornerRadius(10.0)
 			}
-		}.backgroundStyle(Color.accent)
+		}
+		.buttonStyle(.borderedProminent)
+		.tint(Color.accent)
+		.cornerRadius(10.0)
 	}
 }

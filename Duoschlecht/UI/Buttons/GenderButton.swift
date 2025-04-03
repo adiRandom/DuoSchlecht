@@ -36,15 +36,14 @@ struct GenderButton: View {
 		self.isClickable = isClickable
 	}
 
-	@State private var animateAnswer = false
-
+	@State private var isHighlighted = false
 
 	var backgroundPressedColor: Color {
 		isWrongAnswer ? WRONG_COLOR : CORECT_COLOR
 	}
 
 	var borderColorToUse: Color {
-		animateAnswer ? backgroundPressedColor : borderColor
+		isHighlighted ? backgroundPressedColor : borderColor
 	}
 
 	private func onClick() {
@@ -54,10 +53,10 @@ struct GenderButton: View {
 
 		action()
 	}
-	
-	private func animate(){
+
+	private func animate() {
 		withAnimation(.easeInOut) {
-			animateAnswer.toggle()
+			isHighlighted.toggle()
 		}
 	}
 
@@ -65,10 +64,10 @@ struct GenderButton: View {
 		Button(action: self.onClick) {
 			Text(title)
 				.font(.system(size: 18, weight: .medium))
-				.foregroundColor(animateAnswer ? textColorOnClick : borderColor)
+				.foregroundColor(isHighlighted ? textColorOnClick : borderColor)
 				.padding()
 				.frame(maxWidth: .infinity)
-				.background(animateAnswer ? backgroundPressedColor : Color.clear)
+				.background(isHighlighted ? backgroundPressedColor : Color.clear)
 				.overlay(
 					RoundedRectangle(cornerRadius: 10)
 						.stroke(borderColorToUse, lineWidth: 2)
@@ -77,8 +76,12 @@ struct GenderButton: View {
 				.contentShape(Rectangle())
 		}
 		.buttonStyle(PlainButtonStyle())
-		.onChange(of: hightlight){
-			animate()
+		.onChange(of: hightlight) { prevValue, newValue in
+			if prevValue.not() && newValue {
+				animate()
+			} else {
+				isHighlighted.toggle()
+			}
 		}
 	}
 }
@@ -96,4 +99,3 @@ struct GenderButton: View {
 	}
 	.padding()
 }
-

@@ -49,15 +49,15 @@ public final class Points: Equatable {
 	}
 	
 	private func getPoints(elapsedTime: Int64) -> Int {
-		if elapsedTime < 500 {
+		if elapsedTime < 2000 {
 			return 1000
-		} else if elapsedTime < 1000 {
+		} else if elapsedTime < 4000 {
 			return 800
-		} else if elapsedTime < 2000 {
+		} else if elapsedTime < 8000 {
 			return 500
-		} else if elapsedTime < 5000 {
+		} else if elapsedTime < 15000 {
 			return 300
-		} else if elapsedTime < 1000 {
+		} else if elapsedTime < 20000 {
 			return 200
 		} else {
 			return 100

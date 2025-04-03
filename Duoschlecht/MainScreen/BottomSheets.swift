@@ -81,7 +81,7 @@ extension View {
 					config.isPresented.wrappedValue = false
 					config.onStart?()
 					config.navController.navigateTo(data: config.destination)
-				}
+				}.disabled(config.value.wrappedValue == 0)
 			}
 			.presentationDetents([.height(250.0)])
 			.presentationCornerRadius(10.0)

@@ -37,6 +37,10 @@ struct MainScreen: View {
 	private var grayscaleAmount: Double {
 		return knownLexemes.count == 0 && knownWordsOnly ? 1 : 0
 	}
+	
+	private var canEnterGame: Bool{
+		return knownLexemes.count  > 0 || knownWordsOnly.not()
+	}
 
 	var body: some View {
 		VStack(spacing: 16.0) {
@@ -54,24 +58,25 @@ struct MainScreen: View {
 			Spacer()
 			HStack(spacing: 20) {
 				GameModeButton(gameMode: .Quick) {
-					if knownLexemes.count == 0 {
+					if canEnterGame.not() {
 						return
 					}
 
 					selectedGameMode = .Quick
 				}.grayscale(grayscaleAmount)
 				GameModeButton(gameMode: .TimeAttack) {
-					if knownLexemes.count == 0 {
+					if canEnterGame.not() {
 						return
 					}
 
 					selectedGameMode = .TimeAttack
 				}.grayscale(grayscaleAmount)
+				
 			}
 
 			HStack {
 				GameModeButton(gameMode: .Infinite) {
-					if knownLexemes.count == 0 {
+					if canEnterGame.not() {
 						return
 					}
 
