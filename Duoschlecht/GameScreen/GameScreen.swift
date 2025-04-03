@@ -85,7 +85,6 @@ struct GameScreen: View {
 	}
 
 	private func onNewLexem() {
-		print("\(Date.nowMs()) Load image for: \(gameLexemes.currentLexem?.word)")
 		loadImage(lexem: gameLexemes.currentLexem)
 		points.startTimer()
 	}
@@ -160,39 +159,26 @@ struct GameScreenUi: View {
 
 			if let currentLexem = gameLexemes.currentLexem {
 				VStack(alignment: .center, spacing: 8.0) {
+					VStack(){}
+						.frame(maxHeight: 128.0)
+					
+					ImageCard(imageURL: URL(string: image?.url ?? ""))
+
 					if let image = image {
-						ImageCard(imageURL: URL(string: image.url)!)
 						UnsplashCredits(unsplashImage: image)
 							.padding([.bottom], 4.0)
-						Text(
-							currentLexem.word
-						)
-						.onChange(of: currentLexem.word) {
-							print("\(Date.nowMs()) Text: \(currentLexem.word)")
-						}
-						.font(.system(size: 20, weight: Font.Weight.semibold))
-						.padding(.bottom)
-
-						TranslationLabel {
-							displayTranslationAlert = true
-						}
-						.padding([.bottom], 64.0)
-
-					} else {
-						Text(
-							currentLexem.word
-						)
-						.onChange(of: currentLexem.word) {
-							print("\(Date.nowMs()) Text: \(currentLexem.word)")
-						}
-						.font(.system(size: 26, weight: Font.Weight.semibold))
-						.padding(.bottom)
-
-						TranslationLabel {
-							displayTranslationAlert = true
-						}
-						.padding([.bottom], 128.0)
 					}
+					
+					Text(
+						currentLexem.word
+					)
+					.font(.system(size: 20, weight: Font.Weight.semibold))
+					.padding(.bottom)
+
+					TranslationLabel {
+						displayTranslationAlert = true
+					}
+					.padding([.bottom], 64.0)
 
 					Spacer()
 					GenderButtonBar(
@@ -210,7 +196,6 @@ struct GameScreenUi: View {
 				}
 				.frame(maxWidth: .infinity, maxHeight: .infinity)
 				.padding([.leading, .trailing], 16.0)
-				.padding([.top], 128.0)
 				.padding([.bottom], showContinueButton ? 40 : 128)
 				.alert(
 					gameLexemes.currentLexem?.word ?? "",

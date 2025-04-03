@@ -9,19 +9,23 @@ import Kingfisher
 import SwiftUI
 
 struct ImageCard: View {
-	let imageURL: URL
+	let imageURL: URL?
 
 	var body: some View {
 		VStack {
 			KFImage.url(imageURL)
-				.fade(duration: 0.25)
+				.fade(duration: 0.5)
 				.setProcessor(ResizingImageProcessor(referenceSize: CGSize(width: 208, height: 208), mode: .aspectFit))
+				.placeholder{
+					VStack{}
+					.frame(width: 208, height: 208)
+					.background(Color.cardGray)
+				}
 				.scaledToFit()
 				.frame(idealWidth: 208, maxHeight: 208)
 				.clipShape(.rect(cornerRadius: 8.0))
 		}
 		.padding([.leading, .trailing, .top, .bottom], 8.0)
-		.background(Color.cardGray)
 		.clipShape(RoundedRectangle(cornerRadius: 8.0))
 		.overlay(
 			RoundedRectangle(cornerRadius: 8.0)
