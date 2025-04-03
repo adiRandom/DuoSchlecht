@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>We need access to your photo library to analyze videos for German words.</string>
+	<string>We need access to your photo library so that you can upload images and videos with german words and have the imported in the app</string>
 </dict>
 </plist>
