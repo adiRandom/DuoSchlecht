@@ -6,21 +6,27 @@
 //
 
 import AVFoundation
+import Combine
+import FirebaseAnalytics
 import Foundation
 import MLKitTextRecognition
 import MLKitVision
 import UIKit
 
 class VideoAnalyzer {
-	private let frameAnalyzer: ImageAnalyzer = ImageAnalyzer()
-	private let sampleRate = 0.016 // Extract one frame every 1 second
-	private let maxConcurrentFrames = 5 // Process up to 5 frames in parallel
+	private let frameAnalyzer: ImageAnalyzer = .init()
+	private let sampleRate = 0.032 // 30 FPS
+	private let maxConcurrentFrames = 10 // Process up to 5 frames in parallel
 	
-    
+	let currentProgress = CurrentValueSubject<Float, Never>(0)
+	
 	/// Analyzes a video and extracts German text from its frames
 	/// - Parameter videoURL: The URL to the video file
 	/// - Returns: A set of detected German words
 	func analyzeVideo(at videoURL: URL) async throws -> Set<String> {
+		Analytics.logEvent("video_analysis", parameters: [:])
+		currentProgress.value = 0
+		
 		do {
 			let asset = AVURLAsset(url: videoURL)
 			let duration = try await asset.load(.duration)
@@ -32,6 +38,8 @@ class VideoAnalyzer {
             
 			// Calculate frames to extract based on the sample rate
 			let totalFramesToExtract = Int(durationSeconds / sampleRate)
+			// we add +1 to account for the final aggregation step
+			let progressPerFrame = 1 / Float(totalFramesToExtract + 1)
 			print("Video duration: \(durationSeconds)s, extracting \(totalFramesToExtract) frames")
             
 			var detectedWords = Set<String>()
@@ -55,7 +63,9 @@ class VideoAnalyzer {
 								let image = try await self.extractFrame(from: asset, at: time)
                                 
 								// Process the image with ML Kit
-								let words = try await self.frameAnalyzer.recognizeText(in: image)
+								let words = try await self.frameAnalyzer.recognizeText(in: image, log: false)
+								
+								self.currentProgress.value = self.currentProgress.value + progressPerFrame
 								return (frameIndex, words)
 							} catch {
 								print("Error processing frame \(frameIndex): \(error)")
@@ -103,6 +113,4 @@ class VideoAnalyzer {
 			throw VideoAnalyzerError.frameExtractionError(error)
 		}
 	}
-    
-	
 }

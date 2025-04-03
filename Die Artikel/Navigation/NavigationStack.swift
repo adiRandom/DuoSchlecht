@@ -46,7 +46,7 @@ struct NavStack: View {
 			.tint(.accent)
 
 			if loadingController.isLoading {
-				LoadingOverlay()
+				LoadingOverlay(progress: loadingController.progress)
 			}
 		}
 		.animation(.snappy, value: loadingController.isLoading)

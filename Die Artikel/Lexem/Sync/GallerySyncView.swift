@@ -28,10 +28,13 @@ struct GallerySyncView<Content: View>: View {
 
 	func processVideo(item: PhotosPickerItem?) {
 		if let newItem = item {
+			let syncService = SyncService()
+			
 			self.loadingController.isLoading = true
+			self.loadingController.displayProgress(from: syncService.videoProgress)
 
 			Task {
-				try? await SyncService().getLexemes(media: newItem)
+				try? await syncService.getLexemes(media: newItem)
 
 				await MainActor.run {
 					self.loadingController.isLoading = false

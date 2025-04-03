@@ -9,6 +9,7 @@ import Foundation
 import MLKitTextRecognition
 import MLKitVision
 import UIKit
+import FirebaseAnalytics
 
 class ImageAnalyzer {
 	private let textRecognizer: TextRecognizer
@@ -19,7 +20,9 @@ class ImageAnalyzer {
 	}
 	
 	/// Recognizes text in an image using ML Kit
-	func recognizeText(in image: UIImage) async throws -> Set<String> {
+	func recognizeText(in image: UIImage, log: Bool = true) async throws -> Set<String> {
+		Analytics.logEvent("image_analyses", parameters: [:])
+		
 		guard let cgImage = image.cgImage else {
 			return []
 		}

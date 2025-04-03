@@ -5,6 +5,7 @@
 //  Created by Adrian Pascu on 01.03.2025.
 //
 
+import Combine
 import DuolingoApi
 import PhotosUI
 import SwiftUI
@@ -16,6 +17,12 @@ private struct DuolingoMessage: Codable {
 }
 
 struct SyncService {
+	private let videoAnalyzer = VideoAnalyzer()
+
+	var videoProgress: CurrentValueSubject<Float, Never> {
+		videoAnalyzer.currentProgress
+	}
+
 	private func deserializeMessage(webViewResult: [String: String]) -> DuolingoMessage? {
 		if webViewResult.index(forKey: "authToken") == nil || webViewResult.index(forKey: "userId") == nil {
 			return nil
@@ -37,8 +44,7 @@ struct SyncService {
 	}
 
 	private func getLexemesFromVideo(videoUrl: URL) async throws {
-		let analyzer = VideoAnalyzer()
-		let words = try await analyzer.analyzeVideo(at: videoUrl)
+		let words = try await videoAnalyzer.analyzeVideo(at: videoUrl)
 		await Lexem.save(words: Array(words), modelContext: DatabaseManager.getModelContext())
 	}
 
@@ -59,7 +65,7 @@ struct SyncService {
 		if let url = try? await media.loadTransferable(type: Movie.self) {
 			try? await getLexemesFromVideo(videoUrl: url.url)
 		}
-		
+
 		UserDefaultsWrapper.lastSyncTime = Date()
 	}
 }
