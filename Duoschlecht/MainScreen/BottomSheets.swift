@@ -51,7 +51,7 @@ extension View {
 					.fixedSize(horizontal: false, vertical: true)
 					.font(.system(size: 18.0, weight: .semibold))
 				HStack(alignment: .center, spacing: 12.0) {
-					Button(action: {
+					LongPressButton(action: {
 						if config.value.wrappedValue >= config.increment {
 							config.value.wrappedValue -= config.increment
 						}
@@ -68,7 +68,7 @@ extension View {
 						.background(.textFieldBg)
 						.clipShape(.rect(cornerRadius: 10.0))
 
-					Button(action: {
+					LongPressButton(action: {
 						config.value.wrappedValue += config.increment
 					}) {
 						Image(systemName: "plus.circle")
