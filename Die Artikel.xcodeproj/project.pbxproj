@@ -10,9 +10,16 @@
 		0A0FC6C12D7B4B5100511BA1 /* libNetworking.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */; };
 		0A39BD682D842D3900045BE8 /* DotLottie in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD672D842D3900045BE8 /* DotLottie */; };
 		0A39BD7F2D85AF1D00045BE8 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD7E2D85AF1D00045BE8 /* Kingfisher */; };
+		0A39BD8D2D9ED94C00045BE8 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD8C2D9ED94C00045BE8 /* FirebaseAnalytics */; };
+		0A39BD8F2D9ED94C00045BE8 /* FirebaseAnalyticsOnDeviceConversion in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD8E2D9ED94C00045BE8 /* FirebaseAnalyticsOnDeviceConversion */; };
+		0A39BD912D9ED94C00045BE8 /* FirebaseAnalyticsWithoutAdIdSupport in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD902D9ED94C00045BE8 /* FirebaseAnalyticsWithoutAdIdSupport */; };
+		0A39BD932D9ED94C00045BE8 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD922D9ED94C00045BE8 /* FirebaseCore */; };
+		0A39BD952D9ED94C00045BE8 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD942D9ED94C00045BE8 /* FirebaseCrashlytics */; };
+		0A39BD972D9ED94C00045BE8 /* FirebaseInstallations in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD962D9ED94C00045BE8 /* FirebaseInstallations */; };
+		0A39BD992D9ED94C00045BE8 /* FirebasePerformance in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD982D9ED94C00045BE8 /* FirebasePerformance */; };
 		0A66C3DD2D81CC8800DABA9A /* AlphabetScrollBar in Frameworks */ = {isa = PBXBuildFile; productRef = 0A66C3DC2D81CC8800DABA9A /* AlphabetScrollBar */; };
 		0A7303A52D73272F0051DF12 /* libDuolingoApi.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A73038E2D7327100051DF12 /* libDuolingoApi.a */; };
-		EBA1B776EF939AA6DA5AD919 /* libPods-Duoschlecht.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9141FA7DFAB442DE537B93C5 /* libPods-Duoschlecht.a */; };
+		BF2A2BBECEE201023213AA0D /* Pods_Die_Artikel.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 11EE772B6C7E7A16D33D3700 /* Pods_Die_Artikel.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -74,41 +81,45 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0920ED013DA8CB2FA4DF5201 /* Pods-Die Artikel.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Die Artikel.release.xcconfig"; path = "Target Support Files/Pods-Die Artikel/Pods-Die Artikel.release.xcconfig"; sourceTree = "<group>"; };
 		0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libNetworking.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0FC6F22D7D762600511BA1 /* Podfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Podfile; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Duoschlecht.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A1511BA2D3D2D1200D51682 /* Die Artikel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Die Artikel.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A73038E2D7327100051DF12 /* libDuolingoApi.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libDuolingoApi.a; sourceTree = BUILT_PRODUCTS_DIR; };
-		274688574181BFB2112F197F /* Pods-Duoschlecht.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Duoschlecht.debug.xcconfig"; path = "Target Support Files/Pods-Duoschlecht/Pods-Duoschlecht.debug.xcconfig"; sourceTree = "<group>"; };
-		7078D69D22D7A63515A91808 /* Pods-Duoschlecht.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Duoschlecht.release.xcconfig"; path = "Target Support Files/Pods-Duoschlecht/Pods-Duoschlecht.release.xcconfig"; sourceTree = "<group>"; };
-		9141FA7DFAB442DE537B93C5 /* libPods-Duoschlecht.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Duoschlecht.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		11EE772B6C7E7A16D33D3700 /* Pods_Die_Artikel.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Die_Artikel.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		43C43B171795C1E6DD6A38C6 /* Pods-Die Artikel.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Die Artikel.debug.xcconfig"; path = "Target Support Files/Pods-Die Artikel/Pods-Die Artikel.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		0A0FC8172D7D7D1800511BA1 /* Exceptions for "Duoschlecht" folder in "Duoschlecht" target */ = {
+		0A0FC8172D7D7D1800511BA1 /* Exceptions for "Die Artikel" folder in "Die Artikel" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 0A1511B92D3D2D1200D51682 /* Duoschlecht */;
+			target = 0A1511B92D3D2D1200D51682 /* Die Artikel */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		0A0FC6B62D7B4B0D00511BA1 /* Networking */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = Networking;
 			sourceTree = "<group>";
 		};
-		0A1511BC2D3D2D1200D51682 /* Duoschlecht */ = {
+		0A1511BC2D3D2D1200D51682 /* Die Artikel */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				0A0FC8172D7D7D1800511BA1 /* Exceptions for "Duoschlecht" folder in "Duoschlecht" target */,
+				0A0FC8172D7D7D1800511BA1 /* Exceptions for "Die Artikel" folder in "Die Artikel" target */,
 			);
-			path = Duoschlecht;
+			path = "Die Artikel";
 			sourceTree = "<group>";
 		};
 		0A73038F2D7327100051DF12 /* DuolingoApi */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = DuolingoApi;
 			sourceTree = "<group>";
 		};
@@ -126,11 +137,18 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0A39BD972D9ED94C00045BE8 /* FirebaseInstallations in Frameworks */,
 				0A7303A52D73272F0051DF12 /* libDuolingoApi.a in Frameworks */,
+				0A39BD992D9ED94C00045BE8 /* FirebasePerformance in Frameworks */,
 				0A39BD682D842D3900045BE8 /* DotLottie in Frameworks */,
-				EBA1B776EF939AA6DA5AD919 /* libPods-Duoschlecht.a in Frameworks */,
+				0A39BD8D2D9ED94C00045BE8 /* FirebaseAnalytics in Frameworks */,
+				0A39BD8F2D9ED94C00045BE8 /* FirebaseAnalyticsOnDeviceConversion in Frameworks */,
 				0A66C3DD2D81CC8800DABA9A /* AlphabetScrollBar in Frameworks */,
 				0A39BD7F2D85AF1D00045BE8 /* Kingfisher in Frameworks */,
+				0A39BD952D9ED94C00045BE8 /* FirebaseCrashlytics in Frameworks */,
+				0A39BD932D9ED94C00045BE8 /* FirebaseCore in Frameworks */,
+				0A39BD912D9ED94C00045BE8 /* FirebaseAnalyticsWithoutAdIdSupport in Frameworks */,
+				BF2A2BBECEE201023213AA0D /* Pods_Die_Artikel.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -149,40 +167,41 @@
 			isa = PBXGroup;
 			children = (
 				0A0FC6F22D7D762600511BA1 /* Podfile */,
-				0A1511BC2D3D2D1200D51682 /* Duoschlecht */,
+				0A1511BC2D3D2D1200D51682 /* Die Artikel */,
 				0A73038F2D7327100051DF12 /* DuolingoApi */,
 				0A0FC6B62D7B4B0D00511BA1 /* Networking */,
 				0A1511BB2D3D2D1200D51682 /* Products */,
-				8C52D8B61F5F1D2F43F62CBE /* Pods */,
-				DD8C68E02FE3F4CBEBB0D3C2 /* Frameworks */,
+				FC6FA75201C0D5B4CFAA4DC0 /* Pods */,
+				BD659CF4344D2A73EC800276 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
 		0A1511BB2D3D2D1200D51682 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */,
+				0A1511BA2D3D2D1200D51682 /* Die Artikel.app */,
 				0A73038E2D7327100051DF12 /* libDuolingoApi.a */,
 				0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		8C52D8B61F5F1D2F43F62CBE /* Pods */ = {
+		BD659CF4344D2A73EC800276 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				274688574181BFB2112F197F /* Pods-Duoschlecht.debug.xcconfig */,
-				7078D69D22D7A63515A91808 /* Pods-Duoschlecht.release.xcconfig */,
-			);
-			path = Pods;
-			sourceTree = "<group>";
-		};
-		DD8C68E02FE3F4CBEBB0D3C2 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				9141FA7DFAB442DE537B93C5 /* libPods-Duoschlecht.a */,
+				11EE772B6C7E7A16D33D3700 /* Pods_Die_Artikel.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		FC6FA75201C0D5B4CFAA4DC0 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				43C43B171795C1E6DD6A38C6 /* Pods-Die Artikel.debug.xcconfig */,
+				0920ED013DA8CB2FA4DF5201 /* Pods-Die Artikel.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -208,17 +227,18 @@
 			productReference = 0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */;
 			productType = "com.apple.product-type.library.static";
 		};
-		0A1511B92D3D2D1200D51682 /* Duoschlecht */ = {
+		0A1511B92D3D2D1200D51682 /* Die Artikel */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0A1511CA2D3D2D1300D51682 /* Build configuration list for PBXNativeTarget "Duoschlecht" */;
+			buildConfigurationList = 0A1511CA2D3D2D1300D51682 /* Build configuration list for PBXNativeTarget "Die Artikel" */;
 			buildPhases = (
-				7A924B39158EC7EBB5D8E71B /* [CP] Check Pods Manifest.lock */,
+				D91ABDF53F9729BAF7A68EA2 /* [CP] Check Pods Manifest.lock */,
 				0A1511B62D3D2D1200D51682 /* Sources */,
 				0A1511B72D3D2D1200D51682 /* Frameworks */,
 				0A1511B82D3D2D1200D51682 /* Resources */,
 				0A1511EE2D3D2D2B00D51682 /* Embed Foundation Extensions */,
 				0A9B93612D498CA9005B802B /* Embed Frameworks */,
-				E417B63A6B161FF56AE2296B /* [CP] Copy Pods Resources */,
+				2548E4DD60BEAABF82E99B54 /* [CP] Embed Pods Frameworks */,
+				EE592656470FAC3F49E07207 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -226,11 +246,11 @@
 				0A7303A72D73272F0051DF12 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				0A1511BC2D3D2D1200D51682 /* Duoschlecht */,
+				0A1511BC2D3D2D1200D51682 /* Die Artikel */,
 			);
-			name = Duoschlecht;
+			name = "Die Artikel";
 			productName = Duoschlecht;
-			productReference = 0A1511BA2D3D2D1200D51682 /* Duoschlecht.app */;
+			productReference = 0A1511BA2D3D2D1200D51682 /* Die Artikel.app */;
 			productType = "com.apple.product-type.application";
 		};
 		0A73038D2D7327100051DF12 /* DuolingoApi */ = {
@@ -275,7 +295,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 0A1511B52D3D2D1200D51682 /* Build configuration list for PBXProject "Duoschlecht" */;
+			buildConfigurationList = 0A1511B52D3D2D1200D51682 /* Build configuration list for PBXProject "Die Artikel" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -288,13 +308,14 @@
 				0A66C3DB2D81CC8800DABA9A /* XCRemoteSwiftPackageReference "AlphabetScrollBar" */,
 				0A39BD662D842D3900045BE8 /* XCRemoteSwiftPackageReference "dotlottie-ios" */,
 				0A39BD7D2D85AF1D00045BE8 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				0A39BD8B2D9ED94C00045BE8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 0A1511BB2D3D2D1200D51682 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				0A1511B92D3D2D1200D51682 /* Duoschlecht */,
+				0A1511B92D3D2D1200D51682 /* Die Artikel */,
 				0A73038D2D7327100051DF12 /* DuolingoApi */,
 				0A0FC6B42D7B4B0D00511BA1 /* Networking */,
 			);
@@ -312,7 +333,24 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		7A924B39158EC7EBB5D8E71B /* [CP] Check Pods Manifest.lock */ = {
+		2548E4DD60BEAABF82E99B54 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Die Artikel/Pods-Die Artikel-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Die Artikel/Pods-Die Artikel-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Die Artikel/Pods-Die Artikel-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		D91ABDF53F9729BAF7A68EA2 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -327,28 +365,28 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Duoschlecht-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-Die Artikel-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		E417B63A6B161FF56AE2296B /* [CP] Copy Pods Resources */ = {
+		EE592656470FAC3F49E07207 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Duoschlecht/Pods-Duoschlecht-resources-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Die Artikel/Pods-Die Artikel-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Duoschlecht/Pods-Duoschlecht-resources-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Die Artikel/Pods-Die Artikel-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Duoschlecht/Pods-Duoschlecht-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Die Artikel/Pods-Die Artikel-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -538,18 +576,19 @@
 		};
 		0A1511CB2D3D2D1300D51682 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 274688574181BFB2112F197F /* Pods-Duoschlecht.debug.xcconfig */;
+			baseConfigurationReference = 43C43B171795C1E6DD6A38C6 /* Pods-Die Artikel.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Duoschlecht/DuoschlechtDebug.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"Duoschlecht/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"Die Artikel/Preview Content\"";
 				DEVELOPMENT_TEAM = 3NTA26LD35;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Die Artikel";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -560,7 +599,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.randomsoft.Duoschlecht;
+				PRODUCT_BUNDLE_IDENTIFIER = app.randomsoft.dieartikel;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -570,18 +609,19 @@
 		};
 		0A1511CC2D3D2D1300D51682 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7078D69D22D7A63515A91808 /* Pods-Duoschlecht.release.xcconfig */;
+			baseConfigurationReference = 0920ED013DA8CB2FA4DF5201 /* Pods-Die Artikel.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Duoschlecht/Duoschlecht.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"Duoschlecht/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"Die Artikel/Preview Content\"";
 				DEVELOPMENT_TEAM = 3NTA26LD35;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Die Artikel";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -592,7 +632,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.randomsoft.Duoschlecht;
+				PRODUCT_BUNDLE_IDENTIFIER = app.randomsoft.dieartikel;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -638,7 +678,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0A1511B52D3D2D1200D51682 /* Build configuration list for PBXProject "Duoschlecht" */ = {
+		0A1511B52D3D2D1200D51682 /* Build configuration list for PBXProject "Die Artikel" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0A1511C82D3D2D1300D51682 /* Debug */,
@@ -647,7 +687,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0A1511CA2D3D2D1300D51682 /* Build configuration list for PBXNativeTarget "Duoschlecht" */ = {
+		0A1511CA2D3D2D1300D51682 /* Build configuration list for PBXNativeTarget "Die Artikel" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0A1511CB2D3D2D1300D51682 /* Debug */,
@@ -684,6 +724,14 @@
 				minimumVersion = 8.3.1;
 			};
 		};
+		0A39BD8B2D9ED94C00045BE8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 11.11.0;
+			};
+		};
 		0A66C3DB2D81CC8800DABA9A /* XCRemoteSwiftPackageReference "AlphabetScrollBar" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Salubrejoe/AlphabetScrollBar.git";
@@ -704,6 +752,41 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 0A39BD7D2D85AF1D00045BE8 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
+		};
+		0A39BD8C2D9ED94C00045BE8 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A39BD8B2D9ED94C00045BE8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		0A39BD8E2D9ED94C00045BE8 /* FirebaseAnalyticsOnDeviceConversion */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A39BD8B2D9ED94C00045BE8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsOnDeviceConversion;
+		};
+		0A39BD902D9ED94C00045BE8 /* FirebaseAnalyticsWithoutAdIdSupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A39BD8B2D9ED94C00045BE8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsWithoutAdIdSupport;
+		};
+		0A39BD922D9ED94C00045BE8 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A39BD8B2D9ED94C00045BE8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		0A39BD942D9ED94C00045BE8 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A39BD8B2D9ED94C00045BE8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		0A39BD962D9ED94C00045BE8 /* FirebaseInstallations */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A39BD8B2D9ED94C00045BE8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseInstallations;
+		};
+		0A39BD982D9ED94C00045BE8 /* FirebasePerformance */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A39BD8B2D9ED94C00045BE8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebasePerformance;
 		};
 		0A66C3DC2D81CC8800DABA9A /* AlphabetScrollBar */ = {
 			isa = XCSwiftPackageProductDependency;

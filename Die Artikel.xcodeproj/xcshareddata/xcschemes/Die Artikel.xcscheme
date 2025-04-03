@@ -45,11 +45,20 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "0A1511B92D3D2D1200D51682"
+            BuildableName = "Die Artikel.app"
+            BlueprintName = "Die Artikel"
+            ReferencedContainer = "container:Die Artikel.xcodeproj">
+         </BuildableReference>
+      </BuildableProductRunnable>
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "0A1511B92D3D2D1200D51682"
             BuildableName = "Duoschlecht.app"
             BlueprintName = "Duoschlecht"
             ReferencedContainer = "container:Duoschlecht.xcodeproj">
          </BuildableReference>
-      </BuildableProductRunnable>
+      </MacroExpansion>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
@@ -67,6 +76,15 @@
             ReferencedContainer = "container:Duoschlecht.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "0A1511B92D3D2D1200D51682"
+            BuildableName = "Duoschlecht.app"
+            BlueprintName = "Duoschlecht"
+            ReferencedContainer = "container:Duoschlecht.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
    </ProfileAction>
    <AnalyzeAction
       buildConfiguration = "Debug">
