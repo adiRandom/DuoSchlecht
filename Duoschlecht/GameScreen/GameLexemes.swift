@@ -8,11 +8,15 @@
 import SwiftData
 import SwiftUI
 
+private let infiniteThreshold = 5
+private let maxWordsTested = 1_000_000
+
 @Observable class GameLexemes: Equatable {
 	var testedLexemes: [Lexem]
 	var lexemCount: Int {
 		testedLexemes.count
 	}
+
 	var currentLexemIndex: Int = 0
 	var currentLexem: Lexem? {
 		if currentLexemIndex >= testedLexemes.count {
@@ -31,31 +35,45 @@ import SwiftUI
 		return currentLexem == nil
 	}
 
+	private let isInfinite: Bool
+	private let knownWordsOnly: Bool
+
 	static func == (lhs: GameLexemes, rhs: GameLexemes) -> Bool {
 		return lhs.testedLexemes == rhs.testedLexemes && lhs.currentLexemIndex == rhs.currentLexemIndex
 	}
 
 	init(testedLexemes: Int = .max, knownWordsOnly: Bool) {
-		if knownWordsOnly {
-			let modelContext = DatabaseManager.getModelContext()
-			let lexemes = Lexem.getAll(modelContext: modelContext)
+		isInfinite = testedLexemes == .max
+		self.knownWordsOnly = knownWordsOnly
 
-			self.testedLexemes = GameLexemes.pickRandomLexemes(
-				lexemes: lexemes,
-				count: testedLexemes == .max ? lexemes.count : testedLexemes
-			)
+		if knownWordsOnly {
+			self.testedLexemes = GameLexemes.getTestedLexemes(testedLexemes: testedLexemes)
 		} else {
 			self.testedLexemes = []
-			
-			Task{
-				let lexemes = await LexemDictionary.shared.getLexemes()
-				
-				self.testedLexemes = GameLexemes.pickRandomLexemes(
-					lexemes: lexemes,
-					count: testedLexemes == .max ? lexemes.count : testedLexemes
-				)
+
+			Task {
+				self.testedLexemes = await GameLexemes.getTestedLexemesAllWords(testedLexemes: testedLexemes)
 			}
 		}
+	}
+
+	private static func getTestedLexemes(testedLexemes: Int = .max) -> [Lexem] {
+		let modelContext = DatabaseManager.getModelContext()
+		let lexemes = Lexem.getAll(modelContext: modelContext)
+
+		return GameLexemes.pickRandomLexemes(
+			lexemes: lexemes,
+			count: testedLexemes == .max ? lexemes.count : testedLexemes
+		)
+	}
+
+	private static func getTestedLexemesAllWords(testedLexemes: Int = .max) async -> [Lexem] {
+		let lexemes = await LexemDictionary.shared.getLexemes()
+
+		return GameLexemes.pickRandomLexemes(
+			lexemes: lexemes,
+			count: testedLexemes == .max ? lexemes.count : testedLexemes
+		)
 	}
 
 	private static func pickRandomLexemes(lexemes: [Lexem], count: Int) -> [Lexem] {
@@ -79,5 +97,24 @@ import SwiftUI
 
 	func advance() {
 		currentLexemIndex += 1
+		handleInfiniteReload()
+	}
+
+	private func handleInfiniteReload() {
+		if isInfinite.not() {
+			return
+		}
+
+		if testedLexemes.count - currentLexemIndex <= infiniteThreshold &&
+			testedLexemes.count <= maxWordsTested
+		{
+			Task {
+				let newLexemes = knownWordsOnly ?
+					GameLexemes.getTestedLexemes(testedLexemes: .max) :
+					await GameLexemes.getTestedLexemesAllWords(testedLexemes: .max)
+
+				testedLexemes.append(contentsOf: newLexemes)
+			}
+		}
 	}
 }

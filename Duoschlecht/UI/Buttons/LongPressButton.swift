@@ -21,7 +21,7 @@ struct LongPressButton<Label>: View where Label: View {
 			didLongPress = false
 			return
 		}
-		
+
 		action()
 	}
 
