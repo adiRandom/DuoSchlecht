@@ -5,11 +5,11 @@
 //  Created by Adrian Pascu on 14.03.2025.
 //
 import AVFoundation
+import FirebaseAnalytics
 import Foundation
 import MLKitTextRecognition
 import MLKitVision
 import UIKit
-import FirebaseAnalytics
 
 class ImageAnalyzer {
 	private let textRecognizer: TextRecognizer
@@ -21,8 +21,10 @@ class ImageAnalyzer {
 	
 	/// Recognizes text in an image using ML Kit
 	func recognizeText(in image: UIImage, log: Bool = true) async throws -> Set<String> {
-		Analytics.logEvent("image_analyses", parameters: [:])
-		
+		if log {
+			Analytics.logEvent("image_analyses", parameters: [:])
+		}
+
 		guard let cgImage = image.cgImage else {
 			return []
 		}
