@@ -87,7 +87,7 @@ struct GameScreenHeader: View {
 			}
 		}
 		.padding([.trailing], gameMode == .Infinite ? 64.0 : 16.0)
-		.padding([.top], -42.0)
+//		.padding([.top], -42.0)
 		.onChange(of: correctAnswers) {
 			onCorrectIncrement()
 		}
