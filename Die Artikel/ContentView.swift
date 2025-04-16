@@ -12,6 +12,9 @@ struct ContentView: View {
 	var body: some View {
 		NavStack()
 			.modelContainer(DatabaseManager.shared.container)
+			.onAppear{
+				AddonManager.shared.markUserAsBeginUser()
+			}
 	}
 }
 
