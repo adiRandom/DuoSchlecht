@@ -16,7 +16,7 @@ struct KnownWords: View {
 	var body: some View {
 		VStack {
 			if lexemes.isEmpty {
-				EmptyState()
+				EmptyState(showAddSheet: $showAddSheet)
 			} else {
 				KnownWordsList(lexemes: lexemes)
 			}
@@ -53,6 +53,8 @@ struct KnownWordsList: View {
 }
 
 private struct EmptyState: View {
+	@Binding var showAddSheet: Bool
+	
 	var body: some View {
 		VStack(alignment: .center) {
 			Image(systemName: "character.book.closed.fill")
@@ -74,7 +76,10 @@ private struct EmptyState: View {
 			Text("OR")
 				.foregroundStyle(.gray)
 				.font(.system(size: 16))
-			LabelButton("Add manually", systemIcon: "plus") {}
+				.padding([.bottom])
+			LabelButton("Add manually", systemIcon: "plus") {
+				showAddSheet = true
+			}
 		}
 	}
 }
