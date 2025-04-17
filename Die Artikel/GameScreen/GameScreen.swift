@@ -67,10 +67,10 @@ struct GameScreen: View {
 		navController.navigateTo(data: NavPaths.EndGame(points: points))
 	}
 
-	private func loadImage(lexem: Lexem?) {
+	private func loadImage(lexem: Lexem?, index: Int) {
 		Task {
 			if let query = lexem {
-				let unsplashImage = await imageLoader.getImage(for: query)
+				let unsplashImage = await imageLoader.getImage(for: query, index: index)
 
 				await MainActor.run {
 					image = unsplashImage
@@ -85,7 +85,7 @@ struct GameScreen: View {
 	}
 
 	private func onNewLexem() {
-		loadImage(lexem: gameLexemes.currentLexem)
+		loadImage(lexem: gameLexemes.currentLexem, index: gameLexemes.currentLexemIndex)
 		points.startTimer()
 	}
 
