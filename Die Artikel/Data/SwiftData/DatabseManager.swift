@@ -21,7 +21,7 @@ public class DatabaseManager {
 			let configuration = ModelConfiguration()
 
 			// Register your models here
-			self.container = try ModelContainer(for: schema, migrationPlan: MigrationPlan.self, configurations: configuration)
+			self.container = try ModelContainer(for: schema, configurations: configuration)
 		} catch {
 			fatalError("Failed to create SwiftData container: \(error)")
 		}
