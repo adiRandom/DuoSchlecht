@@ -24,6 +24,8 @@ public enum Gender: String, Codable {
 
 @Model
 public class Lexem: Equatable, Identifiable {
+	public var id: UUID = UUID()
+	
 	public var word: String
 
 	@Attribute(.transformable(by: TranslationValueTransformer.self))
@@ -35,9 +37,11 @@ public class Lexem: Equatable, Identifiable {
 	@Attribute
 	public var imageUrl: String?
 
-	public init(word: String, translations: [String], gender: Gender?) {
+	public init(id: UUID = UUID(), word: String, translations: [String], gender: Gender?, imageUrl: String? = nil) {
+		self.id = id
 		self.word = word
 		self.translations = translations
 		self.gender = gender
+		self.imageUrl = imageUrl
 	}
 }

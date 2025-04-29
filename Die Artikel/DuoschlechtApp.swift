@@ -28,6 +28,10 @@ struct DuoschlechtApp: App {
 		Task {
 			await LexemDictionary.shared.load()
 		}
+		
+		Task {
+			try? await CloudKitManager.backupForExistingUsers(types: [Lexem.self, Points.self])
+		}
 	}
 
 	var body: some Scene {

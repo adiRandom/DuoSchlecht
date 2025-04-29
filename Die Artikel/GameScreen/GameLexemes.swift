@@ -46,20 +46,19 @@ private let maxWordsTested = 1_000_000
 		isInfinite = testedLexemes == .max
 		self.knownWordsOnly = knownWordsOnly
 
-		if knownWordsOnly {
-			self.testedLexemes = GameLexemes.getTestedLexemes(testedLexemes: testedLexemes)
-		} else {
-			self.testedLexemes = []
-
-			Task {
+		self.testedLexemes = []
+		Task {
+			if knownWordsOnly {
+				self.testedLexemes = await GameLexemes.getTestedLexemes(testedLexemes: testedLexemes)
+			} else {
 				self.testedLexemes = await GameLexemes.getTestedLexemesAllWords(testedLexemes: testedLexemes)
 			}
 		}
 	}
 
-	private static func getTestedLexemes(testedLexemes: Int = .max) -> [Lexem] {
+	private static func getTestedLexemes(testedLexemes: Int = .max) async -> [Lexem] {
 		let modelContext = DatabaseManager.getModelContext()
-		let lexemes = Lexem.getAll(modelContext: modelContext)
+		let lexemes = await Lexem.getAll(modelContext: modelContext)
 
 		return GameLexemes.pickRandomLexemes(
 			lexemes: lexemes,
@@ -110,7 +109,7 @@ private let maxWordsTested = 1_000_000
 		{
 			Task {
 				let newLexemes = knownWordsOnly ?
-					GameLexemes.getTestedLexemes(testedLexemes: .max) :
+					await GameLexemes.getTestedLexemes(testedLexemes: .max) :
 					await GameLexemes.getTestedLexemesAllWords(testedLexemes: .max)
 
 				testedLexemes.append(contentsOf: newLexemes)

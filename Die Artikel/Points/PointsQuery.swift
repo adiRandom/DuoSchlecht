@@ -10,6 +10,12 @@ import SwiftUI
 import os
 
 extension Points {
+	static func getAllHighScores(modelContext: ModelContext) -> [Points]{
+		var descriptor = FetchDescriptor<Points>()
+		
+		return (try? modelContext.fetch(descriptor)) ?? []
+	}
+	
 	static func highScoreQuery(gameMode: GameMode) -> FetchDescriptor<Points> {
 		var descriptor = FetchDescriptor<Points>(predicate: #Predicate { points in
 			points.rawGameMode == gameMode.rawValue

@@ -23,4 +23,16 @@ extension Sequence{
 			return results;
 		}
 	}
+	
+	func asyncForEach(
+		_ perform: @escaping (Iterator.Element) async -> Void
+	) async{
+		await withTaskGroup(of: Void.self){ taskGroup in
+			forEach{element in
+				taskGroup.addTask{
+					await perform(element)
+				}
+			}
+		}
+	}
 }
