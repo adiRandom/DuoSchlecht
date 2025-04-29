@@ -24,7 +24,7 @@ public enum Gender: String, Codable {
 
 @Model
 public class Lexem: Equatable, Identifiable {
-	public var id: UUID = UUID()
+	public var id: UUID
 	
 	public var word: String
 

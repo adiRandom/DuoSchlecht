@@ -7,6 +7,8 @@
 import SwiftData
 import Foundation
 
+typealias LatestLexem = Lexem
+
 struct MigrationPlan: SchemaMigrationPlan {
 	static var schemas: [any VersionedSchema.Type] = [Schema1.self, Schema2.self]
 
@@ -30,6 +32,10 @@ struct MigrationPlan: SchemaMigrationPlan {
 				self.gender = gender
 				self.imageUrl = imageUrl
 			}
+			
+			func migrate() -> LatestLexem{
+				return .init(word: word, translations: translations, gender: gender, imageUrl: imageUrl)
+			}
 		}
 
 		static var versionIdentifier = Schema.Version(1, 0, 0)
@@ -47,14 +53,13 @@ struct MigrationPlan: SchemaMigrationPlan {
 		}
 		
 		static func migrationStage() -> MigrationStage{
-			return .custom(fromVersion: Schema1.self, toVersion: Schema2.self, willMigrate: nil){modelContext in
-				let lexemes = try! modelContext.fetch(FetchDescriptor<Lexem>())
-				for lexem in lexemes {
-					lexem.id = UUID()
-				}
+			return .custom(fromVersion: Schema1.self, toVersion: Schema2.self, willMigrate: {modelContext in
+				let lexemes = try! modelContext.fetch(FetchDescriptor<Schema1.Lexem>())
+				let updatedLexemes = lexemes.map{lexem in lexem.migrate()}
 				
+				modelContext.insertAll(updatedLexemes)
 				try? modelContext.save()
-			}
+			}, didMigrate: nil)
 		}
 	}
 
