@@ -10,7 +10,7 @@ public class DatabaseManager {
 	public var container: ModelContainer
 
 	public func configure(models: any PersistentModel.Type..., valueTransformers: BaseValueTransformer...) {
-		valueTransformers.forEach{ transformer in
+		valueTransformers.forEach { transformer in
 			transformer.register()
 		}
 
@@ -18,7 +18,7 @@ public class DatabaseManager {
 			let schema = Schema(models)
 
 			// Create the SwiftData model container
-			let configuration = ModelConfiguration()
+			let configuration = ModelConfiguration(cloudKitDatabase: ModelConfiguration.CloudKitDatabase.none)
 
 			// Register your models here
 			self.container = try ModelContainer(for: schema, configurations: configuration)
@@ -26,7 +26,7 @@ public class DatabaseManager {
 			fatalError("Failed to create SwiftData container: \(error)")
 		}
 	}
- 
+
 	public static func getModelContext() -> ModelContext {
 		let context = ModelContext(DatabaseManager.shared.container)
 		context.autosaveEnabled = true

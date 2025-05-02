@@ -5,17 +5,11 @@
 //  Created by Adrian Pascu on 15.02.2025.
 //
 
+import os
 import SwiftData
 import SwiftUI
-import os
 
-extension Points {
-	static func getAllHighScores(modelContext: ModelContext) -> [Points]{
-		var descriptor = FetchDescriptor<Points>()
-		
-		return (try? modelContext.fetch(descriptor)) ?? []
-	}
-	
+extension Points: Entity {
 	static func highScoreQuery(gameMode: GameMode) -> FetchDescriptor<Points> {
 		var descriptor = FetchDescriptor<Points>(predicate: #Predicate { points in
 			points.rawGameMode == gameMode.rawValue
@@ -36,22 +30,18 @@ extension Points {
 
 	func saveIfHighScore(modelContext: ModelContext) {
 		do {
-			let highScore = try modelContext.fetch(Points.highScoreQuery(gameMode: self.gameMode)).first
-			let isNewHighScore = (highScore?.points ?? 0) <= self.points
+			let isNewHighScore = self.isHighScore(modelContext: modelContext)
 			let gameMode = self.gameMode
 
 			if isNewHighScore.not() {
 				return
 			}
 
-			if highScore != nil {
-				try modelContext.delete(model: Points.self, where: #Predicate { points in
-					points.rawGameMode == gameMode.rawValue
-				})
-			}
+			try? modelContext.delete(model: Points.self, where: #Predicate { points in
+				points.rawGameMode == gameMode.rawValue
+			})
 
-			modelContext.insert(self)
-			try modelContext.save()
+			try self.insert(modelContext: modelContext)
 		} catch {
 			Logger().error("\(error.localizedDescription)")
 		}

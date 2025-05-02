@@ -29,8 +29,15 @@ struct DuoschlechtApp: App {
 			await LexemDictionary.shared.load()
 		}
 		
+		
+		saveRemoteForExistingUsers()
+	}
+	
+	private func saveRemoteForExistingUsers(){
 		Task {
-			try? await CloudKitManager.backupForExistingUsers(types: [Lexem.self, Points.self])
+			let modelContext = DatabaseManager.getModelContext()
+			try? await Lexem.backupForExistingUsers(modelContext: modelContext)
+			try? await Points.backupForExistingUsers(modelContext: modelContext)
 		}
 	}
 

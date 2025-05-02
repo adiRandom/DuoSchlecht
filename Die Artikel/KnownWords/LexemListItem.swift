@@ -26,7 +26,7 @@ struct LexemListItem: View {
 			showAddButton.toggle()
 		}
 
-		try? Lexem.insert(lexem: lexem, modelContext: modelContext, autoSave: false)
+		try? lexem.insert(modelContext: modelContext, autoSave: false)
 		UserDefaultsWrapper.lastSyncTime = Date()
 	}
 

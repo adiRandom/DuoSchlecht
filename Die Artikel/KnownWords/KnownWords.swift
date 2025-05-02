@@ -45,7 +45,7 @@ struct KnownWordsList: View {
 			}.onDelete { lexemIndices in
 				lexemIndices.forEach{ lexemIndex in
 					let lexem = lexemes[lexemIndex]
-					try? Lexem.delete(lexem: lexem, modelContext: modelContext)
+					try? lexem.delete(modelContext: modelContext)
 				}
 			}
 		}

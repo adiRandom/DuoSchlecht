@@ -64,3 +64,8 @@ public final class Points: Equatable {
 		}
 	}
 }
+
+
+extension Points: CKEntity{
+	
+}

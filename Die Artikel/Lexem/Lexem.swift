@@ -23,7 +23,7 @@ public enum Gender: String, Codable {
 }
 
 @Model
-public class Lexem: Equatable, Identifiable {
+final public class Lexem: Equatable, Identifiable {
 	public var id: UUID = UUID()
 	
 	public var word: String
@@ -37,11 +37,15 @@ public class Lexem: Equatable, Identifiable {
 	@Attribute
 	public var imageUrl: String?
 
-	public init(id: UUID = UUID(), word: String, translations: [String], gender: Gender?, imageUrl: String? = nil) {
+	required public init(id: UUID = UUID(), word: String, translations: [String], gender: Gender?, imageUrl: String? = nil) {
 		self.id = id
 		self.word = word
 		self.translations = translations
 		self.gender = gender
 		self.imageUrl = imageUrl
 	}
+}
+
+extension Lexem: CKEntity{
+	
 }
