@@ -29,7 +29,7 @@ struct DuoschlechtApp: App {
 			await LexemDictionary.shared.load()
 		}
 		
-		
+		preloadPoints()
 		saveRemoteForExistingUsers()
 	}
 	
@@ -38,6 +38,13 @@ struct DuoschlechtApp: App {
 			let modelContext = DatabaseManager.getModelContext()
 			try? await Lexem.backupForExistingUsers(modelContext: modelContext)
 			try? await Points.backupForExistingUsers(modelContext: modelContext)
+		}
+	}
+	
+	private func preloadPoints(){
+		Task{
+			let modelContext = DatabaseManager.getModelContext()
+			await Points.getAll(modelContext: modelContext)
 		}
 	}
 
