@@ -3,6 +3,63 @@
    version = "1.0">
    <ContextStates>
       <ContextState
+         contextName = "static Lexem.save(words:modelContext:):LexemQuery.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "lexemesToSave">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in closure #1 in KnownWords.body.getter:KnownWords.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "self.editMode">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "static CloudKitManager.saveToCloudKit(_:):CloudKitManager.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "(value as Lexem).word">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in closure #1 in KnownWordsList.body.getter:KnownWords.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "lexemes">
+            </PersistentString>
+            <PersistentString
+               value = "lexem.word">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #2 in static Lexem.getLexemesToSave(words:existingLexemes:):LexemQuery.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "LexemDictionary.shared">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in KnownWordsList.body.getter:KnownWords.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "lexemes[1].word">
+            </PersistentString>
+            <PersistentString
+               value = "lexemes[0] == lexemes[1]">
+            </PersistentString>
+            <PersistentString
+               value = "lexemes[0].word">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
          contextName = "closure #2 in static CloudKitManager.fetchAllFromCloudKit&lt;Die_Artikel.Lexem&gt;(recordType:type:):CloudKitManager.swift">
          <PersistentStrings>
             <PersistentString
@@ -17,36 +74,7 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "closure #1 in closure #1 in KnownWords.body.getter:KnownWords.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "self.editMode">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "closure #2 in static Lexem.getLexemesToSave(words:existingLexemes:):LexemQuery.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "LexemDictionary.shared">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "static Lexem.save(words:modelContext:):LexemQuery.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "lexemesToSave">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "static CloudKitManager.saveToCloudKit(_:):CloudKitManager.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "(value as Lexem).word">
-            </PersistentString>
-         </PersistentStrings>
+         contextName = "closure #1 in static CKEntity.getAllDescriptor():CKEntity.swift">
       </ContextState>
       <ContextState
          contextName = "static Lexem.getLexemesToSave(words:existingLexemes:nouns:):LexemQuery.swift">

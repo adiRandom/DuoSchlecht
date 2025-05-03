@@ -48,6 +48,9 @@ struct KnownWordsList: View {
 					try? lexem.delete(modelContext: modelContext)
 				}
 			}
+		}.onAppear(){
+			print(lexemes[0].id)
+			print(lexemes[1].id)
 		}
 	}
 }

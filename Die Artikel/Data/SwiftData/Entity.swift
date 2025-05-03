@@ -11,7 +11,7 @@ protocol Entity: PersistentModel {
 	func deleteEntity(modelContext: ModelContext) throws
 	func insertEntity(modelContext: ModelContext, autoSave: Bool) throws
 	
-	static func getAllEntities(modelContext: ModelContext) async -> [Self]
+	static func getAllEntities(modelContext: ModelContext) -> [Self]
 	static func getAllEntitiesDescriptor() -> FetchDescriptor<Self>
 }
 
@@ -34,7 +34,7 @@ extension Entity{
 		}
 	}
 	
-	static func getAllEntities(modelContext: ModelContext) async -> [Self]{
+	static func getAllEntities(modelContext: ModelContext) -> [Self]{
 		do {
 			return try modelContext.fetch(getAllEntitiesDescriptor())
 		} catch {
