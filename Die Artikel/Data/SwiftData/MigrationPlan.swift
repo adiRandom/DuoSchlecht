@@ -41,7 +41,7 @@ struct MigrationPlan: SchemaMigrationPlan {
 		static var versionIdentifier = Schema.Version(1, 0, 0)
 
 		static var models: [any PersistentModel.Type] {
-			[Lexem.self]
+			[Lexem.self, Points.self]
 		}
 	}
 
@@ -49,7 +49,7 @@ struct MigrationPlan: SchemaMigrationPlan {
 		static var versionIdentifier = Schema.Version(1, 1, 0)
 
 		static var models: [any PersistentModel.Type] {
-			[Lexem.self]
+			[Lexem.self, Points.self]
 		}
 
 		static func migrationStage() -> MigrationStage {
