@@ -19,6 +19,8 @@ class UserDefaultsWrapper {
 	private static let KNOWN_WORDS_ONLY_KEY = "knownWords"
 	
 	private static let DID_LOAD_BACKUP = "didLoadBackup"
+	
+	private static let ALLOW_CELLULAR_DOWNLOAD = "allowCelular"
 
 	static var lastTime: Int {
 		get {
@@ -64,6 +66,16 @@ class UserDefaultsWrapper {
 		
 		set {
 			UserDefaults.standard.set(newValue, forKey: DID_LOAD_BACKUP)
+		}
+	}
+	
+	static var allowCelularDownload: Bool? {
+		get {
+			UserDefaults.standard.object(forKey: ALLOW_CELLULAR_DOWNLOAD) as? Bool
+		}
+		
+		set {
+			UserDefaults.standard.set(newValue, forKey: ALLOW_CELLULAR_DOWNLOAD)
 		}
 	}
 }

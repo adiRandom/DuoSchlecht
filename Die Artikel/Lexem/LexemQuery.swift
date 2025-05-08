@@ -17,12 +17,39 @@ extension Lexem: Entity {
 	
 	static func save(words: [String], modelContext: ModelContext) async {
 		do {
-			let existingLexemes = await Lexem.getAllEntities(modelContext: modelContext)
+			let existingLexemes = Lexem.getAllEntities(modelContext: modelContext)
 			
 			let lexemesToSave = await getLexemesToSave(words: words, existingLexemes: existingLexemes)
 			try lexemesToSave.save(modelContext: modelContext)
+			
+			Lexem.loadImageUrls(lexemes: lexemesToSave)
 		} catch {
 			print(error)
+		}
+	}
+	
+//	private static func getLexemesForWords(words: [String], modelContext: ModelContext) -> [Lexem] {
+//		let lowercasedWords = words.map { word in word.lowercased() }
+//		let fetchDescriptor = FetchDescriptor<Lexem>(predicate: #Predicate { lexem in
+//			lowercasedWords.contains { word in
+//				word.caseInsensitiveCompare(lexem.word) == ComparisonResult.orderedSame
+//			}
+//		})
+//		return (try? modelContext.fetch(fetchDescriptor)) ?? []
+//	}
+	
+	private static func loadImageUrls(lexemes: [Lexem]) {
+		Task {
+			let modelContext = DatabaseManager.getModelContext()
+			await withTaskGroup(of: Void.self) { group in
+				for lexem in lexemes {
+					group.addTask {
+						await lexem.getImage()
+					}
+				}
+			}
+			
+			try? modelContext.save()
 		}
 	}
 	
@@ -51,4 +78,3 @@ extension Lexem: Entity {
 			}.flatMap { $0 }
 	}
 }
-

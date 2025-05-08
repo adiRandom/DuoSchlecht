@@ -13,7 +13,8 @@ import SwiftUI
 struct GameScreen: View {
 	private let wordCount: Int?
 	private let gameMode: GameMode
-	private let imageLoader: UnsplashImageLoader
+	
+	@State private var imageLoader: UnsplashImageLoader = UnsplashImageLoader()
 
 	@Environment(NavController.self) private var navController: NavController
 	@State var gameLexemes: GameLexemes
@@ -34,7 +35,6 @@ struct GameScreen: View {
 
 		let gameLexemes = GameLexemes(testedLexemes: wordCount, knownWordsOnly: knownWordsOnly)
 		self.gameLexemes = gameLexemes
-		self.imageLoader = UnsplashImageLoader(lexemes: gameLexemes.testedLexemes)
 	}
 
 	init(time: Int, gameMode: GameMode, knownWordsOnly: Bool) {
@@ -44,8 +44,6 @@ struct GameScreen: View {
 
 		let gameLexemes = GameLexemes(knownWordsOnly: knownWordsOnly)
 		self.gameLexemes = gameLexemes
-		self.imageLoader = UnsplashImageLoader(lexemes: gameLexemes.testedLexemes)
-
 		self._timeAttackTimer = State(initialValue: TimeAttackTimer(time: time))
 	}
 
@@ -56,7 +54,6 @@ struct GameScreen: View {
 
 		let gameLexemes = GameLexemes(knownWordsOnly: knownWordsOnly)
 		self.gameLexemes = gameLexemes
-		self.imageLoader = UnsplashImageLoader(lexemes: gameLexemes.testedLexemes)
 	}
 
 	private func onAnswer(gender: Gender) {
@@ -69,12 +66,10 @@ struct GameScreen: View {
 
 	private func loadImage(lexem: Lexem?, index: Int) {
 		Task {
-			if let query = lexem {
-				let unsplashImage = await imageLoader.getImage(for: query, index: index)
+			let unsplashImage = await lexem?.getImage()
 
-				await MainActor.run {
-					image = unsplashImage
-				}
+			await MainActor.run {
+				image = unsplashImage
 			}
 		}
 	}
@@ -85,8 +80,13 @@ struct GameScreen: View {
 	}
 
 	private func onNewLexem() {
+		imageLoader.preloadPage(currentLexemIndex: gameLexemes.currentLexemIndex)
 		loadImage(lexem: gameLexemes.currentLexem, index: gameLexemes.currentLexemIndex)
 		points.startTimer()
+	}
+	
+	private func onTestedLexemesChange(lexemes: [Lexem]){
+		self.imageLoader.updateLexemes(lexemes: lexemes, currentLexemIndex: gameLexemes.currentLexemIndex)
 	}
 
 	var body: some View {
@@ -114,6 +114,10 @@ struct GameScreen: View {
 		.modelContainer(DatabaseManager.shared.container)
 		.onAppear {
 			onNewLexem()
+			onTestedLexemesChange(lexemes: gameLexemes.testedLexemes)
+		}
+		.onChange(of: gameLexemes.testedLexemes){ _, testedLexemes in
+			onTestedLexemesChange(lexemes: testedLexemes)
 		}
 		.onChange(of: gameLexemes.currentLexem) {
 			onNewLexem()
@@ -159,16 +163,16 @@ struct GameScreenUi: View {
 
 			if let currentLexem = gameLexemes.currentLexem {
 				VStack(alignment: .center, spacing: 8.0) {
-					VStack(){}
+					VStack {}
 						.frame(maxHeight: 128.0)
-					
+
 					ImageCard(imageURL: URL(string: image?.url ?? ""))
 
 					if let image = image {
 						UnsplashCredits(unsplashImage: image)
 							.padding([.bottom], 4.0)
 					}
-					
+
 					Text(
 						currentLexem.word
 					)

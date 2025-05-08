@@ -5,8 +5,8 @@
 //  Created by Adrian Pascu on 29.01.2025.
 //
 import AlphabetScrollBar
-import SwiftData
 import Foundation
+import SwiftData
 
 public enum Gender: String, Codable {
 	case Male
@@ -23,9 +23,9 @@ public enum Gender: String, Codable {
 }
 
 @Model
-final public class Lexem: Equatable, Identifiable {
+public final class Lexem: Equatable, Identifiable {
 	public var id: UUID = UUID()
-	
+
 	public var word: String
 
 	@Attribute(.transformable(by: TranslationValueTransformer.self))
@@ -34,18 +34,24 @@ final public class Lexem: Equatable, Identifiable {
 	@Attribute(.transformable(by: GenderValueTransformer.self))
 	public var gender: Gender?
 
-	@Attribute
-	public var imageUrl: String?
+	public var image: UnsplashImage? = nil
 
-	required public init(id: UUID = UUID(), word: String, translations: [String], gender: Gender?, imageUrl: String? = nil) {
+	public required init(id: UUID = UUID(), word: String, translations: [String], gender: Gender?, image: UnsplashImage? = nil) {
 		self.id = id
 		self.word = word
 		self.translations = translations
 		self.gender = gender
-		self.imageUrl = imageUrl
+		self.image = image
+	}
+
+	func getImage() async -> UnsplashImage? {
+		if image == nil {
+			image = await UnsplashService.shared?.getImage(lexem: self)
+			try? DatabaseManager.getModelContext().save()
+		}
+		
+		return image
 	}
 }
 
-extension Lexem: CKEntity{
-	
-}
+extension Lexem: CKEntity {}

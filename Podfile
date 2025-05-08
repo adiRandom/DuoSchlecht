@@ -5,4 +5,5 @@ target 'Die Artikel' do
 
   # Google ML Kit Text Recognition dependency
   pod 'GoogleMLKit/TextRecognition', '7.0.0'
+  pod 'GoogleMLKit/Translate', '7.0.0'
 end

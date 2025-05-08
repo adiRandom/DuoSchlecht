@@ -10,7 +10,7 @@ import SwiftData
 typealias LatestLexem = Lexem
 
 struct MigrationPlan: SchemaMigrationPlan {
-	static var schemas: [any VersionedSchema.Type] = [Schema1.self, Schema2.self]
+	static var schemas: [any VersionedSchema.Type] = [Schema1.self, Schema2.self, Schema3.self]
 
 	struct Schema1: VersionedSchema {
 		@Model
@@ -33,7 +33,7 @@ struct MigrationPlan: SchemaMigrationPlan {
 				self.imageUrl = imageUrl
 			}
 
-			func migrate() -> LatestLexem {
+			func migrate() -> Schema2.Lexem {
 				return .init(word: word, translations: translations, gender: gender, imageUrl: imageUrl)
 			}
 		}
@@ -46,6 +46,33 @@ struct MigrationPlan: SchemaMigrationPlan {
 	}
 
 	struct Schema2: VersionedSchema {
+		@Model
+		public class Lexem: Equatable, Identifiable {
+			public var id: UUID = UUID()
+
+			public var word: String
+
+			@Attribute(.transformable(by: TranslationValueTransformer.self))
+			public var translations: [String]
+
+			@Attribute(.transformable(by: GenderValueTransformer.self))
+			public var gender: Gender?
+
+			public var imageUrl: String? = nil
+
+			public required init(id: UUID = UUID(), word: String, translations: [String], gender: Gender?, imageUrl: String? = nil) {
+				self.id = id
+				self.word = word
+				self.translations = translations
+				self.gender = gender
+				self.imageUrl = imageUrl
+			}
+
+			func migrate() -> LatestLexem {
+				return .init(id: id, word: word, translations: translations, gender: gender, image: nil)
+			}
+		}
+
 		static var versionIdentifier = Schema.Version(1, 1, 0)
 
 		static var models: [any PersistentModel.Type] {
@@ -54,7 +81,8 @@ struct MigrationPlan: SchemaMigrationPlan {
 
 		static func migrationStage() -> MigrationStage {
 			return .custom(fromVersion: Schema1.self, toVersion: Schema2.self, willMigrate: nil) { context in
-				let lexemes = Lexem.getAllEntities(modelContext: context)
+				let fetchDescriptor = FetchDescriptor<Lexem>()
+				let lexemes = (try? context.fetch(fetchDescriptor)) ?? []
 				lexemes.forEach { lexem in
 					lexem.id = UUID()
 				}
@@ -62,10 +90,25 @@ struct MigrationPlan: SchemaMigrationPlan {
 			}
 		}
 	}
+	
+	struct Schema3: VersionedSchema{
+		static var versionIdentifier = Schema.Version(2, 0, 0)
+
+		static var models: [any PersistentModel.Type] {
+			[Lexem.self, Points.self]
+		}
+
+		static func migrationStage() -> MigrationStage {
+			return .lightweight(fromVersion: Schema2.self, toVersion: Schema3.self)
+		}
+	}
+	
+	
 
 	static var stages: [MigrationStage] {
 		[
-			Schema2.migrationStage()
+			Schema2.migrationStage(),
+			Schema3.migrationStage()
 		]
 	}
 }

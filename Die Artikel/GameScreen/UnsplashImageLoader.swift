@@ -12,20 +12,20 @@ private let pageSize: Int = 20
 private let threshold: Int = 5
 
 class UnsplashImageLoader {
-	private let unsplashService = try? UnsplashService()
-	private let lexemes: [Lexem]
-	private var cache: [Lexem: UnsplashImage?] = [:]
+	private var lexemes: [Lexem] = []
 	
-	init(lexemes: [Lexem]) {
+	func updateLexemes(lexemes: [Lexem], currentLexemIndex: Int = 0) {
 		self.lexemes = lexemes
-		loadPage(page: 0)
+		
+		let pageIndex = currentLexemIndex % pageSize
+		loadPage(page: pageIndex)
 	}
 	
 	private func loadPage(page: Int) {
 		let start = page * pageSize > lexemes.count ? lexemes.count : page * pageSize
 		let end = (page + 1) * pageSize > lexemes.count ? lexemes.count : (page + 1) * pageSize
-		
-		if start == end{
+			
+		if start == end {
 			// Preloaded images for all lexemes
 			return
 		}
@@ -33,15 +33,8 @@ class UnsplashImageLoader {
 		let page = lexemes[start ..< end]
 		
 		Task {
-			let images = await page.asyncMap { lexem in
-				(lexem, await self.downloadImageModel(for: lexem))
-			}
-			
-			downloadResources(images: images.map(\.1))
-			
-			images.forEach { lexem, image in
-				self.cache[lexem] = image
-			}
+			let images = await page.asyncMap { lexem in await lexem.getImage() }
+			downloadResources(images: images)
 		}
 	}
 	
@@ -49,7 +42,7 @@ class UnsplashImageLoader {
 		Task {
 			let urls: [URL] = images.compactMap { image in
 				guard let url = image?.url else { return nil }
-				return URL(string: url)!
+				return URL(string: url)
 			}
 			
 			ImagePrefetcher(urls: urls).start()
@@ -57,28 +50,10 @@ class UnsplashImageLoader {
 	}
 	
 	private func downloadImageModel(for lexem: Lexem) async -> UnsplashImage? {
-		let query = lexem.translations[0]
-		return await unsplashService?.getImage(query: query)
+		return await UnsplashService.shared?.getImage(lexem: lexem)
 	}
 	
-	func getImage(for lexem: Lexem, index: Int) async -> UnsplashImage? {
-		handlePreloadNextPage(for: index)
-		
-		if let cachedImage = cache[lexem] {
-			return cachedImage
-		} else {
-			let image = await downloadImageModel(for: lexem)
-			
-			if let image = image {
-				cache[lexem] = image
-				return image
-			}
-		}
-		
-		return nil
-	}
-	
-	private func handlePreloadNextPage(for index: Int) {
+	func preloadPage(currentLexemIndex index: Int) {
 		let pageIndex = index % pageSize
 		if pageIndex > threshold {
 			loadPage(page: pageIndex + 1)

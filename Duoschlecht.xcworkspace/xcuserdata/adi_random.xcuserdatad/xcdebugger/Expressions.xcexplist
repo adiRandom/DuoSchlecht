@@ -49,13 +49,21 @@
          contextName = "closure #1 in KnownWordsList.body.getter:KnownWords.swift">
          <PersistentStrings>
             <PersistentString
-               value = "lexemes[1].word">
+               value = "lexemes[0].word">
             </PersistentString>
             <PersistentString
                value = "lexemes[0] == lexemes[1]">
             </PersistentString>
             <PersistentString
-               value = "lexemes[0].word">
+               value = "lexemes[1].word">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "UnsplashImageLoader.loadPage(page:):UnsplashImageLoader.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "lexemes.count">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -66,10 +74,10 @@
                value = "result.recordID.recordName">
             </PersistentString>
             <PersistentString
-               value = "record[&quot;translations&quot;]">
+               value = "record[&quot;word&quot;]">
             </PersistentString>
             <PersistentString
-               value = "record[&quot;word&quot;]">
+               value = "record[&quot;translations&quot;]">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
