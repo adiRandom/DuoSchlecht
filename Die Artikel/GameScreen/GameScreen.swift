@@ -13,8 +13,8 @@ import SwiftUI
 struct GameScreen: View {
 	private let wordCount: Int?
 	private let gameMode: GameMode
-	
-	@State private var imageLoader: UnsplashImageLoader = UnsplashImageLoader()
+
+	@State private var imageLoader: UnsplashImageLoader = .init()
 
 	@Environment(NavController.self) private var navController: NavController
 	@State var gameLexemes: GameLexemes
@@ -61,6 +61,11 @@ struct GameScreen: View {
 	}
 
 	private func onFinish() {
+		if points.points == 0 {
+			navController.navigateBack()
+			return
+		}
+		
 		navController.navigateTo(data: NavPaths.EndGame(points: points))
 	}
 
@@ -84,9 +89,9 @@ struct GameScreen: View {
 		loadImage(lexem: gameLexemes.currentLexem, index: gameLexemes.currentLexemIndex)
 		points.startTimer()
 	}
-	
-	private func onTestedLexemesChange(lexemes: [Lexem]){
-		self.imageLoader.updateLexemes(lexemes: lexemes, currentLexemIndex: gameLexemes.currentLexemIndex)
+
+	private func onTestedLexemesChange(lexemes: [Lexem]) {
+		imageLoader.updateLexemes(lexemes: lexemes, currentLexemIndex: gameLexemes.currentLexemIndex)
 	}
 
 	var body: some View {
@@ -116,7 +121,7 @@ struct GameScreen: View {
 			onNewLexem()
 			onTestedLexemesChange(lexemes: gameLexemes.testedLexemes)
 		}
-		.onChange(of: gameLexemes.testedLexemes){ _, testedLexemes in
+		.onChange(of: gameLexemes.testedLexemes) { _, testedLexemes in
 			onTestedLexemesChange(lexemes: testedLexemes)
 		}
 		.onChange(of: gameLexemes.currentLexem) {

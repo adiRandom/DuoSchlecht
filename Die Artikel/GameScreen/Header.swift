@@ -28,7 +28,6 @@ struct GameScreenHeader: View {
 		}
 	}
 
-
 	var progress: Float {
 		switch gameMode {
 		case .Infinite:
@@ -60,12 +59,15 @@ struct GameScreenHeader: View {
 
 	var body: some View {
 		HStack {
-			VStack(alignment: .center) {
+			VStack(alignment: .leading) {
 				Text("✅ \(correctAnswers)")
 					.font(.system(size: correctFontSize, weight: .medium))
 					.foregroundStyle(Color(hex: 0x37d447))
+					.frame(alignment: .leading)
 			}
-			.frame(width: 72.0, height: 42.0)
+			.padding([.leading], 16.0)
+			.frame(width: 100.0, height: 42.0, alignment: .leading)
+			.background(.red)
 
 			Spacer()
 			VStack(spacing: 4.0) {
@@ -86,7 +88,7 @@ struct GameScreenHeader: View {
 				}
 			}
 		}
-		.padding([.trailing], gameMode == .Infinite ? 64.0 : 16.0)
+		.padding([.trailing], gameMode == .Infinite ? 92.0 : 16.0)
 //		.padding([.top], -42.0)
 		.onChange(of: correctAnswers) {
 			onCorrectIncrement()
@@ -94,7 +96,7 @@ struct GameScreenHeader: View {
 		.onAppear {
 			timeAttackTimer?.connect()
 		}
-		.onDisappear{
+		.onDisappear {
 			timeAttackTimer?.disconnect()
 		}
 	}

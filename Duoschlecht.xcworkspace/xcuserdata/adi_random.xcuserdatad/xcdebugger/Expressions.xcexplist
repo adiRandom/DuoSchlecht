@@ -3,6 +3,36 @@
    version = "1.0">
    <ContextStates>
       <ContextState
+         contextName = "closure #2 in static CloudKitManager.fetchAllFromCloudKit&lt;Die_Artikel.Lexem&gt;(recordType:type:):CloudKitManager.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "result.recordID.recordName">
+            </PersistentString>
+            <PersistentString
+               value = "record[&quot;word&quot;]">
+            </PersistentString>
+            <PersistentString
+               value = "record[&quot;translations&quot;]">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in GameScreen.loadImage(lexem:index:):GameScreen.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "index">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #2 in static Lexem.getLexemesToSave(words:existingLexemes:):LexemQuery.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "LexemDictionary.shared">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
          contextName = "static Lexem.save(words:modelContext:):LexemQuery.swift">
          <PersistentStrings>
             <PersistentString
@@ -38,12 +68,34 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "closure #2 in static Lexem.getLexemesToSave(words:existingLexemes:):LexemQuery.swift">
+         contextName = "UnsplashImageLoader.loadPage(page:):UnsplashImageLoader.swift">
          <PersistentStrings>
             <PersistentString
-               value = "LexemDictionary.shared">
+               value = "lexemes.count">
             </PersistentString>
          </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "static Lexem.getLexemesToSave(words:existingLexemes:nouns:):LexemQuery.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "nouns[&quot;bibliothek&quot;]">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in closure #1 in GameScreen.loadImage(lexem:index:):GameScreen.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "index">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "UnsplashImageLoader.updateLexemes(lexemes:currentLexemIndex:):UnsplashImageLoader.swift">
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in static CKEntity.getAllDescriptor():CKEntity.swift">
       </ContextState>
       <ContextState
          contextName = "closure #1 in KnownWordsList.body.getter:KnownWords.swift">
@@ -56,39 +108,6 @@
             </PersistentString>
             <PersistentString
                value = "lexemes[1].word">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "UnsplashImageLoader.loadPage(page:):UnsplashImageLoader.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "lexemes.count">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "closure #2 in static CloudKitManager.fetchAllFromCloudKit&lt;Die_Artikel.Lexem&gt;(recordType:type:):CloudKitManager.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "result.recordID.recordName">
-            </PersistentString>
-            <PersistentString
-               value = "record[&quot;word&quot;]">
-            </PersistentString>
-            <PersistentString
-               value = "record[&quot;translations&quot;]">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "closure #1 in static CKEntity.getAllDescriptor():CKEntity.swift">
-      </ContextState>
-      <ContextState
-         contextName = "static Lexem.getLexemesToSave(words:existingLexemes:nouns:):LexemQuery.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "nouns[&quot;bibliothek&quot;]">
             </PersistentString>
          </PersistentStrings>
       </ContextState>

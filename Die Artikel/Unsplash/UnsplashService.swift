@@ -20,6 +20,12 @@ struct UnsplashService {
 	
 	func getImage(lexem: Lexem) async -> UnsplashImage? {
 		let translatedQuery = await TranslationService.translate(lexem.word) ?? lexem.translations[0]
-		return try? await apiClient.get(endpoint: "/image?q=\(translatedQuery)", responseType: UnsplashImage.self)
+		let urlEncodedQuery = translatedQuery.addingPercentEncoding(withAllowedCharacters: .urlHostAllowed)
+		do{
+			return try await apiClient.get(endpoint: "/image?q=\(urlEncodedQuery)", responseType: UnsplashImage.self)
+		} catch{
+			print(error)
+			return nil
+		}
 	}
 }

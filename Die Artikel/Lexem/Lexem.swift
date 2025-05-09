@@ -50,6 +50,8 @@ public final class Lexem: Equatable, Identifiable {
 			try? DatabaseManager.getModelContext().save()
 		}
 		
+		print("\(self.word) - \(image?.url)")
+		
 		return image
 	}
 }

@@ -31,7 +31,27 @@ actor LexemDictionary {
 	func query(query: String) async -> [Lexem] {
 		return (await getLexemes()).filter { lexem in
 			lexem.word.lowercased().contains(query.lowercased())
-		}.sorted { $0.word < $1.word }
+		}.sorted { sortQuery(query: query, lexemA: $0, lexemB: $1) }
+	}
+	
+	private func sortQuery(query: String, lexemA: Lexem, lexemB: Lexem) -> Bool {
+		if lexemA.word == query {
+			return true
+		}
+		
+		if lexemB.word == query {
+			return false
+		}
+		
+		if lexemA.word.starts(with: query) && lexemB.word.starts(with: query).not() {
+			return true
+		}
+		
+		if lexemB.word.starts(with: query) && lexemA.word.starts(with: query).not() {
+			return false
+		}
+		
+		return lexemA.word < lexemB.word
 	}
 	
 	func getForWord(_ word: String) async -> [Lexem] {
