@@ -23,7 +23,11 @@ public enum Gender: String, Codable {
 }
 
 @Model
-public final class Lexem: Equatable, Identifiable {
+public final class Lexem: Equatable, Identifiable, Alphabetizable {
+	public var name: String {
+		return word
+	}
+
 	public var id: UUID = UUID()
 
 	public var word: String
@@ -49,9 +53,9 @@ public final class Lexem: Equatable, Identifiable {
 			image = await UnsplashService.shared?.getImage(lexem: self)
 			try? DatabaseManager.getModelContext().save()
 		}
-		
-		print("\(self.word) - \(image?.url)")
-		
+
+		print("\(word) - \(image?.url)")
+
 		return image
 	}
 }

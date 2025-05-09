@@ -67,7 +67,6 @@ struct GameScreenHeader: View {
 			}
 			.padding([.leading], 16.0)
 			.frame(width: 100.0, height: 42.0, alignment: .leading)
-			.background(.red)
 
 			Spacer()
 			VStack(spacing: 4.0) {

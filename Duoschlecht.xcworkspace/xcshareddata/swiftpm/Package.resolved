@@ -1,5 +1,5 @@
 {
-  "originHash" : "50882cb3932384804e42f75e1f2892c212939b666e9a433cd9c49f03ed1a2777",
+  "originHash" : "0819a2b8624822f4a829ff9de46cf68c9be0625a1edb4d635b912d94e30cc2b5",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -8,15 +8,6 @@
       "state" : {
         "revision" : "bbe8b69694d7873315fd3a4ad41efe043e1c07c5",
         "version" : "1.2024072200.0"
-      }
-    },
-    {
-      "identity" : "alphabetscrollbar",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Salubrejoe/AlphabetScrollBar.git",
-      "state" : {
-        "branch" : "main",
-        "revision" : "f17713b8749bd1642cf8b14f2085e3d85395057b"
       }
     },
     {

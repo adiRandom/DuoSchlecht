@@ -5,6 +5,7 @@
 //  Created by Adrian Pascu on 12.03.2025.
 //
 
+import AlphabetScrollBar
 import SwiftData
 import SwiftUI
 
@@ -39,25 +40,27 @@ struct KnownWordsList: View {
 	@Environment(\.modelContext) private var modelContext
 
 	var body: some View {
-		List {
-			ForEach(lexemes) { lexem in
-				LexemListItem(lexem: lexem, isInitialySaved: true)
-			}.onDelete { lexemIndices in
-				lexemIndices.forEach{ lexemIndex in
+		AlphabetScrollView(
+			collectionDisplayMode: .asList,
+			collection: lexemes,
+			sectionHeaderFont: .system(size: 16, weight: .bold),
+			sectionHeaderForegroundColor: .accent,
+			resultAnchor: .top,
+			onDelete: { lexemIndices in
+				lexemIndices.forEach { lexemIndex in
 					let lexem = lexemes[lexemIndex]
 					try? lexem.delete(modelContext: modelContext)
 				}
 			}
-		}.onAppear(){
-			print(lexemes[0].id)
-			print(lexemes[1].id)
+		) { lexem in
+			LexemListItem(lexem: lexem, isInitialySaved: true)
 		}
 	}
 }
 
 private struct EmptyState: View {
 	@Binding var showAddSheet: Bool
-	
+
 	var body: some View {
 		VStack(alignment: .center) {
 			Image(systemName: "character.book.closed.fill")
