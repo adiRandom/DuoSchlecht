@@ -35,4 +35,21 @@ extension Sequence{
 			}
 		}
 	}
-}
+	
+	func asyncFlatMap<T>(
+		_ transform: @escaping (Iterator.Element) async -> [T]
+	) async -> [T] {
+		return await withTaskGroup(of: [T].self){ taskGroup in
+			forEach{element in
+				taskGroup.addTask{
+					await transform(element)
+				}
+			}
+			
+			var results: [T] = []
+			for await result in taskGroup{
+				results.append(contentsOf: result)
+			}
+			return results;
+		}
+	}}

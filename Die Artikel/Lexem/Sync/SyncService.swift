@@ -43,29 +43,40 @@ struct SyncService {
 //		UserDefaultsWrapper.lastSyncTime = Date()
 	}
 
-	private func getLexemesFromVideo(videoUrl: URL) async throws {
-		let words = try await videoAnalyzer.analyzeVideo(at: videoUrl)
-		await Lexem.save(words: Array(words), modelContext: DatabaseManager.getModelContext())
+	private func getLexemesFromVideo(videoUrl: URL) async throws -> [Lexem]? {
+		let words = try? await videoAnalyzer.analyzeVideo(at: videoUrl)
+		if let words = words {
+			return await words.asyncFlatMap { word in await LexemDictionary.shared.getForWord(word) }
+		} else {
+			return nil
+		}
 	}
 
-	private func getLexemesFromImage(image: UIImage) async throws {
+	private func getLexemesFromImage(image: UIImage) async throws -> [Lexem]? {
 		let analyzer = ImageAnalyzer()
-		let words = try await analyzer.recognizeText(in: image)
-		await Lexem.save(words: Array(words), modelContext: DatabaseManager.getModelContext())
+		let words = try? await analyzer.recognizeText(in: image)
+
+		if let words = words {
+			return await words.asyncFlatMap { word in await LexemDictionary.shared.getForWord(word) }
+		} else {
+			return nil
+		}
 	}
 
-	func getLexemes(media: PhotosPickerItem) async throws {
+	func getLexemes(media: PhotosPickerItem) async throws -> [Lexem]? {
 		// Create a temporary file to store the video
 		if let data = try? await media.loadTransferable(type: Data.self) {
 			if let uiImage = UIImage(data: data) {
-				try? await getLexemesFromImage(image: uiImage)
+				return try? await getLexemesFromImage(image: uiImage)
 			}
 		}
 
 		if let url = try? await media.loadTransferable(type: Movie.self) {
-			try? await getLexemesFromVideo(videoUrl: url.url)
+			return try? await getLexemesFromVideo(videoUrl: url.url)
 		}
 
 		UserDefaultsWrapper.lastSyncTime = Date()
+
+		return nil
 	}
 }

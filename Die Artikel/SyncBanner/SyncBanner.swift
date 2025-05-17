@@ -10,6 +10,7 @@ import SwiftUI
 struct SyncBanner: View {
 	let knownLexemes: [Lexem]
 	@State var presentAddWordBottomSheet = false
+	@State private var reviewAddWordsState: ReviewAddWordState = .init()
 
 	private var daysSinceLastSync: Int? {
 		let lastSyncTime = UserDefaultsWrapper.lastSyncTime
@@ -39,11 +40,11 @@ struct SyncBanner: View {
 					.foregroundStyle(.white)
 
 				HStack {
-					GallerySyncView { isPresented in
+					GallerySyncView(onImportDone: reviewAddWordsState.onGalleryImportDone) { isPresented in
 						PrimarySmallButton("Import", systemIcon: "photo.fill") {
 							isPresented.wrappedValue = true
 						}
-							.padding(.trailing)
+						.padding(.trailing)
 					}
 					LabelButton("Add manually") {
 						presentAddWordBottomSheet = true
@@ -60,7 +61,20 @@ struct SyncBanner: View {
 				.stroke(.accent, lineWidth: 4)
 		}
 		.sheet(isPresented: $presentAddWordBottomSheet) {
-			AddLexemSheet(isPresented: $presentAddWordBottomSheet, knownLexemes: knownLexemes)
+			AddLexemSheet(
+				isPresented: $presentAddWordBottomSheet,
+				knownLexemes: knownLexemes,
+				onImportFromGalleryDone: reviewAddWordsState.onGalleryImportDone
+			)
+		}
+		.sheet(isPresented: $reviewAddWordsState.showReviewSheet, onDismiss: reviewAddWordsState.onDismissReview) {
+			ReviewAddWords(
+				words: reviewAddWordsState.lexemesForReview ?? [],
+				isPresented: $reviewAddWordsState.showReviewSheet,
+			)
+		}
+		.sheet(isPresented: $reviewAddWordsState.showImportErrorSheet) {
+			ErrorBottomSheet()
 		}
 		.isHidden(daysSinceLastSync == 0)
 	}

@@ -13,17 +13,34 @@ struct KnownWords: View {
 	@Query(Lexem.getAllDescriptor()) var lexemes: [Lexem]
 	@State private var showAddSheet: Bool = false
 	@State private var searchText: String = ""
+	@State private var reviewAddWordsState: ReviewAddWordState = .init()
 
 	var body: some View {
 		VStack {
 			if lexemes.isEmpty {
-				EmptyState(showAddSheet: $showAddSheet)
+				EmptyState(
+					showAddSheet: $showAddSheet,
+					onGalleryImportDone: reviewAddWordsState.onGalleryImportDone,
+				)
 			} else {
 				KnownWordsList(lexemes: lexemes)
 			}
 		}
 		.sheet(isPresented: $showAddSheet) {
-			AddLexemSheet(isPresented: $showAddSheet, knownLexemes: lexemes)
+			AddLexemSheet(
+				isPresented: $showAddSheet,
+				knownLexemes: lexemes,
+				onImportFromGalleryDone: reviewAddWordsState.onGalleryImportDone
+			)
+		}
+		.sheet(isPresented: $reviewAddWordsState.showReviewSheet, onDismiss: reviewAddWordsState.onDismissReview) {
+			ReviewAddWords(
+				words: reviewAddWordsState.lexemesForReview ?? [],
+				isPresented: $reviewAddWordsState.showReviewSheet,
+			)
+		}
+		.sheet(isPresented: $reviewAddWordsState.showImportErrorSheet) {
+			ErrorBottomSheet()
 		}
 		.toolbar {
 			ToolbarItem(placement: .automatic) {
@@ -60,6 +77,7 @@ struct KnownWordsList: View {
 
 private struct EmptyState: View {
 	@Binding var showAddSheet: Bool
+	let onGalleryImportDone: ([Lexem]?) -> Void
 
 	var body: some View {
 		VStack(alignment: .center) {
@@ -73,7 +91,7 @@ private struct EmptyState: View {
 				.foregroundStyle(.white)
 				.font(.system(size: 20, weight: .bold))
 				.padding([.bottom], 8.0)
-			GallerySyncView { isPresented in
+			GallerySyncView(onImportDone: onGalleryImportDone) { isPresented in
 				PrimaryButton("Import", systemIcon: "photo.fill") {
 					isPresented.wrappedValue = true
 				}

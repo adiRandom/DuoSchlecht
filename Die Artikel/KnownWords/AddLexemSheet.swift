@@ -21,9 +21,16 @@ struct AddLexemSheet: View {
 
 	private let knownLexemes: [Lexem]
 
-	init(isPresented: Binding<Bool>, knownLexemes: [Lexem]) {
+	let onImportFromGalleryDone: ([Lexem]?) -> Void
+
+	init(
+		isPresented: Binding<Bool>,
+		knownLexemes: [Lexem],
+		onImportFromGalleryDone: @escaping ([Lexem]?) -> Void,
+	) {
 		self._isPresented = isPresented
 		self.knownLexemes = knownLexemes
+		self.onImportFromGalleryDone = onImportFromGalleryDone
 	}
 
 	func performQuery(query: String) {
@@ -36,6 +43,7 @@ struct AddLexemSheet: View {
 
 		Task {
 			let filtered = await LexemDictionary.shared.query(query: query)
+			
 			await MainActor.run {
 				self.lexemes = filtered
 				self.emptyStateText = filtered.isEmpty ? NO_RESULT : EMPTY_STATE
@@ -76,7 +84,10 @@ struct AddLexemSheet: View {
 						.font(.system(size: 16))
 						.foregroundStyle(.gray)
 
-					GallerySyncView(onSelect: self.onSelectVideo) { isPresented in
+					GallerySyncView(
+						onSelect: self.onSelectVideo,
+						onImportDone: onImportFromGalleryDone
+					) { isPresented in
 						PrimaryButton("Import", systemIcon: "photo.fill") {
 							isPresented.wrappedValue = true
 						}

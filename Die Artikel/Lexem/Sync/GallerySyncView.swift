@@ -13,6 +13,8 @@ struct GallerySyncView<Content: View>: View {
 	@State private var selectedItem: PhotosPickerItem?
 	@State private var isPresented: Bool = false
 
+	let onImportDone: ([Lexem]?) -> Void
+
 	@ViewBuilder
 	private let content: (Binding<Bool>) -> Content
 
@@ -20,25 +22,28 @@ struct GallerySyncView<Content: View>: View {
 
 	init(
 		onSelect: @escaping (() -> Void) = {},
+		onImportDone: @escaping ([Lexem]?) -> Void,
 		@ViewBuilder _ content: @escaping (Binding<Bool>) -> Content
 	) {
 		self.content = content
 		self.onSelect = onSelect
+		self.onImportDone = onImportDone
 	}
 
 	func processVideo(item: PhotosPickerItem?) {
 		if let newItem = item {
 			let syncService = SyncService()
-			
+
 			self.loadingController.isLoading = true
 			self.loadingController.displayProgress(from: syncService.videoProgress)
 
 			Task {
-				try? await syncService.getLexemes(media: newItem)
+				let lexemes = try? await syncService.getLexemes(media: newItem)
 
 				await MainActor.run {
 					self.loadingController.isLoading = false
 					self.selectedItem = nil
+					self.onImportDone(lexemes)
 				}
 			}
 		}
