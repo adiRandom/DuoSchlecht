@@ -15,15 +15,17 @@ import UIKit
 
 class VideoAnalyzer {
 	private let frameAnalyzer: ImageAnalyzer = .init()
-	private let sampleRate = 0.032 // 30 FPS
 	private let maxConcurrentFrames = 10 // Process up to 5 frames in parallel
+	
+	private static let SAMPLE_RATE = 0.032 // 30 FPS
+	private static let ADVANCE_SAMPLE_RATE = 0.016 // 60 FPS
 	
 	let currentProgress = CurrentValueSubject<Float, Never>(0)
 	
 	/// Analyzes a video and extracts German text from its frames
 	/// - Parameter videoURL: The URL to the video file
 	/// - Returns: A set of detected German words
-	func analyzeVideo(at videoURL: URL) async throws -> Set<String> {
+	func analyzeVideo(at videoURL: URL, useAdvanceDetection: Bool) async throws -> Set<String> {
 		Analytics.logEvent("video_analysis", parameters: [:])
 		currentProgress.value = 0
 		
@@ -36,6 +38,7 @@ class VideoAnalyzer {
 				throw VideoAnalyzerError.invalidVideo
 			}
             
+			let sampleRate = useAdvanceDetection ? VideoAnalyzer.ADVANCE_SAMPLE_RATE : VideoAnalyzer.SAMPLE_RATE
 			// Calculate frames to extract based on the sample rate
 			let totalFramesToExtract = Int(durationSeconds / sampleRate)
 			// we add +1 to account for the final aggregation step

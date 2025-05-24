@@ -5,13 +5,16 @@
 //  Created by Adrian Pascu on 12.03.2025.
 //
 
+import Combine
 import PhotosUI
 import SwiftUI
 
 struct GallerySyncView<Content: View>: View {
 	@Environment(LoadingController.self) var loadingController: LoadingController
+
 	@State private var selectedItem: PhotosPickerItem?
 	@State private var isPresented: Bool = false
+	@State private var advanceRecognitionRequester: AdvanceDetectionRequester = .init()
 
 	let onImportDone: ([Lexem]?) -> Void
 
@@ -30,15 +33,27 @@ struct GallerySyncView<Content: View>: View {
 		self.onImportDone = onImportDone
 	}
 
-	func processVideo(item: PhotosPickerItem?) {
+	private func requestAdvanceDetection() async -> Bool {
+		advanceRecognitionRequester.request()
+		return await advanceRecognitionRequester.awaitResponse()
+	}
+
+	@MainActor
+	private func displayLoading(from: CurrentValueSubject<Float, Never>) {
+		loadingController.isLoading = true
+		loadingController.displayProgress(from: from)
+	}
+
+	private func processMedia(item: PhotosPickerItem?) {
 		if let newItem = item {
 			let syncService = SyncService()
 
-			self.loadingController.isLoading = true
-			self.loadingController.displayProgress(from: syncService.videoProgress)
-
 			Task {
-				let lexemes = try? await syncService.getLexemes(media: newItem)
+				let lexemes = try? await syncService.getLexemes(
+					media: newItem,
+					onRequestAdvanceDetection: requestAdvanceDetection,
+					displayLoading: displayLoading
+				)
 
 				await MainActor.run {
 					self.loadingController.isLoading = false
@@ -58,9 +73,14 @@ struct GallerySyncView<Content: View>: View {
 					matching: .any(of: [.videos, .images])
 				)
 				.onChange(of: self.selectedItem) { _, newValue in
-					self.processVideo(item: newValue)
+					self.processMedia(item: newValue)
 					self.onSelect()
 				}
+		}
+		.sheet(isPresented: $advanceRecognitionRequester.presentRequest) {
+			AdvanceRecognitionSheet { response in
+				advanceRecognitionRequester.respond(response)
+			}
 		}
 	}
 }

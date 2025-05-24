@@ -11,11 +11,21 @@ struct PrimaryButton: View {
 	let text: String
 	let action: ()->Void
 	let systemIcon: String?
+	let width: CGFloat
+	let bold: Bool
 
-	init(_ text: String, systemIcon: String? = nil, _ action: @escaping ()->Void) {
+	init(
+		_ text: String,
+		systemIcon: String? = nil,
+		width: CGFloat = 200,
+		bold: Bool = false,
+		_ action: @escaping ()->Void)
+	{
 		self.text = text
 		self.action = action
+		self.width = width
 		self.systemIcon = systemIcon
+		self.bold = bold
 	}
 
 	var body: some View {
@@ -25,12 +35,14 @@ struct PrimaryButton: View {
 			if systemIcon != nil {
 				Label(text, systemImage: systemIcon!)
 					.foregroundStyle(Color.white)
-					.frame(width: 200, height: 50)
-					
+					.frame(width: width, height: 50)
+					.bold()
+
 			} else {
 				Text(text)
 					.foregroundStyle(Color.white)
-					.frame(width: 200, height: 50)
+					.bold()
+					.frame(width: width, height: 50)
 			}
 		}
 		.buttonStyle(.borderedProminent)

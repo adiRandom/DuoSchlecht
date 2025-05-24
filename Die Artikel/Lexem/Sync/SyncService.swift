@@ -43,8 +43,8 @@ struct SyncService {
 //		UserDefaultsWrapper.lastSyncTime = Date()
 	}
 
-	private func getLexemesFromVideo(videoUrl: URL) async throws -> [Lexem]? {
-		let words = try? await videoAnalyzer.analyzeVideo(at: videoUrl)
+	private func getLexemesFromVideo(videoUrl: URL, useAdvanceDetection: Bool) async throws -> [Lexem]? {
+		let words = try? await videoAnalyzer.analyzeVideo(at: videoUrl, useAdvanceDetection: useAdvanceDetection)
 		if let words = words {
 			return await words.asyncFlatMap { word in await LexemDictionary.shared.getForWord(word) }
 		} else {
@@ -63,19 +63,24 @@ struct SyncService {
 		}
 	}
 
-	func getLexemes(media: PhotosPickerItem) async throws -> [Lexem]? {
+	func getLexemes(
+		media: PhotosPickerItem,
+		onRequestAdvanceDetection: () async -> Bool,
+		displayLoading: @MainActor (CurrentValueSubject<Float, Never>) -> Void
+	) async throws -> [Lexem]? {
 		// Create a temporary file to store the video
 		if let data = try? await media.loadTransferable(type: Data.self) {
 			if let uiImage = UIImage(data: data) {
+				await displayLoading(videoProgress)
 				return try? await getLexemesFromImage(image: uiImage)
 			}
 		}
 
 		if let url = try? await media.loadTransferable(type: Movie.self) {
-			return try? await getLexemesFromVideo(videoUrl: url.url)
+			let shouldUseAdvanceDetection = await onRequestAdvanceDetection()
+			await displayLoading(videoProgress)
+			return try? await getLexemesFromVideo(videoUrl: url.url, useAdvanceDetection: shouldUseAdvanceDetection)
 		}
-
-		UserDefaultsWrapper.lastSyncTime = Date()
 
 		return nil
 	}

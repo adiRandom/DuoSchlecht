@@ -5,6 +5,7 @@
 //  Created by Adrian Pascu on 12.05.2025.
 //
 
+import DotLottie
 import SwiftUI
 
 struct ReviewAddWords: View {
@@ -19,32 +20,45 @@ struct ReviewAddWords: View {
 
 	var body: some View {
 		NavigationStack {
-			List {
-				ForEach(viewModel.words) { lexem in
-					ReviewWordCell(
-						lexem: lexem,
-						isIncluded: viewModel.includedWords.contains {
-							$0 == lexem
+			Group {
+				if viewModel.words.isEmpty {
+					DotLottieAnimation(fileName: "not_found", config: AnimationConfig(
+						autoplay: true,
+						loop: true,
+						speed: 1,
+					)).view()
+						.frame(width: 64, height: 64)
+						.padding(.bottom, 8)
+					Text("No Words Found")
+						.font(.system(size: 24, weight: .bold))
+				} else {
+					List {
+						ForEach(viewModel.words) { lexem in
+							ReviewWordCell(
+								lexem: lexem,
+								isIncluded: viewModel.includedWords.contains {
+									$0 == lexem
+								}
+							) { include in
+								viewModel.onPress(lexem: lexem, include: include)
+							}
 						}
-					) { include in
-						viewModel.onPress(lexem: lexem, include: include)
+					}
+
+					PrimaryButton("Save \(viewModel.includedWords.count) Words") {
+						viewModel.onSave(modelContext: modelContext)
+						isPresented.toggle()
+					}.disabled(viewModel.includedWords.isEmpty)
+				}
+			}
+			.navigationTitle("Review New Words")
+			.toolbar {
+				ToolbarItem(placement: viewModel.words.isEmpty?.topBarTrailing: .topBarLeading) {
+					Button(viewModel.words.isEmpty?"Done": "Cancel") {
+						isPresented.toggle()
 					}
 				}
 			}
-
-			PrimaryButton("Save \(viewModel.includedWords.count) Words") {
-				viewModel.onSave(modelContext: modelContext)
-				isPresented.toggle()
-			}.disabled(viewModel.includedWords.isEmpty)
-
-				.navigationTitle("Review New Words")
-				.toolbar {
-					ToolbarItem(placement: .topBarTrailing) {
-						Button("Cancel") {
-							isPresented.toggle()
-						}
-					}
-				}
 		}
 	}
 }

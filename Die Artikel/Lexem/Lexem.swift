@@ -4,7 +4,6 @@
 //
 //  Created by Adrian Pascu on 29.01.2025.
 //
-import AlphabetScrollBar
 import Foundation
 import SwiftData
 

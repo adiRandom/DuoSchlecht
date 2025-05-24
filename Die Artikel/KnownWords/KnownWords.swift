@@ -5,7 +5,6 @@
 //  Created by Adrian Pascu on 12.03.2025.
 //
 
-import AlphabetScrollBar
 import SwiftData
 import SwiftUI
 

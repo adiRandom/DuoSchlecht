@@ -6,6 +6,7 @@
 //
 
 import SwiftData
+import Foundation
 
 @Observable
 class ReviewAddWordsViewModel {
@@ -26,6 +27,8 @@ class ReviewAddWordsViewModel {
 	}
 
 	func onSave(modelContext: ModelContext) {
+		UserDefaultsWrapper.lastSyncTime = Date()
+		
 		try? includedWords.save(modelContext: modelContext)
 	}
 }
