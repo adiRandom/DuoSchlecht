@@ -10,7 +10,7 @@ import SwiftData
 typealias LatestLexem = Lexem
 
 struct MigrationPlan: SchemaMigrationPlan {
-	static var schemas: [any VersionedSchema.Type] = [Schema1.self, Schema2.self, Schema3.self]
+	static var schemas: [any VersionedSchema.Type] = [Schema1.self, Schema2.self, Schema3.self, Schema4.self]
 
 	struct Schema1: VersionedSchema {
 		@Model
@@ -90,8 +90,41 @@ struct MigrationPlan: SchemaMigrationPlan {
 			}
 		}
 	}
-	
-	struct Schema3: VersionedSchema{
+
+	struct Schema3: VersionedSchema {
+		@Model
+		public class Lexem: Equatable, Identifiable {
+			public var id: UUID = UUID()
+
+			public var word: String
+
+			@Attribute(.transformable(by: TranslationValueTransformer.self))
+			public var translations: [String]
+
+			@Attribute(.transformable(by: GenderValueTransformer.self))
+			public var gender: Gender?
+
+			public var image: UnsplashImage? = nil
+			
+			public required init(
+				id: UUID = UUID(),
+				word: String,
+				translations: [String],
+				gender: Gender?,
+				image: UnsplashImage? = nil,
+			) {
+				self.id = id
+				self.word = word
+				self.translations = translations
+				self.gender = gender
+				self.image = image
+			}
+
+			func migrate() -> LatestLexem {
+				return .init(id: id, word: word, translations: translations, gender: gender, image: nil)
+			}
+		}
+
 		static var versionIdentifier = Schema.Version(2, 0, 0)
 
 		static var models: [any PersistentModel.Type] {
@@ -103,12 +136,23 @@ struct MigrationPlan: SchemaMigrationPlan {
 		}
 	}
 	
-	
+	struct Schema4: VersionedSchema {
+		static var versionIdentifier = Schema.Version(2, 1, 0)
+
+		static var models: [any PersistentModel.Type] {
+			[Lexem.self, Points.self]
+		}
+
+		static func migrationStage() -> MigrationStage {
+			return .lightweight(fromVersion: Schema3.self, toVersion: Schema4.self)
+		}
+	}
 
 	static var stages: [MigrationStage] {
 		[
 			Schema2.migrationStage(),
-			Schema3.migrationStage()
+			Schema3.migrationStage(),
+			Schema4.migrationStage()
 		]
 	}
 }

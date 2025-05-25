@@ -8,6 +8,11 @@
 import SwiftData
 import SwiftUI
 
+enum SortingOrder: String, CaseIterable {
+	case alphabetically = "Alphabetically"
+	case mostRecentlyAdded = "Most recent"
+}
+
 struct KnownWords: View {
 	@Query(Lexem.getAllDescriptor()) var lexemes: [Lexem]
 	@State private var showAddSheet: Bool = false
@@ -53,24 +58,57 @@ struct KnownWords: View {
 
 struct KnownWordsList: View {
 	let lexemes: [Lexem]
+
+	@State var sortingOrder: SortingOrder = .alphabetically
+	
+	var sortedLexemes: [Lexem] {
+		switch sortingOrder {
+		case .alphabetically:
+			return lexemes.sorted { $0.word < $1.word }
+		case .mostRecentlyAdded:
+			return lexemes.sorted { ($0.addDate ?? .now) > ($1.addDate ?? .now) }
+		}
+	}
+	
 	@Environment(\.modelContext) private var modelContext
 
 	var body: some View {
-		AlphabetScrollView(
-			collectionDisplayMode: .asList,
-			collection: lexemes,
-			sectionHeaderFont: .system(size: 16, weight: .bold),
-			sectionHeaderForegroundColor: .accent,
-			resultAnchor: .top,
-			onDelete: { lexemIndices in
-				lexemIndices.forEach { lexemIndex in
-					let lexem = lexemes[lexemIndex]
-					try? lexem.delete(modelContext: modelContext)
+		VStack(alignment: .leading, spacing: 0) {
+			HStack(alignment: .top) {
+				Label("Sort by:", systemImage: "")
+					.padding([.trailing], 4.0)
+					.padding([.leading], 8.0)
+					.padding([.bottom], 4.0)
+
+				Menu {
+					Button(SortingOrder.alphabetically.rawValue, action: { sortingOrder = .alphabetically })
+					Button(SortingOrder.mostRecentlyAdded.rawValue, action: { sortingOrder = .mostRecentlyAdded })
+				} label: {
+					Label(sortingOrder.rawValue, systemImage: "chevron.down")
+						.padding([.bottom], 4.0)
+						.cornerRadius(8)
+						.labelStyle(TrailingIconLabelStyle())
 				}
 			}
-		) { lexem in
-			LexemListItem(lexem: lexem, isInitialySaved: true)
+			.padding(.top, 8.0)
+			AlphabetScrollView(
+				collectionDisplayMode: .asList,
+				collection: sortedLexemes,
+				sectionHeaderFont: .system(size: 16, weight: .bold),
+				sectionHeaderForegroundColor: .accent,
+				resultAnchor: .top,
+				onDelete: { lexemIndices in
+					lexemIndices.forEach { lexemIndex in
+						let lexem = sortedLexemes[lexemIndex]
+						try? lexem.delete(modelContext: modelContext)
+					}
+				}
+			) { lexem in
+				LexemListItem(lexem: lexem, isInitialySaved: true)
+			}
 		}
+		
+		Spacer()
 	}
 }
 

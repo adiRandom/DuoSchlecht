@@ -39,12 +39,22 @@ public final class Lexem: Equatable, Identifiable, Alphabetizable {
 
 	public var image: UnsplashImage? = nil
 
-	public required init(id: UUID = UUID(), word: String, translations: [String], gender: Gender?, image: UnsplashImage? = nil) {
+	public var addDate: Date? = Date.now
+
+	public required init(
+		id: UUID = UUID(),
+		word: String,
+		translations: [String],
+		gender: Gender?,
+		image: UnsplashImage? = nil,
+		addDate: Date = Date.now
+	) {
 		self.id = id
 		self.word = word
 		self.translations = translations
 		self.gender = gender
 		self.image = image
+		self.addDate = addDate
 	}
 
 	func getImage() async -> UnsplashImage? {

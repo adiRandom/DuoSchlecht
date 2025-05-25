@@ -71,6 +71,7 @@ public struct AlphabetScrollView<Element: Alphabetizable, Cell: View>: View {
 				}
 			}
 		}
+		.padding(.top, 0)
 	}
   
 	// View for displaying the collection as a List.
@@ -87,6 +88,7 @@ public struct AlphabetScrollView<Element: Alphabetizable, Cell: View>: View {
 				cell(element)
 			}.onDelete(perform: onDelete)
 		}
+		.scrollIndicators(.hidden)
 	}
   
 	// View for displaying the collection as a Grid.

@@ -53,8 +53,8 @@ struct ReviewAddWords: View {
 			}
 			.navigationTitle("Review New Words")
 			.toolbar {
-				ToolbarItem(placement: viewModel.words.isEmpty?.topBarTrailing: .topBarLeading) {
-					Button(viewModel.words.isEmpty?"Done": "Cancel") {
+				ToolbarItem(placement: viewModel.words.isEmpty ? .topBarTrailing : .topBarLeading) {
+					Button(viewModel.words.isEmpty ? "Done" : "Cancel") {
 						isPresented.toggle()
 					}
 				}
