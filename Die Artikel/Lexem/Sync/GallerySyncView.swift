@@ -45,6 +45,8 @@ struct GallerySyncView<Content: View>: View {
 	}
 
 	private func processMedia(item: PhotosPickerItem?) {
+		self.selectedItem = nil
+
 		if let newItem = item {
 			let syncService = SyncService()
 
@@ -57,7 +59,6 @@ struct GallerySyncView<Content: View>: View {
 
 				await MainActor.run {
 					self.loadingController.isLoading = false
-					self.selectedItem = nil
 					self.onImportDone(lexemes)
 				}
 			}
