@@ -11,33 +11,30 @@ import SwiftUI
 struct LongPressButton<Label>: View where Label: View {
 	@State private var isLongPressing = false
 	@State private var timer: Timer? = nil
-	@State private var didLongPress: Bool = false
 
 	let action: () -> Void
 	let label: () -> Label
 
 	private func onPress() {
-		if didLongPress {
-			didLongPress = false
-			return
-		}
-
 		action()
 	}
 
 	var body: some View {
 		Button(action: onPress, label: label)
-			.onLongPressGesture(minimumDuration: 1, perform: {}) { state in
-				isLongPressing = state
-			}
-			.onChange(of: isLongPressing) { _, newValue in
-				if newValue {
-					didLongPress = true
-					startTimer()
-				} else {
-					stopTimer()
-				}
-			}
+			.simultaneousGesture(
+				LongPressGesture(minimumDuration: 0.5)
+					.onEnded { _ in
+						// Start repeating when long pressed
+						startTimer()
+					}
+			)
+			.gesture(
+				DragGesture(minimumDistance: 0)
+					.onEnded { _ in
+						// Stop when finger lifts
+						stopTimer()
+					}
+			)
 			.onDisappear {
 				stopTimer()
 			}
