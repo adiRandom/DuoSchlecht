@@ -6,7 +6,7 @@
 //
 import SwiftUI
 
-let CORRECT_DELAY = 1.5 // s
+let CORRECT_DELAY = 0.75 // s
 
 @Observable class LexemTestingCoordinator {
 	var highlightAnswers: Bool = false

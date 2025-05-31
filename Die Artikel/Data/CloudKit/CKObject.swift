@@ -24,6 +24,10 @@ extension CKObject{
 	func deleteFromCloudKit() async throws{
 		try await CloudKitManager.deleteFromCloudKit(self)
 	}
+    
+    func updateCloudKit() async throws{
+        try await CloudKitManager.updateCloudKit(self)
+    }
 
 	static func fetchAllFromCloudKit() async -> [Self]{
 		return (try? await CloudKitManager.fetchAllFromCloudKit(recordType: getRecordType(), type: self)) ?? ([] as [Self])

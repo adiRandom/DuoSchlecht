@@ -22,6 +22,13 @@ extension CKEntity {
 			try? await self.deleteFromCloudKit()
 		}
 	}
+    
+    func update(modelContext: ModelContext) async throws {
+        try modelContext.save()
+        Task {
+            try? await self.updateCloudKit()
+        }
+    }
 
 	func insert(modelContext: ModelContext, autoSave: Bool = true) throws {
 		try self.insertEntity(modelContext: modelContext, autoSave: autoSave)

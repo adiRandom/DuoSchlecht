@@ -28,16 +28,6 @@ extension Lexem: Entity {
 		}
 	}
 	
-//	private static func getLexemesForWords(words: [String], modelContext: ModelContext) -> [Lexem] {
-//		let lowercasedWords = words.map { word in word.lowercased() }
-//		let fetchDescriptor = FetchDescriptor<Lexem>(predicate: #Predicate { lexem in
-//			lowercasedWords.contains { word in
-//				word.caseInsensitiveCompare(lexem.word) == ComparisonResult.orderedSame
-//			}
-//		})
-//		return (try? modelContext.fetch(fetchDescriptor)) ?? []
-//	}
-	
 	private static func loadImageUrls(lexemes: [Lexem]) {
 		Task {
 			let modelContext = DatabaseManager.getModelContext()

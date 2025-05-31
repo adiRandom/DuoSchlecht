@@ -58,9 +58,10 @@ public final class Lexem: Equatable, Identifiable, Alphabetizable {
 	}
 
 	func getImage() async -> UnsplashImage? {
+        let modelContext = DatabaseManager.getModelContext()
 		if image == nil {
 			image = await UnsplashService.shared?.getImage(lexem: self)
-			try? DatabaseManager.getModelContext().save()
+			try? await update(modelContext: modelContext)
 		}
 
 		print("\(word) - \(image?.url)")

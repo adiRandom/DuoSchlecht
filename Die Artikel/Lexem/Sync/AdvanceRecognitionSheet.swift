@@ -46,7 +46,6 @@ struct AdvanceRecognitionSheet: View {
 				onContinue(false)
 			}
 			
-			
 			Spacer()
 		}
 		.presentationDetents([.height(440)])
