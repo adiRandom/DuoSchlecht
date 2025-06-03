@@ -290,6 +290,50 @@
             endingLineNumber = "85"
             landmarkName = "getLexemes(media:onRequestAdvanceDetection:displayLoading:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "351DC481-4AB3-4F35-8282-2C86B8A5DA49 - 878abbfe05d6c53e"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(11) suspend resume partial function for Die_Artikel.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem, onRequestAdvanceDetection: () async -&gt; Swift.Bool, displayLoading: @Swift.MainActor (Combine.CurrentValueSubject&lt;Swift.Float, Swift.Never&gt;) -&gt; ()) async throws -&gt; Swift.Optional&lt;Swift.Array&lt;Die_Artikel.Lexem&gt;&gt;"
+                  moduleName = "Die Artikel.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/adi_random/XcodeProjects/DuoSchlecht/Die%20Artikel/Lexem/Sync/SyncService.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "85"
+                  endingLineNumber = "85">
+               </Location>
+               <Location
+                  uuid = "351DC481-4AB3-4F35-8282-2C86B8A5DA49 - 9a5139d0b2c2633d"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(12) suspend resume partial function for Die_Artikel.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem, onRequestAdvanceDetection: () async -&gt; Swift.Bool, displayLoading: @Swift.MainActor (Combine.CurrentValueSubject&lt;Swift.Float, Swift.Never&gt;) -&gt; ()) async throws -&gt; Swift.Optional&lt;Swift.Array&lt;Die_Artikel.Lexem&gt;&gt;"
+                  moduleName = "Die Artikel.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/adi_random/XcodeProjects/DuoSchlecht/Die%20Artikel/Lexem/Sync/SyncService.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "85"
+                  endingLineNumber = "85">
+               </Location>
+               <Location
+                  uuid = "351DC481-4AB3-4F35-8282-2C86B8A5DA49 - 128a2e7ac14e3727"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(18) suspend resume partial function for Die_Artikel.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem, onRequestAdvanceDetection: () async -&gt; Swift.Bool, displayLoading: @Swift.MainActor (Combine.CurrentValueSubject&lt;Swift.Float, Swift.Never&gt;) -&gt; ()) async throws -&gt; Swift.Optional&lt;Swift.Array&lt;Die_Artikel.Lexem&gt;&gt;"
+                  moduleName = "Die Artikel.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/adi_random/XcodeProjects/DuoSchlecht/Die%20Artikel/Lexem/Sync/SyncService.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "85"
+                  endingLineNumber = "85">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -306,6 +350,36 @@
             endingLineNumber = "87"
             landmarkName = "getLexemes(media:onRequestAdvanceDetection:displayLoading:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "93711B9C-5554-4521-8854-144DF6DF4E7A - 878abbfe05d6c49b"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(11) suspend resume partial function for Die_Artikel.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem, onRequestAdvanceDetection: () async -&gt; Swift.Bool, displayLoading: @Swift.MainActor (Combine.CurrentValueSubject&lt;Swift.Float, Swift.Never&gt;) -&gt; ()) async throws -&gt; Swift.Optional&lt;Swift.Array&lt;Die_Artikel.Lexem&gt;&gt;"
+                  moduleName = "Die Artikel.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/adi_random/XcodeProjects/DuoSchlecht/Die%20Artikel/Lexem/Sync/SyncService.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "88"
+                  endingLineNumber = "88">
+               </Location>
+               <Location
+                  uuid = "93711B9C-5554-4521-8854-144DF6DF4E7A - 128a2e7ac14e3682"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(18) suspend resume partial function for Die_Artikel.SyncService.getLexemes(media: _PhotosUI_SwiftUI.PhotosPickerItem, onRequestAdvanceDetection: () async -&gt; Swift.Bool, displayLoading: @Swift.MainActor (Combine.CurrentValueSubject&lt;Swift.Float, Swift.Never&gt;) -&gt; ()) async throws -&gt; Swift.Optional&lt;Swift.Array&lt;Die_Artikel.Lexem&gt;&gt;"
+                  moduleName = "Die Artikel.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/adi_random/XcodeProjects/DuoSchlecht/Die%20Artikel/Lexem/Sync/SyncService.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "88"
+                  endingLineNumber = "88">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy

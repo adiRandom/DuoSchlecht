@@ -64,8 +64,6 @@ public final class Lexem: Equatable, Identifiable, Alphabetizable {
 			try? await update(modelContext: modelContext)
 		}
 
-		print("\(word) - \(image?.url)")
-
 		return image
 	}
 }

@@ -53,6 +53,9 @@ class ImageAnalyzer {
 						for element in line.elements {
 							// Filter for German words
 							let word = element.text.trimmingCharacters(in: .punctuationCharacters)
+                            
+                            // Noun formatting
+                            let formatedWord = word.lowercased().capitalized
 							if
 								word.count > 1
 							{
