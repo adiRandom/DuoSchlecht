@@ -48,6 +48,7 @@ struct AdvanceRecognitionSheet: View {
 			
 			Spacer()
 		}
+        .presentationBackground(.sheetBackground)
 		.presentationDetents([.height(440)])
 	}
 }

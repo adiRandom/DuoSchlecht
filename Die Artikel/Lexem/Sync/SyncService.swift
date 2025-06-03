@@ -74,6 +74,7 @@ struct SyncService {
     ) async throws -> [Lexem]? {
         if isVideo(media: media){
             let shouldUseAdvanceDetection = await onRequestAdvanceDetection()
+            
             if let url = try? await media.loadTransferable(type: Movie.self) {
                 await displayLoading(videoProgress)
                 return try? await getLexemesFromVideo(videoUrl: url.url, useAdvanceDetection: shouldUseAdvanceDetection)
