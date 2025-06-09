@@ -22,7 +22,6 @@ struct GameScreen: View {
 	@State var points: Points
 	@State var elapsedTime: Int = 0
 	@State var timeAttackTimer: TimeAttackTimer? = nil
-
 	@State var image: UnsplashImage? = nil
 
 	@State var lexemTester: LexemTestingCoordinator = .init()
@@ -99,8 +98,7 @@ struct GameScreen: View {
 			if gameLexemes.finished.not() {
 				GameScreenUi(
 					showCloseAlert: $showCloseAlert,
-					shouldHighlightButtons: $lexemTester.highlightAnswers,
-					showContinueButton: lexemTester.showContinueButton,
+                    showContinueButton: lexemTester.showContinueButton,
 					timer: timeAttackTimer,
 					points: points,
 					gameLexemes: gameLexemes,
@@ -108,7 +106,8 @@ struct GameScreen: View {
 					onAnswer: onAnswer,
 					onFinish: onFinish,
 					onContinue: onContinue,
-					image: image
+					image: image,
+                    selectedGender: lexemTester.selectedGender
 				)
 			}
 
@@ -141,8 +140,6 @@ struct GameScreen: View {
 struct GameScreenUi: View {
 	@Environment(\.dismiss) var dismiss
 	@Binding var showCloseAlert: Bool
-	@Binding var shouldHighlightButtons: Bool
-
 	@State var displayTranslationAlert: Bool = false
 
 	let showContinueButton: Bool
@@ -154,6 +151,7 @@ struct GameScreenUi: View {
 	let onFinish: () -> Void
 	let onContinue: () -> Void
 	let image: UnsplashImage?
+    let selectedGender: Gender?
 
 	var body: some View {
 		return VStack(alignment: .leading) {
@@ -192,7 +190,7 @@ struct GameScreenUi: View {
 					Spacer()
 					GenderButtonBar(
 						correctAnswer: gameLexemes.rightAnswer,
-						shouldHighlightButtons: shouldHighlightButtons
+                        selectedGender: selectedGender
 					) { gender in
 						onAnswer(gender)
 					}
