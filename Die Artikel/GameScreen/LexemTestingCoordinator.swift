@@ -6,32 +6,32 @@
 //
 import SwiftUI
 
-let CORRECT_DELAY = 0.5 // s
+let CORRECT_DELAY = 0.75 // s
 
 @Observable class LexemTestingCoordinator {
-    var selectedGender: Gender?
+	var highlightAnswers: Bool = false
 	var showContinueButton: Bool = false
 
 	func onAnswer(answer: Gender, lexemes: GameLexemes, points: Points) {
 		let isCorrectAnswer = answer == lexemes.rightAnswer
 		if isCorrectAnswer {
 			points.awardPoints()
-            animateHighlightAndAdvance(answer: answer, lexemes: lexemes)
+			animateHighlightAndAdvance(lexemes)
 		} else{
-            selectedGender = answer
+			highlightAnswers = true
 			showContinueButton = true
 		}
 	}
 	
 	func reset(){
-        selectedGender = nil
+		highlightAnswers = false
 		showContinueButton = false
 	}
 
-    private func animateHighlightAndAdvance(answer: Gender, lexemes: GameLexemes) {
-        self.selectedGender = answer
+	private func animateHighlightAndAdvance(_ lexemes: GameLexemes) {
+		highlightAnswers = true
 		DispatchQueue.main.asyncAfter(deadline: .now() + CORRECT_DELAY) {
-			self.selectedGender = nil
+			self.highlightAnswers = false
 			lexemes.advance()
 		}
 	}
