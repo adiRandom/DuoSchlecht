@@ -12,31 +12,34 @@ private let TIME_INCREMENT: Int = 30 // s
 private struct PresentBottomSheetConfig {
 	let isPresented: Binding<Bool>
 	let value: Binding<Int>
-	let valueFormated: String
+	let valueFormater: (Int)->String
 	let increment: Int
 	let navController: NavController
 	let title: String
 	let destination: any NavPath
+    let suggestions: [Int]?
 	let onStart: (() -> Void)?
 
 	init(
 		isPresented: Binding<Bool>,
 		value: Binding<Int>,
-		valueFormated: String,
+		valueFormater: @escaping (Int)->String,
 		increment: Int,
 		navController: NavController,
 		title: String,
 		destination: any NavPath,
+        suggestions: [Int]? = nil,
 		onStart: (() -> Void)? = nil
 	) {
 		self.isPresented = isPresented
 		self.value = value
-		self.valueFormated = valueFormated
+		self.valueFormater = valueFormater
 		self.increment = increment
 		self.navController = navController
 		self.title = title
 		self.destination = destination
 		self.onStart = onStart
+        self.suggestions = suggestions
 	}
 }
 
@@ -50,6 +53,27 @@ extension View {
 					.multilineTextAlignment(.center)
 					.fixedSize(horizontal: false, vertical: true)
 					.font(.system(size: 18.0, weight: .semibold))
+                
+                if let suggestions = config.suggestions {
+                    VStack(alignment: .center){
+                        Text("Suggested")
+                            .padding([.bottom], 4.0)
+                            .foregroundStyle(.accent)
+                            .font(.system(size:14))
+                        HStack{
+                            Spacer()
+                            ForEach(suggestions, id: \.description){suggestion in
+                                Chip(text:  config.valueFormater(suggestion)){
+                                    config.value.wrappedValue = suggestion
+                                }.padding([.trailing], 4)
+                            }
+                            Spacer()
+                        }
+                    }
+                    .padding([.leading, .trailing], 16)
+                    .padding([.bottom], 18.0)
+                }
+                
 				HStack(alignment: .center, spacing: 12.0) {
 					LongPressButton(action: {
 						if config.value.wrappedValue >= config.increment {
@@ -60,7 +84,7 @@ extension View {
 							.resizable()
 							.frame(width: 28.0, height: 28.0)
 					}
-					Text("\(config.valueFormated)")
+                    Text(config.valueFormater(config.value.wrappedValue))
 						.padding([.top, .bottom], 8.0)
 						.padding([.leading, .trailing], 20.0)
 						.font(.system(size: 24.0, weight: .medium))
@@ -76,14 +100,14 @@ extension View {
 							.frame(width: 28.0, height: 28.0)
 					}
 				}
-				.padding([.bottom], 12.0)
+				.padding([.bottom], 16.0)
 				PrimaryButton("Start") {
 					config.isPresented.wrappedValue = false
 					config.onStart?()
 					config.navController.navigateTo(data: config.destination)
 				}.disabled(config.value.wrappedValue == 0)
 			}
-			.presentationDetents([.height(250.0)])
+			.presentationDetents([.height(300.0)])
 			.presentationCornerRadius(10.0)
 			.presentationDragIndicator(.visible)
 		}
@@ -98,13 +122,14 @@ extension View {
 		let config = PresentBottomSheetConfig(
 			isPresented: isPresented,
 			value: words,
-			valueFormated: "\(words.wrappedValue)",
+            valueFormater: {value in "\(value)"},
 			increment: WORDS_INCREMENT,
 			navController: navController,
 			title: "How many words\n do you want to practice?",
 			destination: NavPaths.QuickGame(
 				wordCount: words.wrappedValue, knownWordsOnly: knownWordsOnly
 			),
+            suggestions: [10, 15, 25, 35],
 			onStart: { UserDefaultsWrapper.words = words.wrappedValue }
 		)
 
@@ -117,18 +142,23 @@ extension View {
 		navController: NavController,
 		knownWordsOnly: Bool
 	) -> some View {
-		let seconds = time.wrappedValue % 60
-		let minutes = time.wrappedValue / 60
+        let valueForamter: (Int)->String = { value in
+            let seconds = value % 60
+            let minutes = value / 60
+            return "\(minutes):\(seconds)"
+        }
+	
 
 		let config = PresentBottomSheetConfig(
 			isPresented: isPresented, value: time,
-			valueFormated: "\(minutes):\(seconds)",
+			valueFormater: valueForamter,
 			increment: WORDS_INCREMENT,
 			navController: navController,
 			title: "For how long\n do you want to practice?",
 			destination: NavPaths.TimeAttack(
 				time: time.wrappedValue, knownWordsOnly: knownWordsOnly
 			),
+            suggestions: [45, 60, 120, 210],
 			onStart: { UserDefaultsWrapper.lastTime = time.wrappedValue }
 		)
 
