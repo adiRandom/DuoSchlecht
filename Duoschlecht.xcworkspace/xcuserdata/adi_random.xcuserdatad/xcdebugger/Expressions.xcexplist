@@ -39,7 +39,13 @@
                value = "draftCount">
             </PersistentString>
             <PersistentString
+               value = "self.modelContext">
+            </PersistentString>
+            <PersistentString
                value = "mistakeRating">
+            </PersistentString>
+            <PersistentString
+               value = "self">
             </PersistentString>
          </PersistentStrings>
       </ContextState>

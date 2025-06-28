@@ -18,36 +18,6 @@
             endingLineNumber = "138"
             landmarkName = "randomLexem()"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "B5345DE3-EBEB-48F3-936E-30C41533F095 - 118e6cc00fc61aa0"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Swift.Array&lt;&#x3c4;_0_0 where &#x3c4;_0_0: Die_Artikel.Lexem&gt;.randomLexem() -&gt; Swift.Optional&lt;&#x3c4;_0_0&gt;"
-                  moduleName = "Die Artikel.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/XcodeProjects/DuoSchlecht/Die%20Artikel/GameScreen/GameLexemes.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "138"
-                  endingLineNumber = "138">
-               </Location>
-               <Location
-                  uuid = "B5345DE3-EBEB-48F3-936E-30C41533F095 - 2e5327cbed023355"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #2 (Swift.Double, Swift.Double) -&gt; Swift.Double in Swift.Array&lt;&#x3c4;_0_0 where &#x3c4;_0_0: Die_Artikel.Lexem&gt;.randomLexem() -&gt; Swift.Optional&lt;&#x3c4;_0_0&gt;"
-                  moduleName = "Die Artikel.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/adi_random/XcodeProjects/DuoSchlecht/Die%20Artikel/GameScreen/GameLexemes.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "138"
-                  endingLineNumber = "138">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -60,8 +30,8 @@
             filePath = "Die Artikel/Data/CKEntity.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "28"
-            endingLineNumber = "28"
+            startingLineNumber = "29"
+            endingLineNumber = "29"
             landmarkName = "update(modelContext:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -76,8 +46,8 @@
             filePath = "Die Artikel/Data/CKEntity.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "30"
-            endingLineNumber = "30"
+            startingLineNumber = "31"
+            endingLineNumber = "31"
             landmarkName = "update(modelContext:)"
             landmarkType = "7">
          </BreakpointContent>
