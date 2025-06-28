@@ -37,6 +37,7 @@ struct GenderButton: View {
 	}
 
 	@State private var isHighlighted = false
+    @State private var triggerHapticFeedback: Bool = false
 
 	var backgroundPressedColor: Color {
 		isWrongAnswer ? WRONG_COLOR : CORECT_COLOR
@@ -50,7 +51,8 @@ struct GenderButton: View {
 		if isClickable.not() {
 			return
 		}
-
+        
+        triggerHapticFeedback.toggle()
 		action()
 	}
 
@@ -83,6 +85,7 @@ struct GenderButton: View {
 				isHighlighted.toggle()
 			}
 		}
+        .sensoryFeedback(isWrongAnswer ? .error : .success, trigger: triggerHapticFeedback)
 	}
 }
 
