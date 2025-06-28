@@ -154,9 +154,9 @@ struct GameScreenUi: View {
     let onFinish: () -> Void
     let onContinue: () -> Void
     let image: UnsplashImage?
-    
-    var backgroundColor : Color {
-        if showContinueButton{
+
+    var backgroundColor: Color {
+        if showContinueButton {
             return .errorBackground
         } else if shouldHighlightButtons {
             return .correctBackground
@@ -164,9 +164,9 @@ struct GameScreenUi: View {
             return .backgroundAccent
         }
     }
-    
-    var pulseColor : Color {
-        if showContinueButton{
+
+    var pulseColor: Color {
+        if showContinueButton {
             return .errorPulse
         } else if shouldHighlightButtons {
             return .correctPulse
@@ -174,6 +174,12 @@ struct GameScreenUi: View {
             return .accent
         }
     }
+
+    var showCorrectArticle: Bool {
+        return shouldHighlightButtons
+    }
+    
+    
 
     var body: some View {
         return ZStack {
@@ -200,11 +206,19 @@ struct GameScreenUi: View {
                             UnsplashCredits(unsplashImage: image)
                                 .padding([.bottom], 4.0)
                         }
+                        HStack {
+                            Text(
+                                showCorrectArticle ? gameLexemes.rightAnswer.article : "..."
+                            )
+                            .font(.system(size: 20, weight: Font.Weight.bold))
+                            .foregroundStyle(.accent)
+                            
 
-                        Text(
-                            currentLexem.word
-                        )
-                        .font(.system(size: 20, weight: Font.Weight.semibold))
+                            Text(
+                                currentLexem.word
+                            )
+                            .font(.system(size: 20, weight: Font.Weight.semibold))
+                        }
                         .padding(.bottom)
 
                         TranslationLabel {
