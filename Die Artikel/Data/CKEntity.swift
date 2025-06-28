@@ -24,7 +24,8 @@ extension CKEntity {
 	}
     
     func update(modelContext: ModelContext) async throws {
-        try modelContext.save()
+        print("hello world")
+        try? self.modelContext?.save()
         Task {
             try? await self.updateCloudKit()
         }
@@ -41,7 +42,7 @@ extension CKEntity {
 	static func getAllDescriptor() -> FetchDescriptor<Self> {
 		Task{
 			let modelContext = DatabaseManager.getModelContext()
-			let entities = await self.getAllEntities(modelContext: modelContext)
+			let entities = self.getAllEntities(modelContext: modelContext)
 			if entities.isEmpty {
 				let remoteEntities = await self.fetchAllFromCloudKit()
 				try? remoteEntities.saveEntities(modelContext: modelContext)
@@ -52,7 +53,7 @@ extension CKEntity {
 	}
 	
 	static func getAll(modelContext: ModelContext) async -> [Self] {
-		let entities = await self.getAllEntities(modelContext: modelContext)
+		let entities = self.getAllEntities(modelContext: modelContext)
 		if entities.isEmpty {
 			let remoteEntities = await self.fetchAllFromCloudKit()
 			try? remoteEntities.saveEntities(modelContext: modelContext)

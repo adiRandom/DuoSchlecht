@@ -84,15 +84,24 @@ private let maxWordsTested = 1_000_000
 		}
 
 		while i < count {
-			let randomLexem = lexemes.randomElement()!
+			let randomLexem = lexemes.randomLexem()!
 			if picked.isEmpty || picked[i - 1] != randomLexem {
 				picked.append(randomLexem)
+                randomLexem.draftCount = randomLexem.draftCount + 1
 				i += 1
 			}
 		}
 
+        Task{
+            let modelContext = DatabaseManager.getModelContext()
+            await picked.asyncForEach{lexem in
+                try? await lexem.update(modelContext: modelContext)
+            }
+        }
+        
 		return picked
 	}
+    
 
 	func advance() {
 		currentLexemIndex += 1
@@ -116,4 +125,28 @@ private let maxWordsTested = 1_000_000
 			}
 		}
 	}
+}
+
+
+extension Array where Element: Lexem{
+    
+   func randomLexem() -> Element? {
+       let weights = map{lexem in
+           pow(lexem.mistakeRating, 2) / Double(lexem.draftCount + 1)
+       }
+       
+       let totalWeight = weights.reduce(0){sum, w in sum + w}
+       
+       let r = Double.random(in: 0...totalWeight)
+       var cumulative = 0.0;
+
+       for (index, weight) in weights.enumerated() {
+         cumulative += weight
+           if (r < cumulative) {
+               return self[index]
+         }
+       }
+       
+       return nil
+    }
 }

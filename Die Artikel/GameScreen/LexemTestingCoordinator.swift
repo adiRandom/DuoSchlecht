@@ -14,13 +14,23 @@ let CORRECT_DELAY = 0.75 // s
 
 	func onAnswer(answer: Gender, lexemes: GameLexemes, points: Points) {
 		let isCorrectAnswer = answer == lexemes.rightAnswer
+        let testedLexem = lexemes.currentLexem
 		if isCorrectAnswer {
 			points.awardPoints()
 			animateHighlightAndAdvance(lexemes)
+            
+            testedLexem?.decrementMistakeRating()
 		} else{
 			highlightAnswers = true
 			showContinueButton = true
+            
+            testedLexem?.incrementMistakeRating()
 		}
+        
+        Task{
+            try? await testedLexem?.update(modelContext: DatabaseManager.getModelContext())
+        }
+
 	}
 	
 	func reset(){

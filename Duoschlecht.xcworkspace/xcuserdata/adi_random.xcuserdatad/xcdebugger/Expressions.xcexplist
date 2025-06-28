@@ -9,10 +9,10 @@
                value = "result.recordID.recordName">
             </PersistentString>
             <PersistentString
-               value = "record[&quot;word&quot;]">
+               value = "record[&quot;translations&quot;]">
             </PersistentString>
             <PersistentString
-               value = "record[&quot;translations&quot;]">
+               value = "record[&quot;word&quot;]">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -29,6 +29,17 @@
          <PersistentStrings>
             <PersistentString
                value = "LexemDictionary.shared">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "CKEntity.update(modelContext:):CKEntity.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "draftCount">
+            </PersistentString>
+            <PersistentString
+               value = "mistakeRating">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -76,18 +87,18 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
-         contextName = "static Lexem.getLexemesToSave(words:existingLexemes:nouns:):LexemQuery.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "nouns[&quot;bibliothek&quot;]">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
          contextName = "closure #1 in closure #1 in GameScreen.loadImage(lexem:index:):GameScreen.swift">
          <PersistentStrings>
             <PersistentString
                value = "index">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "static Lexem.getLexemesToSave(words:existingLexemes:nouns:):LexemQuery.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "nouns[&quot;bibliothek&quot;]">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -101,13 +112,24 @@
          contextName = "closure #1 in KnownWordsList.body.getter:KnownWords.swift">
          <PersistentStrings>
             <PersistentString
-               value = "lexemes[0].word">
+               value = "lexemes[1].word">
             </PersistentString>
             <PersistentString
                value = "lexemes[0] == lexemes[1]">
             </PersistentString>
             <PersistentString
-               value = "lexemes[1].word">
+               value = "lexemes[0].word">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "Array&lt;Die_Artikel.Lexem&gt;.randomLexem():GameLexemes.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "">
+            </PersistentString>
+            <PersistentString
+               value = "(self.first { $0.word == &quot;Spiel&quot;})?.mistakeRating">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
