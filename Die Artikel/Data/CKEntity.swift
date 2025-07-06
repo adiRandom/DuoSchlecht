@@ -24,7 +24,7 @@ extension CKEntity {
 	}
     
     
-    func update(modelContext: ModelContext) async throws {
+    func update(modelContext: ModelContext) throws {
         print("Hello world")
         try? self.modelContext?.save()
         Task {
