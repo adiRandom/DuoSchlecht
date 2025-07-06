@@ -34,6 +34,7 @@ struct EndGameScreen: View {
 
 	var body: some View {
 		ZStack {
+            GlowingBackground(baseColor: .backgroundAccent, pulseColor: .accent)
 			VStack(alignment: .center) {
 				Spacer()
 				Text(title)
