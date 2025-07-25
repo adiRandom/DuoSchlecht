@@ -42,6 +42,7 @@ struct NavStack: View {
                 LoadingOverlay(progress: loadingController.progress)
             }
         }
+        .accentColor(.accent)
         .ignoresSafeArea(.container)
         .padding(0)
         .animation(.snappy, value: loadingController.isLoading)

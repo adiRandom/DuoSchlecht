@@ -80,10 +80,6 @@ struct MainScreen: View {
         }
     }
 
-    private var grayscaleAmount: Double {
-        return knownLexemes.count == 0 && knownWordsOnly ? 1 : 0
-    }
-
     private var canEnterGame: Bool {
         return knownLexemes.count > 0 || knownWordsOnly.not()
     }
@@ -110,13 +106,13 @@ struct MainScreen: View {
                         Image(GAME_MODE_IMAGES[gameMode]!)
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 128, height: 128)
+                            .frame(width: 192, height: 192)
                         Spacer()
                     }
                 }
-                .padding([.leading, .trailing], 32.0)
+                .padding([.leading, .trailing], 16)
             }
-            .onCarousel { ctx in displaiedGameMode = GameMode.list()[ctx.index] }
+            .onCarousel { ctx in withAnimation(.smooth) { displaiedGameMode = GameMode.list()[ctx.index] }}
 
             Spacer()
 
@@ -129,19 +125,21 @@ struct MainScreen: View {
                     hint: knownWordsOnly ? "Known Words" : "All Words",
                     isSelected: $knownWordsOnly
                 )
-                PrimaryButton("Start Game", width: 160) {
+                PrimaryButton("Start Game", width: 142) {
                     withAnimation {
                         selectedGameMode = displaiedGameMode
                     }
-                }
+                }.disabled(canEnterGame.not())
                 VStack {}
                     .frame(width: 112)
             }
             .padding(.bottom, 4)
 
-            Button(action: {}) {
+            Button(action: {
+                navController.navigateTo(data: NavPaths.KnownWords())
+            }) {
                 Label("My Words", systemImage: "character.book.closed")
-                    .frame(minWidth: 142, minHeight: 32)
+                    .frame(minWidth: 128, minHeight: 32)
             }
             .foregroundStyle(.white)
             .background(.errorAccent)

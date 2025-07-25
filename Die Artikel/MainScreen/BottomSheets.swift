@@ -80,9 +80,10 @@ extension View {
 							config.value.wrappedValue -= config.increment
 						}
 					}) {
-						Image(systemName: "minus.circle")
-							.resizable()
-							.frame(width: 28.0, height: 28.0)
+                        Label("", systemImage: "minus.circle")
+                            .font(.system(size: 28))
+                            .foregroundStyle(.accent)
+                            
 					}
                     Text(config.valueFormater(config.value.wrappedValue))
 						.padding([.top, .bottom], 8.0)
@@ -95,9 +96,9 @@ extension View {
 					LongPressButton(action: {
 						config.value.wrappedValue += config.increment
 					}) {
-						Image(systemName: "plus.circle")
-							.resizable()
-							.frame(width: 28.0, height: 28.0)
+                        Label("", systemImage: "plus.circle")
+                            .font(.system(size: 28))
+                            .foregroundStyle(.accent)	
 					}
 				}
 				.padding([.bottom], 16.0)

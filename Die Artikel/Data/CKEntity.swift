@@ -25,7 +25,6 @@ extension CKEntity {
     
     
     func update(modelContext: ModelContext) throws {
-        print("Hello world")
         try? self.modelContext?.save()
         Task {
             try? await self.updateCloudKit()
