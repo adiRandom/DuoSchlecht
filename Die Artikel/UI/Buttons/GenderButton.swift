@@ -31,7 +31,7 @@ struct GenderButton: View {
 		self.gender = gender
 		self.action = action
 		self.isWrongAnswer = wrongAnswer
-		self.borderColor = .blue
+		self.borderColor = .accent
 		self.hightlight = highlight
 		self.isClickable = isClickable
 	}

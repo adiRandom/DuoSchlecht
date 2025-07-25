@@ -127,7 +127,11 @@ struct MainScreen: View {
                 )
                 PrimaryButton("Start Game", width: 142) {
                     withAnimation {
-                        selectedGameMode = displaiedGameMode
+                        if displaiedGameMode == .Infinite {
+                            navController.navigateTo(data: NavPaths.Infinite(knownWordsOnly: knownWordsOnly))
+                        } else {
+                            selectedGameMode = displaiedGameMode
+                        }
                     }
                 }.disabled(canEnterGame.not())
                 VStack {}

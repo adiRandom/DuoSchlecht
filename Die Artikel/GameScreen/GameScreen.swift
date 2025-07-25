@@ -313,7 +313,7 @@ private extension View {
                     onXBtnPress(showCloseAlert: showCloseAlert, gameMode: gameMode, onFinishGame: onFinishGame)
                 }) {
                     Image(systemName: "xmark")
-                        .foregroundColor(.blue)
+                        .foregroundColor(.accent)
                 }
             }
         }
