@@ -8,50 +8,6 @@
 import SwiftData
 import SwiftUI
 
-let GAME_MODE_IMAGES: [GameMode: ImageResource] = [
-	.Quick: .translate,
-	.Infinite: .infinite,
-	.TimeAttack: .timer
-]
-
-let GAME_MODE_TITLE: [GameMode: String] = [
-	.Quick: "Quick Game",
-	.Infinite: "Infinite",
-	.TimeAttack: "Time Attack"
-]
-
-let GAME_MODE_GRADIENT: [GameMode: LinearGradient] = [
-	.Quick: LinearGradient(
-		gradient: Gradient(
-			colors: [
-				Color(hex: 0xFFC20A),
-				Color(hex: 0x721616)
-			]
-		),
-		startPoint: .topLeading,
-		endPoint: .bottomTrailing
-	),
-	.TimeAttack: LinearGradient(
-		gradient: Gradient(
-			colors: [
-				Color(hex: 0xA5FFFF),
-				Color(hex: 0xF0C839)
-			]
-		),
-		startPoint: .topLeading,
-		endPoint: .bottomTrailing
-	),
-	.Infinite: LinearGradient(
-		gradient: Gradient(
-			colors: [
-				Color(hex: 0x4BEE5B),
-				Color(hex: 0x4A61AC)
-			]
-		),
-		startPoint: .topLeading,
-		endPoint: .bottomTrailing
-	)
-]
 
 let GAME_MODE_COLOR: [GameMode: Color] = [
 	.Quick: Color(hex: 0xFFB933),

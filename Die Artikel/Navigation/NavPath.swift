@@ -26,4 +26,6 @@ enum NavPaths {
 	struct EndGame: NavPath {
 		let points: Points
 	}
+    
+    struct KnownWords: NavPath{}
 }

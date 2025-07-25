@@ -1,5 +1,5 @@
 {
-  "originHash" : "0819a2b8624822f4a829ff9de46cf68c9be0625a1edb4d635b912d94e30cc2b5",
+  "originHash" : "e3188bd92d44d707a1cf22844d119cfb33367bcf23120abdc0ca5ba3cbc55da6",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -125,6 +125,15 @@
       "state" : {
         "revision" : "540318ecedd63d883069ae7f1ed811a2df00b6ac",
         "version" : "2.4.0"
+      }
+    },
+    {
+      "identity" : "shuffleit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/dscyrescotti/ShuffleIt.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "e0e70737c1f32f72aec305036484b737ef9d0467"
       }
     },
     {

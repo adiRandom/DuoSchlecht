@@ -8,7 +8,14 @@
 enum GameMode: String, Codable {
 	case Quick
 	case TimeAttack
-	case Infinite
+    case Infinite
+}
+
+
+extension GameMode {
+    static func list() -> [GameMode] {
+        [.Quick, .TimeAttack, .Infinite]
+    }
 }
 
 let TIME_ATTACK_TIME_DEFAULT = 60 // 60s

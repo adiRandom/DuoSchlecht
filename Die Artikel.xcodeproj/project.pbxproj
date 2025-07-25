@@ -8,6 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		0A0FC6C12D7B4B5100511BA1 /* libNetworking.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A0FC6B52D7B4B0D00511BA1 /* libNetworking.a */; };
+		0A2C0C4F2E2A79C2007BBD6F /* CarouselStack in Frameworks */ = {isa = PBXBuildFile; productRef = 0A2C0C4E2E2A79C2007BBD6F /* CarouselStack */; };
+		0A2C0C512E2A79C2007BBD6F /* ShuffleDeck in Frameworks */ = {isa = PBXBuildFile; productRef = 0A2C0C502E2A79C2007BBD6F /* ShuffleDeck */; };
+		0A2C0C532E2A79C2007BBD6F /* ShuffleIt in Frameworks */ = {isa = PBXBuildFile; productRef = 0A2C0C522E2A79C2007BBD6F /* ShuffleIt */; };
+		0A2C0C552E2A79C2007BBD6F /* ShuffleStack in Frameworks */ = {isa = PBXBuildFile; productRef = 0A2C0C542E2A79C2007BBD6F /* ShuffleStack */; };
 		0A39BD682D842D3900045BE8 /* DotLottie in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD672D842D3900045BE8 /* DotLottie */; };
 		0A39BD7F2D85AF1D00045BE8 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD7E2D85AF1D00045BE8 /* Kingfisher */; };
 		0A39BD8D2D9ED94C00045BE8 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 0A39BD8C2D9ED94C00045BE8 /* FirebaseAnalytics */; };
@@ -93,6 +97,7 @@
 		0A0FC8172D7D7D1800511BA1 /* Exceptions for "Die Artikel" folder in "Die Artikel" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				"Die-Artikel-Info.plist",
 				Info.plist,
 			);
 			target = 0A1511B92D3D2D1200D51682 /* Die Artikel */;
@@ -137,12 +142,16 @@
 				0A39BD992D9ED94C00045BE8 /* FirebasePerformance in Frameworks */,
 				0A39BD682D842D3900045BE8 /* DotLottie in Frameworks */,
 				0A39BD8D2D9ED94C00045BE8 /* FirebaseAnalytics in Frameworks */,
+				0A2C0C4F2E2A79C2007BBD6F /* CarouselStack in Frameworks */,
 				0A39BD8F2D9ED94C00045BE8 /* FirebaseAnalyticsOnDeviceConversion in Frameworks */,
 				0A39BD7F2D85AF1D00045BE8 /* Kingfisher in Frameworks */,
+				0A2C0C552E2A79C2007BBD6F /* ShuffleStack in Frameworks */,
 				0A39BD952D9ED94C00045BE8 /* FirebaseCrashlytics in Frameworks */,
 				0A39BD932D9ED94C00045BE8 /* FirebaseCore in Frameworks */,
 				0A39BD912D9ED94C00045BE8 /* FirebaseAnalyticsWithoutAdIdSupport in Frameworks */,
+				0A2C0C532E2A79C2007BBD6F /* ShuffleIt in Frameworks */,
 				BF2A2BBECEE201023213AA0D /* Pods_Die_Artikel.framework in Frameworks */,
+				0A2C0C512E2A79C2007BBD6F /* ShuffleDeck in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -302,6 +311,7 @@
 				0A39BD662D842D3900045BE8 /* XCRemoteSwiftPackageReference "dotlottie-ios" */,
 				0A39BD7D2D85AF1D00045BE8 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				0A39BD8B2D9ED94C00045BE8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				0A2C0C4D2E2A79C2007BBD6F /* XCRemoteSwiftPackageReference "ShuffleIt" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 0A1511BB2D3D2D1200D51682 /* Products */;
@@ -613,6 +623,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Die-Artikel-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Die Artikel";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -647,6 +658,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Die-Artikel-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Die Artikel";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -735,6 +747,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		0A2C0C4D2E2A79C2007BBD6F /* XCRemoteSwiftPackageReference "ShuffleIt" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dscyrescotti/ShuffleIt.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
 		0A39BD662D842D3900045BE8 /* XCRemoteSwiftPackageReference "dotlottie-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/LottieFiles/dotlottie-ios";
@@ -762,6 +782,26 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		0A2C0C4E2E2A79C2007BBD6F /* CarouselStack */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A2C0C4D2E2A79C2007BBD6F /* XCRemoteSwiftPackageReference "ShuffleIt" */;
+			productName = CarouselStack;
+		};
+		0A2C0C502E2A79C2007BBD6F /* ShuffleDeck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A2C0C4D2E2A79C2007BBD6F /* XCRemoteSwiftPackageReference "ShuffleIt" */;
+			productName = ShuffleDeck;
+		};
+		0A2C0C522E2A79C2007BBD6F /* ShuffleIt */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A2C0C4D2E2A79C2007BBD6F /* XCRemoteSwiftPackageReference "ShuffleIt" */;
+			productName = ShuffleIt;
+		};
+		0A2C0C542E2A79C2007BBD6F /* ShuffleStack */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A2C0C4D2E2A79C2007BBD6F /* XCRemoteSwiftPackageReference "ShuffleIt" */;
+			productName = ShuffleStack;
+		};
 		0A39BD672D842D3900045BE8 /* DotLottie */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 0A39BD662D842D3900045BE8 /* XCRemoteSwiftPackageReference "dotlottie-ios" */;
