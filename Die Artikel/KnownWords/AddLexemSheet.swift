@@ -51,10 +51,6 @@ struct AddLexemSheet: View {
 		}
 	}
 
-	private func onSelectVideo() {
-		isPresented = false
-	}
-
 	private func showAddButton(_ lexem: Lexem) -> Bool {
 		return knownLexemes.contains { $0.word == lexem.word }
 	}
@@ -85,7 +81,6 @@ struct AddLexemSheet: View {
 						.foregroundStyle(.gray)
 
 					GallerySyncView(
-						onSelect: self.onSelectVideo,
 						onImportDone: onImportFromGalleryDone
 					) { isPresented in
 						PrimaryButton("Import", systemIcon: "photo.fill") {
