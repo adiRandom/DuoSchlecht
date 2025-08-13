@@ -44,7 +44,7 @@ struct AdvanceRecognitionSheet: View {
 
 			Button("Use Regular Detection Mode") {
 				onContinue(false)
-			}
+            }.foregroundStyle(.accent)
 			
 			Spacer()
 		}

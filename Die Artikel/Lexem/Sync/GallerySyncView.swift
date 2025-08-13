@@ -21,15 +21,15 @@ struct GallerySyncView<Content: View>: View {
 	@ViewBuilder
 	private let content: (Binding<Bool>) -> Content
 
-	private let onSelect: () -> Void
+	private let onStartAnalysis: () -> Void
 
 	init(
-		onSelect: @escaping (() -> Void) = {},
+        onStartAnalysis: @escaping (() -> Void) = {},
 		onImportDone: @escaping ([Lexem]?) -> Void,
 		@ViewBuilder _ content: @escaping (Binding<Bool>) -> Content
 	) {
 		self.content = content
-		self.onSelect = onSelect
+		self.onStartAnalysis = onStartAnalysis
 		self.onImportDone = onImportDone
 	}
 
@@ -39,9 +39,10 @@ struct GallerySyncView<Content: View>: View {
 	}
 
 	@MainActor
-	private func displayLoading(from: CurrentValueSubject<Float, Never>) {
+    private func displayLoading(from: CurrentValueSubject<Float, Never>, message: any Publisher<String, Never>) {
 		loadingController.isLoading = true
-		loadingController.displayProgress(from: from)
+		loadingController.displayProgress(from: from, message: message)
+        onStartAnalysis()
 	}
 
 	private func processMedia(item: PhotosPickerItem?) {
@@ -62,6 +63,8 @@ struct GallerySyncView<Content: View>: View {
 					self.onImportDone(lexemes)
 				}
 			}
+            
+            
 		}
 	}
 
@@ -75,7 +78,6 @@ struct GallerySyncView<Content: View>: View {
 				)
 				.onChange(of: self.selectedItem) { _, newValue in
 					self.processMedia(item: newValue)
-					self.onSelect()
 				}
 		}
 		.sheet(isPresented: $advanceRecognitionRequester.presentRequest) {

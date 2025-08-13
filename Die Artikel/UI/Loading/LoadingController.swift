@@ -1,3 +1,4 @@
+
 //
 //  LoadingController.swift
 //  Duoschlecht
@@ -16,9 +17,12 @@ class LoadingController {
 			}
 		}
 	}
-
+    
+    var loadignText: String?
 	var progress: Float?
+    
 	private var progressPipeCancelable: AnyCancellable?
+    private var messagePipeCancelable: AnyCancellable?
 
 	private func resetProgress() {
 		progress = nil
@@ -26,15 +30,24 @@ class LoadingController {
 		progressPipeCancelable = nil
 	}
 
-	func displayProgress(from progress: CurrentValueSubject<Float, Never>) {
+    func displayProgress(from progress: CurrentValueSubject<Float, Never>, message: some Publisher<String, Never>) {
 		if progressPipeCancelable != nil {
 			progressPipeCancelable?.cancel()
+            messagePipeCancelable?.cancel()
 		}
+        
 
 		progressPipeCancelable = progress
 			.receive(on: DispatchQueue.main)
-			.sink { progress in
-				self.progress = progress
+			.sink { [weak self] progress in
+				self?.progress = progress
 			}
+        
+        
+        messagePipeCancelable = message
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] text in
+                self?.loadignText = text
+            }
 	}
 }

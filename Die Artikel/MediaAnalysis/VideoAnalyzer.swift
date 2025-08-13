@@ -21,6 +21,7 @@ class VideoAnalyzer {
     private static let ADVANCE_SAMPLE_RATE = 0.016 // 60 FPS
 	
     let currentProgress = CurrentValueSubject<Float, Never>(0)
+    let totalFrames = CurrentValueSubject<Int, Never>(0)
 	
     /// Analyzes a video and extracts German text from its frames
     /// - Parameter videoURL: The URL to the video file
@@ -41,6 +42,8 @@ class VideoAnalyzer {
             let sampleRate = useAdvanceDetection ? VideoAnalyzer.ADVANCE_SAMPLE_RATE : VideoAnalyzer.SAMPLE_RATE
             // Calculate frames to extract based on the sample rate
             let totalFramesToExtract = Int(durationSeconds / sampleRate)
+            totalFrames.value = totalFramesToExtract
+            
             // we add +1 to account for the final aggregation step
             let progressPerFrame = 1 / Float(totalFramesToExtract + 1)
             print("Video duration: \(durationSeconds)s, extracting \(totalFramesToExtract) frames")

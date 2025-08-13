@@ -39,8 +39,14 @@ struct NavStack: View {
             }
 
             if loadingController.isLoading {
-                LoadingOverlay(progress: loadingController.progress)
+                LoadingOverlay(
+                    progress: loadingController.progress,
+                    message: loadingController.loadignText ?? ""
+                )
             }
+        }
+        .onChange(of: loadingController.isLoading){_, new in
+            print("Hello, World! \(new)")
         }
         .accentColor(.accent)
         .ignoresSafeArea(.container)

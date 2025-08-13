@@ -57,7 +57,7 @@ struct ReviewAddWords: View {
                     }
                 }
             }
-
+            .tint(.accent)
             .navigationTitle("Review New Words")
             .toolbar {
                 ToolbarItem(placement: viewModel.words.isEmpty ? .topBarTrailing : .topBarLeading) {
