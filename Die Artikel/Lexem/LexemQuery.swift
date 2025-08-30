@@ -11,6 +11,12 @@ import SwiftData
 import UIKit
 
 extension Lexem: Entity {
+    func deleteEntity(modelContext: ModelContext) throws {
+        print("Deleting \(self.word)")
+        modelContext.delete(self)
+        try modelContext.save()
+    }
+    
 	static func getAllEntitiesDescriptor() -> FetchDescriptor<Lexem> {
 		return FetchDescriptor<Lexem>(sortBy: [.init(\.word)])
 	}

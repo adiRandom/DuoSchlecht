@@ -98,7 +98,7 @@ struct KnownWordsList: View {
 				sectionHeaderForegroundColor: .accent,
 				resultAnchor: .top,
 				onDelete: { lexemIndices in
-					lexemIndices.forEach { lexemIndex in
+                					lexemIndices.forEach { lexemIndex in
 						let lexem = sortedLexemes[lexemIndex]
 						try? lexem.delete(modelContext: modelContext)
 					}
